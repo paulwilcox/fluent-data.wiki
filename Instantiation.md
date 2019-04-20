@@ -1,5 +1,3 @@
-## Instantiation
-
 The oneQuery class can be instantiated in the following ways:
 
     new oneQuery(objectOfSources)
