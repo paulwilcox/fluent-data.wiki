@@ -1,4 +1,4 @@
-Work with datasets in regular javascript and indexedDb using the same API.  Intermingling Javascript and indexedDb is possible.  Extending API to server-side persistence is a future goal. 
+Work with [datasets](../Datasets) in fluent fashion (similarly to c# linq method syntax, though in some ways more pleasant).   Query datasets composed with regular javascript, indexedDb, or mix them using the same API.  A future goal is to allow this to work with server-side persistence (such as Postgre or Mongo) as well.
 
 ## Syntax
 
@@ -23,23 +23,15 @@ Operations on OneQuery datasets typically involve arrow functions inside chained
     .print(tm => tm, "#someHtmlDivId", "oneQuery Result Js") 
     .map(tm => tm);
 
-Which, due to **print**, will display:
+Which, when used on [these](../Datasets) datassets, will cause **print** to display:
 
 ![Results](./example/javascript.png).
 
 *sc* and *sc* in the **join** method reference the respective datasets loaded in the **from** method.  What results is a single dataset, though it's properties are still tracked to their original aliases.  In the first use of **map**, the joined store is renamed to *tm*.  So further references to data must point instead to *tm*, as they do in **print** and the second use of **map**.  
 
-### Chaining and the "End Of The Line"
+### Return Value
 
-If use of a method indicates that more operations are expected, then the oneQuery class itself is returned in fluent fashion.  This allows chaining of further methods to add more commands to the process.  This is what is happending with the first use of **map** above, as well as all the other method uses.
-
-If use of a method indicates that no further operations are desired by the user, then the result of the method is returned, which is a transformed dataset.  This is what is happening with the final use of **map** above (it is not being mapped into any store, so it must be that the user now wants the output).
-
-### Returning Promises or Plain Javascript
-
-When an end-of-the line value is returned, it can either be a promise, or a plain javascript dataset.  It returns a promise if at any point in processing the data involves a promise (such as with joining with or sourcing from an IndexedDb object store).  Otherwise, a plain javascript dataset is returned.
-
-If no promises are involved, then most execution is deferred until the end of the line.  
+Upon calling execute(), if any dataset is a promise, then a promise is returned.  Otherwise, the return value is not a promise.  In either case, the core value is an object of datasets, or in other words: a miniature database.  
 
 ## Operations
 
