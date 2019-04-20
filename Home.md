@@ -25,7 +25,7 @@ Operations on OneQuery datasets typically involve arrow functions inside chained
 
 Which, when used on [these](../Datasets) datassets, will cause **print** to display:
 
-![Results](./example/javascript.png).
+![Results](https://github.com/paulwilcox/oneQuery/blob/master/example/javascript.png).
 
 *sc* and *sc* in the **join** method reference the respective datasets loaded in the **from** method.  What results is a single dataset, though it's properties are still tracked to their original aliases.  In the first use of **map**, the joined store is renamed to *tm*.  So further references to data must point instead to *tm*, as they do in **print** and the second use of **map**.  
 
