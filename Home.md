@@ -1,4 +1,6 @@
-Work with datasets (arrays of objects) in fluent fashion -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, or mix them using the same API. A future goal is to allow this to work with server-side persistence (such as Postgre or Mongo) from inside Node.js in the same way it now works with indexedDb on the client machine.
+Work with datasets (arrays of objects) in fluent fashion -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, or mix them using the same API. 
+
+A future goal is to allow this to work with server-side persistence (such as Postgre or Mongo) from inside Node.js in the same way it now works with indexedDb on the client machine.
 
 ## Datasets and Instantiation
 
