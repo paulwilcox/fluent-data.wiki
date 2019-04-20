@@ -23,7 +23,7 @@ Operations on OneQuery datasets typically involve arrow functions inside chained
     .print(tm => tm, "#someHtmlDivId", "oneQuery Result Js") 
     .map(tm => tm);
 
-Which, when used on [these](../Datasets) datassets, will cause **print** to display:
+Which, when used on [these](Datasets) datassets, will cause **print** to display:
 
 ![Results](https://github.com/paulwilcox/oneQuery/blob/master/example/javascript.png).
 
