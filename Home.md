@@ -1,4 +1,4 @@
-Work with [datasets](Datasets) in fluent fashion (similarly to c# linq method syntax, though in some ways more pleasant).   Query datasets composed with regular javascript, indexedDb, or mix them using the same API.  A future goal is to allow this to work with server-side persistence (such as Postgre or Mongo) as well.
+Work with datasets (arrays of objects) in fluent fashion -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, or mix them using the same API. A future goal is to allow this to work with server-side persistence (such as Postgre or Mongo) in the same way it works with indexedDb.
 
 ## Syntax
 
