@@ -1,10 +1,4 @@
-# OneQuery
-
 Work with datasets in regular javascript and indexedDb using the same API.  Intermingling Javascript and indexedDb is possible.  Extending API to server-side persistence is a future goal. 
-
-
-
-
 
 ## Syntax
 
@@ -69,10 +63,6 @@ The following operations are available on oneQuery:
 
 **executeAll**: Hopefully this won't be necessary in the future.  But in some cases, the end-of-the line is not reached, yet processing of all non-promise datasets is required.  This method has no parameters.  It will still return the oneQuery object.
 
-## Example
-
-Web pages for a sample server are included in the 'example' folder.  Use webpack-dev-server or other means to see the results.  Otherwise, just skim the html files to get a sense of the usage.   
-
 ## The future
 
 The following are desired features for OneQuery:
@@ -88,7 +78,4 @@ The following are significant code refactorings that are on the horizon:
   - Relatedly, 'PretendPromise' should perhaps be better structured.
   - Maybe I shouldn't shy away from 'executeAll'.  If I don't put in a mapping capacity.  Basically, make it work like 'map' except differentiate them in the sense that 'map' is not the end of the line, and 'execute' is.
 
-## Newbie Disclaimers
-
-I come from a sql and c# background, and I have not had any experience using a public Github account.  Bear with me in the early stages of this project.  When things get more stable, I'll bump the major version to '1' and from that point begin utilizing semver.  
 
