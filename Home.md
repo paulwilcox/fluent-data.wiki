@@ -1,17 +1,49 @@
-Work with datasets (arrays of objects) in fluent fashion -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, or mix them using the same API. A future goal is to allow this to work with server-side persistence (such as Postgre or Mongo) in the same way it works with indexedDb.
+Work with datasets (arrays of objects) in fluent fashion -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, or mix them using the same API. A future goal is to allow this to work with server-side persistence (such as Postgre or Mongo) from inside Node.js in the same way it now works with indexedDb on the client machine.
+
+## Datasets and Instantiation
+
+A **dataset** is an array of objects with named properties, such as:
+
+    let students = [
+        { id: "a", name: "Andrea" },
+        { id: "b", name: "Becky" },
+        { id: "c", name: "Colin" }
+    ],
+
+or 
+
+    let scores = [
+        {id: 1, student: "a", score: 5 },
+        {id: 2, student: "b", score: 7 },
+        {id: 3, student: "c", score: 10 },
+        {id: 4, student: "a", score: 0 },
+        {id: 5, student: "b", score: 6 },
+        {id: 6, student: "c", score: 9 }
+    ].
+
+Instantiate a OneQuery class as follows:
+
+    $$({ st: students, sc: scores })
+
+OneQuery then, is to be considered a miniature database.
+
+OneQuery also works with IndexedDb.  If 'scores' were an objectstore inside an indexedDb database called 'sampleIdb', you would instantiate as follows:
+
+    $$({
+        sam: $$.idb('sampleIdb'),
+        c: sam => 'customers',
+        o: orders
+    }) 
+
+Note that the 'sam' property is not a dataset, but rather a connector to an external database.  The 'c' property uses this connector to retrieve a getter for the 'customers' table.  For all intents and purposes, this object can now be treated as a dataset in the same way the 'o' property is.  However, under the hood, the data is not immediately fetched for performance reasons.  
 
 ## Syntax
 
 Operations on OneQuery datasets typically involve arrow functions inside chained method calls.  The parameters of the arrow functions are taken to refer to the object aliases of the loaded datasets.  Consider, for instance:
 
-    $$({
-        sc: scores,
-        st: students 
-    })
+    $$({ sc: scores, st: students })
     .filter(sc => sc.score != 0) 
-    .join( 
-        (sc,st) => sc.student == st.id
-    )
+    .join((sc,st) => sc.student == st.id)
     .orderBy(sc => [sc.score])
     .groupBy(st => st.name)
     .map('tm', (sc,st) => ({
