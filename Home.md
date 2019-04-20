@@ -5,8 +5,8 @@ Work with datasets (arrays of objects) in fluent fashion -- similar to c# linq m
 Operations on OneQuery datasets typically involve arrow functions inside chained method calls.  The parameters of the arrow functions are taken to refer to the object aliases of the loaded datasets.  Consider, for instance:
 
     $$({
-        sc: sampleDataSets.scores,
-        st: sampleDataSets.students 
+        sc: scores,
+        st: students 
     })
     .filter(sc => sc.score != 0) 
     .join( 
@@ -41,19 +41,23 @@ The following operations are available on oneQuery:
 
 **join**: Horizontally join two datasets.  Can do inner, left, right, and full joins.  Documentation on that will be added later.  Ability to do hash vs loop joins is just around the corner.  The code is complete, but it is not yet integrated into the API.
 
-**orderBy**: Order a dataset.  In the arrow function, return an array of values.  The ordering will occur stepwise based on the order of values in the array.  This is syntactically more pleasant than the 'orderBy().thenBy()' approach in c# linq.
+**sort**: Order a dataset.  In the arrow function, return an array of values.  The ordering will occur stepwise based on the order of values in the array.  This is syntactically more pleasant than the 'orderBy().thenBy()' approach in c# linq.
 
-**groupBy**: Group rows of a dataset.  Can be done in advance of aggregation, or can just be there to create nesting in the dataset.  In the arrow function, you can return a simple value as above, but you can also return an object with named properties, which will group based on mutiple criteria.
+**group**: Group rows of a dataset.  Can be done in advance of aggregation, or can just be there to create nesting in the dataset.  In the arrow function, you can return a simple value as above, but you can also return an object with named properties, which will group based on multiple criteria.
 
 **map**: Map a dataset.  Works similar to 'map' in standard javascript, except that the arrow function parameter must match a loaded store alias.  A single arrow function as a parameter will mark the end-of-the line and in consequence return the mapped dataset.   
 
-**print**: Show a dataset as an html table.  The first parameter is an arrow function that maps what is to be output.  Can be a little quirky, be sure to only print from a single source (joined datasets count as a single source).  The second parameter is the div to put the html table into.  The third parameter is a caption for the table.  The table is quite versatile.  It can accomoadate different object types, has paging, and so on.  Inspired by LinqPad visualizations, but of course quite different.
+**print**: Show a dataset as an html table.  The first parameter is an arrow function that maps what is to be output.  Can be a little quirky, be sure to only print from a single source (joined datasets count as a single source).  The second parameter is the div to put the html table into.  The third parameter is a caption for the table.  The table is quite versatile.  It can accommodate different object types, has paging, and so on.  Inspired by LinqPad visualizations, but of course quite different.
 
-**fold**: Aggregate or otherwise condense a dataset.  More documentation to come on this.  In the meantime, refer to example\hybrid.html.
+**fold**: Aggregate or reduce a dataset.  More documentation to come on this.
 
-**merge**: Merge values from one dataset into another.  Inspired by slowly-changing-dimension approach.  More documentation to come on this.  In the meantime, refer to example\merge.html.
+**merge**: Merge values from one dataset into another.  Inspired by slowly-changing-dimension approach.  More documentation to come on this.  
 
-**executeAll**: Hopefully this won't be necessary in the future.  But in some cases, the end-of-the line is not reached, yet processing of all non-promise datasets is required.  This method has no parameters.  It will still return the oneQuery object.
+**printExternal**: same as print(), except it prints from a source outside of OneQuery.
+
+**mergeExternal**: Same as merge(), except it merges into a source outside of OneQuery.
+
+**execute**: Execution of all functions above is deferred until execute() is run.
 
 ## The future
 
