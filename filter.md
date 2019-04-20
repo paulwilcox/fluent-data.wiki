@@ -1,0 +1,1 @@
+Works similar to 'filter' in standard javascript, except that the function parameter must match the name of a loaded store alias.
