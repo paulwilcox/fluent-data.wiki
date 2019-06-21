@@ -98,17 +98,7 @@ The following operations are available on oneQuery:
 
 ## The future
 
-The following are desired features for OneQuery:
-
-  - Allow static fold functions to be dynamically added, such as in a plugin fashion
-  - Create an API/interface/contract to integrate code that allows OneQuery to work with an external database such as Postgre, Sql Server, MongoDb, etc.  Make sure IndexedDb follows this api.
-  - Create one server-side persistance integration that utilizes this API
-  - Map option while printing a dataset from an external database (which is not yet loaded in).
-
-The following are significant code refactorings that are on the horizon:
-
-  - OneQuery.databases is a little clunky.  Datasets are too isolated.  As a result, it's hard to work with print and merge. 
-  - Relatedly, 'PretendPromise' should perhaps be better structured.
-  - Maybe I shouldn't shy away from 'executeAll'.  If I don't put in a mapping capacity.  Basically, make it work like 'map' except differentiate them in the sense that 'map' is not the end of the line, and 'execute' is.
+  - Document how to add in aggregate functions
+  - Document how to add an external database connector (such as if someone wanted to build one for Postgre).
 
 
