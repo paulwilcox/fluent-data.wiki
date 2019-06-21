@@ -25,7 +25,7 @@ Instantiate a OneQuery class as follows:
 
     $$({ st: students, sc: scores })
 
-OneQuery then, is to be considered a miniature database.
+OneQuery, then, is to be considered a miniature database.
 
 OneQuery also works with IndexedDb.  If 'scores' were an objectstore inside an indexedDb database called 'sampleIdb', you would instantiate as follows:
 
@@ -36,6 +36,11 @@ OneQuery also works with IndexedDb.  If 'scores' were an objectstore inside an i
     }) 
 
 Note that the 'sam' property is not a dataset, but rather a connector to an external database.  The 'c' property uses this connector to retrieve a getter for the 'customers' table.  For all intents and purposes, this object can now be treated as a dataset in the same way the 'o' property is.  However, under the hood, the data is not immediately fetched for performance reasons.  
+
+The same can be said for mongoDb on the server:
+
+    $$({ sam: $$.mongo('sampleIdb'), c: sam => 'customers', o: orders }) 
+
 
 ## Syntax
 
