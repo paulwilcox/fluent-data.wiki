@@ -102,5 +102,6 @@ The following operations are available on oneQuery:
   - Document how to add an external database connector (such as if someone wanted to build one for Postgre).
   - Document use of different join types
   - Finalize hash vs loop join options (I may have already done this, document it's use if I did).
-
+  - Allow join to work against grouped data.
+  - Have aggregators should reference the common aggregate object, as opposed to the 'data' property inside them that they reference (this is a behind the scenes refactoring for performance).
 
