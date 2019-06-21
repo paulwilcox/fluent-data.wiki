@@ -47,18 +47,18 @@ The same can be said for mongoDb on the server:
 Operations on OneQuery datasets typically involve arrow functions inside chained method calls.  The parameters of the arrow functions are taken to refer to the object aliases of the loaded datasets.  Consider, for instance:
 
     $$({ sc: scores, st: students })
-    .filter(sc => sc.score != 0) 
-    .join((sc,st) => sc.student == st.id)
-    .orderBy(sc => [sc.score])
-    .groupBy(st => st.name)
-    .map('tm', (sc,st) => ({
-        scoreId: sc.id, 
-        studentId: sc.student, 
-        student: st.name, 
-        score: sc.score
-    }))
-    .print(tm => tm, "#someHtmlDivId", "oneQuery Result Js") 
-    .execute();
+        .filter(sc => sc.score != 0) 
+        .join((sc,st) => sc.student == st.id)
+        .orderBy(sc => [sc.score])
+        .groupBy(st => st.name)
+        .map('tm', (sc,st) => ({
+            scoreId: sc.id, 
+            studentId: sc.student, 
+            student: st.name, 
+            score: sc.score
+        }))
+        .print(tm => tm, "#someHtmlDivId", "oneQuery Result Js") 
+        .execute();
 
 Which, when used on [these](Datasets) datassets, will cause **print** to display:
 
