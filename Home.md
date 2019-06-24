@@ -66,7 +66,7 @@ Operations on OneQuery datasets typically involve arrow functions inside chained
 
 Which will cause **print** to display:
 
-![Results](https://github.com/paulwilcox/oneQuery/blob/master/example/client/javascript.png).
+![Results](https://github.com/paulwilcox/FluentDB/blob/master/example/javascript.png).
 
 *sc* and *st* in the **join** method reference the respective datasets loaded in the **from** method.  What results is a single dataset, though it's properties are still tracked to their original aliases.  In the use of **map**, the joined dataset is renamed to *tm*.  So further references to data must point instead to *tm*, as done in **print**.  
 
