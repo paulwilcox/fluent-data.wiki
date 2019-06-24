@@ -1,5 +1,9 @@
 Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
 
+## Rename
+
+Note, OneQuery has changed it's name to FluentDB.  Documentation does not yet reflect this.
+
 ## Datasets and Instantiation
 
 A **dataset** is an array of objects with named properties, such as:
