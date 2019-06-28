@@ -17,6 +17,4 @@ The following example loads the **_orders_** array of objects as a dataset into 
 
     console.log(ratingFlags);
 
-When two parameters are passed to **_map_**--the first being a string and the second being a function--this will cause the result to be loaded into a new dataset with a new alias.  The old dataset will remain as it is.
-
 Note that the use of **_map_** can be similar to the use of **_execute_** with a parameter.  See [this](Differentiating-map()-from-execute()) page to differentiate their use.
