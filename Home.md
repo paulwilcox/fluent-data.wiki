@@ -78,7 +78,7 @@ The following operations are available on **_FluentDB_**:
 
 [map](Using-map()): Map a dataset.  Works similar to 'map' in standard javascript, except that the arrow function parameter must match a loaded store alias.  A string as a first parameter will cause the result to be loaded into a new dataset with a new alias. 
 
-**join**: Horizontally join two datasets.  Can do inner, left, right, and full joins.  Documentation on that will be added later. 
+[join](Using-join()): Horizontally join two datasets.  Can do inner, left, right, and full joins.  Documentation on that will be added later. 
 
 **sort**: Order a dataset.  In the arrow function, return an array of values.  The ordering will occur stepwise based on the order of values in the array.  This is syntactically more pleasant than the 'orderBy().thenBy()' approach in c# linq.
 
