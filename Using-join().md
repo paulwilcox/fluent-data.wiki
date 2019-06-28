@@ -5,6 +5,7 @@
 * **_matchingLogic_**: A boolean function with two parameters describing whether the left dataset associates with the right dataset.  The parameter names are important.  The first should match the name of the 'left' dataset.  The second should match the name of the 'right' dataset.
 * **_algorithm_**: The way you want the join performed.  Currently, 'hash' and 'loop' are supported.  'hash' is the default.
 
+Joins act as follows:
 * An **_inner join_** will return a merged record whenever a left row matches a right row.
 * A **_left join_** will do this, and also will return any left row whether it was matched or not.
 * A **_right join_** will do the reverse, returning any right row whether it was matched or not.
