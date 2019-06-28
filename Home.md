@@ -80,13 +80,13 @@ The following operations are available on oneQuery:
 
 [filter](Using-.filter()): Filter a dataset.  Works just like 'filter' in standard javascript, except that the arrow function parameter must match a loaded store alias. 
 
+[map](Using-.map()): Map a dataset.  Works similar to 'map' in standard javascript, except that the arrow function parameter must match a loaded store alias.  A string as a first parameter will cause the result to be loaded into a new dataset with a new alias. 
+
 **join**: Horizontally join two datasets.  Can do inner, left, right, and full joins.  Documentation on that will be added later. 
 
 **sort**: Order a dataset.  In the arrow function, return an array of values.  The ordering will occur stepwise based on the order of values in the array.  This is syntactically more pleasant than the 'orderBy().thenBy()' approach in c# linq.
 
 **group**: Group rows of a dataset.  Can be done in advance of aggregation, or can just be there to create nesting in the dataset.  In the arrow function, you can return a simple value as above, but you can also return an object with named properties, which will group based on multiple criteria.
-
-**map**: Map a dataset.  Works similar to 'map' in standard javascript, except that the arrow function parameter must match a loaded store alias.  A string as a first parameter will cause the result to be loaded into a new dataset with a new alias. 
 
 **print**: Show a dataset as an html table.  The first parameter is an arrow function that maps what is to be output.  Can be a little quirky, be sure to only print from a single source (joined datasets count as a single source).  The second parameter is the div to put the html table into.  The third parameter is a caption for the table.  The table is quite versatile.  It can accommodate different object types, has paging, and so on.  Inspired by LinqPad visualizations, but of course quite different.
 
