@@ -74,9 +74,9 @@ Upon calling execute(), if any dataset is a promise (such as when using $$.idb()
 
 The following operations are available on **_FluentDB_**:
 
-[filter](Using-filter()): Filter a dataset.  Works just like 'filter' in standard javascript, except that the arrow function parameter must match a loaded store alias. 
+[filter](Using-filter()): Eliminate rows from a dataset. 
 
-[map](Using-map()): Map a dataset.  Works similar to 'map' in standard javascript, except that the arrow function parameter must match a loaded store alias.  A string as a first parameter will cause the result to be loaded into a new dataset with a new alias. 
+[map](Using-map()): Map a dataset.  Works similar to 'map' in standard javascript, except that the arrow function parameter must match a loaded store alias.   
 
 [join](Using-join()): Horizontally join two datasets.  Can do inner, left, right, and full joins.  Documentation on that will be added later. 
 
