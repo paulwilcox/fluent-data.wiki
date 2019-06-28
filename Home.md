@@ -1,9 +1,5 @@
 Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
 
-## Rename
-
-Note, OneQuery has changed it's name to FluentDB.  Documentation does not yet reflect this.
-
 ## Datasets and Instantiation
 
 A **dataset** is an array of objects with named properties, such as:
@@ -25,13 +21,13 @@ or
         {id: 6, student: "c", score: 9 }
     ].
 
-Instantiate a OneQuery class as follows:
+Instantiate a **_FluentDB_** class as follows:
 
     $$({ st: students, sc: scores })
 
-OneQuery, then, is to be considered a miniature database.
+**_FluentDB_**, then, is to be considered a miniature database.
 
-OneQuery also works with IndexedDb.  If 'scores' were an objectstore inside an indexedDb database called 'sampleIdb', you would instantiate as follows:
+**_FluentDB_** also works with IndexedDb.  If 'scores' were an objectstore inside an indexedDb database called 'sampleIdb', you would instantiate as follows:
 
     $$({
         sam: $$.idb('sampleIdb'),
@@ -48,7 +44,7 @@ The same can be said for mongoDb on the server:
 
 ## Syntax
 
-Operations on OneQuery datasets typically involve arrow functions inside chained method calls.  The parameters of the arrow functions are taken to refer to the object aliases of the loaded datasets.  Consider, for instance:
+Operations on **_FluentDB_** datasets typically involve arrow functions inside chained method calls.  The parameters of the arrow functions are taken to refer to the object aliases of the loaded datasets.  Consider, for instance:
 
     $$({ sc: scores, st: students })
         .filter(sc => sc.score != 0) 
@@ -61,7 +57,7 @@ Operations on OneQuery datasets typically involve arrow functions inside chained
             student: st.name, 
             score: sc.score
         }))
-        .print(tm => tm, "#someHtmlDivId", "oneQuery Result Js") 
+        .print(tm => tm, "#someHtmlDivId", "FluentDB Result Js") 
         .execute();
 
 Which will cause **print** to display:
@@ -76,7 +72,7 @@ Upon calling execute(), if any dataset is a promise (such as when using $$.idb()
 
 ## Operations
 
-The following operations are available on oneQuery:
+The following operations are available on **_FluentDB_**:
 
 [filter](Using-filter()): Filter a dataset.  Works just like 'filter' in standard javascript, except that the arrow function parameter must match a loaded store alias. 
 
@@ -94,9 +90,9 @@ The following operations are available on oneQuery:
 
 **merge**: Merge values from one dataset into another.  Inspired by slowly-changing-dimension approach.  More documentation to come on this.  
 
-**printExternal**: same as print(), except it prints from a source outside of OneQuery.
+**printExternal**: same as print(), except it prints from a source outside of FluentDB.
 
-**mergeExternal**: Same as merge(), except it merges into a source outside of OneQuery.
+**mergeExternal**: Same as merge(), except it merges into a source outside of FluentDB.
 
 **execute**: Execution of all functions above is deferred until execute() is run.
 
