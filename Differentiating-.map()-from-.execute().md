@@ -1,4 +1,4 @@
-The use of **_map_** and the use of **_execute_** with a parameter have similar effects.  Consider the following **_FluentDB**:
+The use of **_map_** and the use of **_execute_** with a parameter have similar effects.  Consider the following **_FluentDB_**:
 
 `    
     import { sample } from '../dist/FluentDB.sample.client.js';
