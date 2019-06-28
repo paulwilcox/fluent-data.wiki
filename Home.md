@@ -78,7 +78,7 @@ Upon calling execute(), if any dataset is a promise (such as when using $$.idb()
 
 The following operations are available on oneQuery:
 
-[filter](Using .filter()): Filter a dataset.  Works just like 'filter' in standard javascript, except that the arrow function parameter must match a loaded store alias. 
+[filter](Using-.filter()): Filter a dataset.  Works just like 'filter' in standard javascript, except that the arrow function parameter must match a loaded store alias. 
 
 **join**: Horizontally join two datasets.  Can do inner, left, right, and full joins.  Documentation on that will be added later. 
 
