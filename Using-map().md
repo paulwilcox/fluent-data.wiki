@@ -17,4 +17,4 @@ The following example loads the **_orders_** array of objects as a dataset into 
 
     console.log(ratingFlags);
 
-Note that the use of **_map_** can be similar to the use of **_execute_** with a parameter.  See [this](Differentiating-.map()-from-.execute()) page to differentiate their use.
+Note that the use of **_map_** can be similar to the use of **_execute_** with a parameter.  See [this](Differentiating-map()-from-execute()) page to differentiate their use.
