@@ -1,4 +1,4 @@
-**_join_** horizontally merges records from two datasets and places them into a new dataset.  It has the following parameters:
+**_join_** horizontally merges records from two datasets and places them into a new dataset.  It has the following parameters, in order:
 
 * **_newKey_**: The name of the dataset you want to create.  This will hold the results of the joined records.
 * **_joinType_**: The type of join you desire.  Currently, 'inner', 'left', 'right', and 'full' are supported.
