@@ -75,25 +75,15 @@ Upon calling execute(), if any dataset is a promise (such as when using $$.idb()
 The following operations are available on **_FluentDB_**:
 
 * [filter](Using-filter()): Eliminate rows from a dataset. 
-
 * [map](Using-map()): Replace each row in a dataset with the result of a function called on each row. 
-
 * [sort](Using-sort()): Sort a dataset.  Supports multi-level sorting.
-
 * [join](Using-join()): Horizontally join rows from two datasets.  Can do inner, left, right, and full joins. Will use hash algorithm (default) or loop algorithm.
-
 * [group](Using-group()): Group rows of a dataset into nested arrays internally sharing a common criteria.
-
 * **print**: Show a dataset as an html table.  The first parameter is an arrow function that maps what is to be output.  Can be a little quirky, be sure to only print from a single source (joined datasets count as a single source).  The second parameter is the div to put the html table into.  The third parameter is a caption for the table.  The table is quite versatile.  It can accommodate different object types, has paging, and so on.  Inspired by LinqPad visualizations, but of course quite different.
-
 * **fold**: Aggregate or reduce a dataset.  More documentation to come on this.
-
 * **merge**: Merge values from one dataset into another.  Inspired by slowly-changing-dimension approach.  More documentation to come on this.  
-
 * **printExternal**: same as print(), except it prints from a source outside of FluentDB.
-
 * **mergeExternal**: Same as merge(), except it merges into a source outside of FluentDB.
-
 * **execute**: Execution of all functions above is deferred until execute() is run.
 
 ## The future
