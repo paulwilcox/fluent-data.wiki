@@ -29,3 +29,5 @@ Many operations, will work for grouped rows.  In the following example, the grou
         .execute(o => o);
 
     console.log(grouped);
+
+**_fold_** works the same way, except that it unnests the inner groups and places the folded results into a combined dataset.
