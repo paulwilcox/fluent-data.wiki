@@ -13,3 +13,19 @@ By 'grouped' data, what is meant is that the data for 'o' is now, instead of bei
         .execute(o => o);
 
     console.log(grouped);
+
+Many operations, will work for grouped rows.  In the following example, the grouped customers are filtered and mapped.  The filtering and mapping works inside of the nested arrays.
+
+    let grouped = 
+        $$({ o: sample.orders })
+        .group(o => o.customer)
+        .filter(o => o.rating < 10)
+        .map(o => ({
+            cust: o.customer, 
+            prod: o.product,
+            speed: `${o.speed} min`,
+            rating: o.rating
+        }))
+        .execute(o => o);
+
+    console.log(grouped);
