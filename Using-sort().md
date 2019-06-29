@@ -5,9 +5,9 @@ The following example loads the **_orders_** array of objects as a dataset into 
     import { sample } from '../dist/FluentDB.sample.client.js';
     import $$ from '../dist/FluentDB.client.next.js';
 
-    let joined = 
+    let sorted = 
         $$({ o: sample.orders })
         .sort(o => [o.customer, -o.rating])
         .execute(o => o);
 
-    console.log(joined);
+    console.log(sorted);
