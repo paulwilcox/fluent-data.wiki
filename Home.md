@@ -78,9 +78,10 @@ The following operations are available on **_FluentDB_**:
 
 [map](Using-map()): Replace each row in a dataset with the result of a function called on each row. 
 
+[sort](Using-sort()): Sort a dataset.  Supports multi-level sorting.
+
 [join](Using-join()): Horizontally join rows from two datasets.  Can do inner, left, right, and full joins. Will use hash algorithm (default) or loop algorithm.
 
-**sort**: Order a dataset.  In the arrow function, return an array of values.  The ordering will occur stepwise based on the order of values in the array.  This is syntactically more pleasant than the 'orderBy().thenBy()' approach in c# linq.
 
 **group**: Group rows of a dataset.  Can be done in advance of aggregation, or can just be there to create nesting in the dataset.  In the arrow function, you can return a simple value as above, but you can also return an object with named properties, which will group based on multiple criteria.
 
