@@ -13,14 +13,11 @@ Joins act as follows:
 
 In the example below, 'orders', 'products', and 'customers' are loaded into a new **_FluentDB_** as datasets 'o', 'p', and 'c' respectively.  
 
-Then, each row in 'o' is set to merge with a row in 'p' wherever the 'id' property in the row for 'o' matches the 'product' property in the row for 'p'.  The results are placed into a dataset called 'op'.  Being an inner join, 'op' will have no records from either source table that did not produce a match.  
+Then, each row in 'o' is set to merge with a row in 'p' wherever the 'id' property in the row for 'o' matches the 'product' property in the row for 'p'.  The results are placed into a dataset called 'op'.  Being an inner join, 'op' will have no records from either source table that did not produce a match.  No algorithm is passed, so a hash join is performed.
 
-Next, each row in 'op' is set to merge with a row in 'c' wherever the 'customer' property in the row for 'op' matches the 'id' property in the row for 'c'.  The results are placed into a dataset called 'opc'.  Being a left join, 'opc' will include unmerged records from the 'op' table even if they did not have a match in 'c'.
+Next, each row in 'op' is set to merge with a row in 'c' wherever the 'customer' property in the row for 'op' matches the 'id' property in the row for 'c'.  The results are placed into a dataset called 'opc'.  Being a left join, 'opc' will include unmerged records from the 'op' table even if they did not have a match in 'c'.  The loop join algorithm is used.
 
 Finally, the commands are executed and the final result is a mapping that includes one (renamed) property from each source table 'o', 'p', and 'c'.  As of this writing, the 'customers' table in the sample data library does not include an entry for customer with id = 7, while the 'orders' table in fact includes an entry for that customer.  As a result of the left join, 'customerName' in one row is undefined.
-
-    import { sample } from '../dist/FluentDB.sample.client.js';
-    import $$ from '../dist/FluentDB.client.next.js';
 
     let joined = 
         $$({
@@ -29,7 +26,7 @@ Finally, the commands are executed and the final result is a mapping that includ
             c: sample.customers
         })
         .join('op', 'inner', (o,p) => o.product == p.id)
-        .join('opc', 'left', (op,c) => op.customer == c.id)
+        .join('opc', 'left', (op,c) => op.customer == c.id, 'loop')
         .execute(opc => ({
             customerName: opc.fullname,
             productPrice: opc.price,
@@ -37,3 +34,4 @@ Finally, the commands are executed and the final result is a mapping that includ
         }));
 
     console.log(joined);
+
