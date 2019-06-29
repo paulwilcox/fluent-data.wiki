@@ -1,6 +1,6 @@
 **_join_** horizontally merges records from two datasets and places them into a new dataset.  
 
-### Parameters
+## Parameters
 
 **_join_** has the following parameters, in order:
 
@@ -9,7 +9,7 @@
 * **_matchingLogic_**: A boolean function with two parameters describing whether the left dataset associates with the right dataset.  The parameter names are important.  The first should match the name of the 'left' dataset.  The second should match the name of the 'right' dataset.
 * **_algorithm_**: The way you want the join performed.  Currently, 'hash' and 'loop' are supported.  'hash' is the default.
 
-### Types
+## Types
 
 Joins act as follows:
 * An **_inner join_** will return a merged record whenever a left row matches a right row.
@@ -17,7 +17,7 @@ Joins act as follows:
 * A **_right join_** will do the reverse, returning any right row whether it was matched or not.
 * A **_full join_** will do it all.  Namely, it will return merged rows for matches, and unmerged rows for unmatched left and right rows.
 
-### Example
+## Example
 
 In the example below, 'orders', 'products', and 'customers' are loaded into a new **_FluentDB_** as datasets 'o', 'p', and 'c' respectively.  
 
