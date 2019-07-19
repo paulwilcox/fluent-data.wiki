@@ -61,11 +61,11 @@ Note that if you comment out the line beginning with '.group', a one-item array 
 To build a custom reducer usable inside of **_reduce_**, use **_FluentDB.reducer()_**.  **_reducer_** has four parameters:
 
 |<b>Parameter</b>|<b>Description</b>|
-|:---|:---|
-|<b>obj</b>|The object for which you wish to hold the reducer.|
-|<b>name</b>|The name you want to give the reducer|
-|<b>rowMaker</b>|A function that takes the parameters passed in by the user and builds an array row by row.|
-|<b>processor</b>|A function that processes the created array and provides the result of the reducer when it is called.|
+|---|:--|
+|obj|The object for which you wish to hold the reducer.|
+|name|The name you want to give the reducer|
+|rowMaker|A function that takes the parameters passed in by the user and builds an array row by row.|
+|processor|A function that processes the created array and provides the result of the reducer when it is called.|
 
 Of course, to avoid name collisions, it is recommended that you put custom reducers into your own object.  Putting reducers into the **_FluentDB_** object is ill-advised as it can cause name collisions.
 
