@@ -79,7 +79,6 @@ The following operations are available on **_FluentDB_**:
 * [sort](Using-sort()): Sort a dataset.  Supports multi-level sorting.
 * [join](Using-join()): Horizontally join rows from two datasets.  Can do inner, left, right, and full joins. Will use hash algorithm (default) or loop algorithm.
 * [group](Using-group()): Group rows of a dataset into nested arrays internally sharing a common criteria.
-* ungroup
 * [reduce](Using-reduce()-and-reducer()): Aggregate a dataset.  Custom aggregations are possible.
 * **print**: Show a dataset as an html table.  The first parameter is an arrow function that maps what is to be output.  Can be a little quirky, be sure to only print from a single source (joined datasets count as a single source).  The second parameter is the div to put the html table into.  The third parameter is a caption for the table.  The table is quite versatile.  It can accommodate different object types, has paging, and so on.  Inspired by LinqPad visualizations, but of course quite different.
 * **merge**: Merge values from one dataset into another.  Inspired by slowly-changing-dimension approach.  More documentation to come on this.  
