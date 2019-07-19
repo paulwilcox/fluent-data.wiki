@@ -69,7 +69,7 @@ To build a custom reducer usable inside of **_reduce_**, use **_FluentDB.reducer
 
 Of course, to avoid name collisions, it is recommended that you put custom reducers into your own object.  Putting reducers into the **_FluentDB_** object is ill-advised as it can cause name collisions.
 
-Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  So, for instance, it makes sense that **_FluentDB.avg()_** would recycle **_FluentDB.sum()_** and **_FluentDB.count()_**.  And in fact it does.  To recycle existing reducers, use: 
+Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  It makes sense, then, that **_FluentDB.avg()_** would recycle **_FluentDB.sum()_** and **_FluentDB.count()_**.  And in fact it does.  To recycle existing reducers, use: 
 
     $$.runEmulators(data, func);
 
