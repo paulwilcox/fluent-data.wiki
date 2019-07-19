@@ -71,7 +71,7 @@ Of course, to avoid name collisions, it is recommended that you put custom reduc
 
 Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  It makes sense, then, that **_FluentDB.avg()_** would recycle **_FluentDB.sum()_** and **_FluentDB.count()_**.  And in fact it does.  To recycle existing reducers, use: 
 
-    $$.runEmulators(data, func);
+    FluentDB.runEmulators(data, func);
 
 Data is an array.  Func is a function with the same syntax of **_reduce_** except that the parameter name is free and does not refer to an existing dataset in **_FluentDB_**.
 
