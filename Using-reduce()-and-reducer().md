@@ -4,23 +4,31 @@
 
 **_reduce_** works in tandem with **_reducers_**.  The former is the outer function used in the **_FluentDB_** chain.  The latter are specific functions operating on individual properties, or _columns_.  
 
-## Ungrouping Behavior
+## Syntax
 
-Note that **_reduce_** takes a dataset, which is in essence an array of objects, and aggregates it into an object.  So a dataset grouped one level deep (an array of arrays) will automatically ungroup to become an ungrouped dataset, with each row representing the aggregation of what used to be a group.  
+Assuming **_FluentDB_** is imported as '$$', you would reduce like this:
 
-However, for an ungrouped dataset to begin with, this would cause a naked object (one not inside an array) to output.  This would render most methods in **_FluentDB_** inoperable.  Therefore, in this situation, the resulting row is wrapped inside an array.
+    $$({ds: SomeData})
+    .reduce(ds => $$.someReducer(ds.someField))
+    .execute();
 
 ## Built-in reducers
 
 The following reducers are built into the core **_FluentDB_** structure:
 
-* FluentDB.first() // the first non-null item
-* FluentDB.last() // the last non-null item
-* FluentDB.sum() 
-* FluentDB.count()
-* FluentDB.avg() // Average
-* FluentDB.mad() // Mean Absolute Deviation
-* FluentDB.cor() // Correlation
+* first() // the first non-null item
+* last() // the last non-null item
+* sum() 
+* count()
+* avg() // Average
+* mad() // Mean Absolute Deviation
+* cor() // Correlation
+
+## Ungrouping Behavior
+
+Note that **_reduce_** takes a dataset, which is in essence an array of objects, and aggregates it into an object.  So a dataset grouped one level deep (an array of arrays) will automatically ungroup to become an ungrouped dataset, with each row representing the aggregation of what used to be a group.  
+
+However, for an ungrouped dataset to begin with, this would cause a naked object (one not inside an array) to output.  This would render most methods in **_FluentDB_** inoperable.  Therefore, in this situation, the resulting row is wrapped inside an array.
 
 ## Example of Reduce
 
