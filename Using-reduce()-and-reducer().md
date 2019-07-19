@@ -58,7 +58,7 @@ Note that if you comment out the line beginning with '.group', a one-item array 
 
 ## Custom Reducers
 
-To build a custom reducer usable inside of **_reduce_**, use **_FluentDB.reducer()_**.  **_reducer()_** has four parameters:
+To build a custom reducer usable inside of **_reduce_**, use **_FluentDB.reducer()_**.  **_reducer_** has four parameters:
 
 1. **obj:** The object for which you wish to hold the reducer.
 2. **name:** The name you want to give the reducer
