@@ -14,13 +14,13 @@ However, for an ungrouped dataset to begin with, this would cause a naked object
 
 The following reducers are built into the core **_FluentDB_** structure:
 
-* $$.first()
-* $$.last()
-* $$.sum()
-* $$.count()
-* $$.avg() // Average
-* $$.mad() // Mean Absolute Deviation
-* $$.cor() // Correlation
+* FluentDB.first() // the first non-null item
+* FluentDB.last() // the last non-null item
+* FluentDB.sum() 
+* FluentDB.count()
+* FluentDB.avg() // Average
+* FluentDB.mad() // Mean Absolute Deviation
+* FluentDB.cor() // Correlation
 
 ## Example of Reduce
 
