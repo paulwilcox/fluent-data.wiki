@@ -1,4 +1,4 @@
-**_filter_** is similar to Javascript's filter method, except of course it operates on and returns a **_FluentDB_** (or a Promise of one).  The parameter name is important, as it is matched to the name of the dataset it should act on.
+**_filter_** is similar to Javascript's _filter_ method, except of course it operates on and returns a **_FluentDB_** (or a Promise of one).  The parameter name is important, as it is matched to the name of the dataset it should act on.
 
 The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a filter on 'o', and, upon execution, it retrieves the filtered data for 'o'.  
 
