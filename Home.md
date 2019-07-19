@@ -89,7 +89,7 @@ The following operations are available on **_FluentDB_**:
 ## The future
 
   - Document how to add an external database connector (such as if someone wanted to build one for Postgre).
-  - Finalize hash vs loop join options (I may have already done this, document it's use if I did).
+  - When two datasets have a property of the same name, one is overwritten by the other.  Go back to an old approach or use an alternate approach where originaldb.propname is created, one for each db.
+  - Consider creating a version of join that does not output to a new dataset, but rather overwrites the left dataset and perhaps deletes the right dataset.
   - Allow join to work against grouped data.
-  - Have aggregators should reference the common aggregate object, as opposed to the 'data' property inside them that they reference (this is a behind the scenes refactoring for performance).
-
+  - Bug in 'print' paging controls when more than one table is printed
