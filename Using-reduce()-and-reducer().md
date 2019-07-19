@@ -75,7 +75,7 @@ Often, the logic of a desired aggregation calls for use of existing aggregations
 
 Data is an array.  Func is a function with the same syntax of **_reduce_** except that the parameter name is free and does not refer to an existing dataset in **_FluentDB_**.
 
-_'Emulators' signifies that the items described above such as '$$.sum', '$$.count', '$$.avg' etc (Assuming FluentDB is imported as '$$') aren't the true reducers, but rather just emulate them._
+_'Emulators' signifies that the items described above such as '$$.sum', '$$.count', '$$.avg' etc (assuming FluentDB is imported as '$$') aren't the true reducers, but rather just emulate them._
 
 ## Example of Reducer
 
