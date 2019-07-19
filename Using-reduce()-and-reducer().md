@@ -1,10 +1,8 @@
-## Descriptions
+## Introduction
 
 **_reduce_** is similar in purpose to Javascript's **_reduce_** method.  However, it is intended to operate on a dataset, not an array, and so many concepts are quite different. 
 
 **_reduce_** works in tandem with **_reducers_**.  The former is the outer function used in the **_FluentDB_** chain.  The latter are specific functions operating on individual properties, or _columns_.  
-
-## Syntax
 
 Assuming **_FluentDB_** is imported as '$$', you would reduce like this:
 
