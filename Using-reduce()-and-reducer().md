@@ -14,13 +14,15 @@ Assuming **_FluentDB_** is imported as '$$', you would reduce like this:
 
 The following reducers are built into the core **_FluentDB_** structure:
 
-* first() // the first non-null item
-* last() // the last non-null item
-* sum() 
-* count()
-* avg() // Average
-* mad() // Mean Absolute Deviation
-* cor() // Correlation
+|<b>REDUCER</b>|<b>DESCRIPTION</b>|
+|---|:--|
+|first()|the first non-null item|
+|last()|the last non-null item|
+|sum()|sum of the items|
+|count()|count of the items|
+|avg()|average of the items|
+|mad()|mean absolute deviation of the items|
+|cor()|correlation between two items|
 
 ## Ungrouping Behavior
 
