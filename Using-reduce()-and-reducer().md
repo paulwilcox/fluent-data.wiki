@@ -38,8 +38,6 @@ Aggregations are then performed.  In particular, the first customer in each grou
 
 Upon execution, the aggregated data for 'o' is retrieved.  The result is one row for every customer.
 
-Note that if you comment out the line beginning with '.group', a one-item array will result for dataset 'o' (as opposed to a 'naked' object not wrapped in an array).  
-
     import { sample } from '../dist/FluentDB.sample.client.js';
     import $$ from '../dist/FluentDB.client.next.js';
 
@@ -55,6 +53,8 @@ Note that if you comment out the line beginning with '.group', a one-item array 
         .execute(o => o);
 
     console.log(grouped);
+
+Note that if you comment out the line beginning with '.group', a one-item array will result for dataset 'o' (as opposed to a 'naked' object not wrapped in an array).  
 
 ## Custom Reducers
 
