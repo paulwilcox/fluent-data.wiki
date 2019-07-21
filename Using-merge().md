@@ -26,9 +26,13 @@ The following example loads the 'customers' and 'potentialCustomers' arrays samp
     let merged = 
         $$({
             c: sample.customers, 
-            pc: sample.potentialCustomers
+            pc: sample.potentialCustomers,
+            s: sample.shoplifters
         })
         .merge('upsert', c => c.id, pc => pc.id)
+        .merge('delete', c => c.id, s => s.id)
         .execute(c => c);
       
     console.log(merged);
+
+
