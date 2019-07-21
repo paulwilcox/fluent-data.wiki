@@ -1,4 +1,16 @@
+## Introduction
+
 **_print_** places the results of a **_FluentDB_** dataset into an html object.  The results are structured as a formatted table, with paging capabilities.
+
+The syntax looks like this:
+
+    FluentDBObject.print(
+        dataset_name => mapper, 
+        'cssSelector', 
+        'caption'
+    );
+
+The first parameter maps the rows of a dataset before printing.  To print 'as-is', simply return the parameter of the mapping function.  So, for instance, for a dataset named 'c', pass 'c => c' to show the contents of the dataset.  But, of course, put in stronger mapping logic as desired.
 
 ## Example: Printing FluentDB data
 
