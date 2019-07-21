@@ -102,7 +102,6 @@ The following operations are available on **_FluentDB_**:
 * [print](Using-print()): Show a dataset as an html table. 
 * [merge](Using-merge()): Merge values from a source dataset into a target dataset.  
 * **printExternal**: same as print(), except it prints from a source outside of FluentDB.
-* **mergeExternal**: Same as merge(), except it merges into a source outside of FluentDB.
 * **execute**: Execution of all functions above is deferred until execute() is run.
 
 ## The future
@@ -114,3 +113,4 @@ The following operations are available on **_FluentDB_**:
   - Add 'exists' to join operations as a semi-join
   - Add set-theoretical operations such as 'union', 'intersect', 'except' and the like to merge.
   - Bug in 'print' paging controls when more than one table is printed
+  - merging with external source is not working. 
