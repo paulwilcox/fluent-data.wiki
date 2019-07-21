@@ -21,7 +21,18 @@ or
         {id: 6, student: "c", score: 9 }
     ].
 
+Sample data can be found as the 'sample' object in 'FluentDB.sample.client.js'.  
+
+    import { sample } from "../dist/FluentDB.sample.client.js";
+    console.log(sample.students, sample.scores);
+
+The **_FluentDB_** class is the default export in 'FluentDB.client.[version].js'.  In the wiki examples, **_FluentDB_** is imported as '$$', but of course you can import as any name you desire.
+
+    import $$ from "../dist/FluentDB.client.next.js";
+
 Instantiate a **_FluentDB_** class as follows:
+
+    import $$ from "../dist/FluentDB.client.next.js";
 
     $$({ st: students, sc: scores })
 
