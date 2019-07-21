@@ -36,7 +36,7 @@ Instantiate a **_FluentDB_** class as follows:
 
     $$({ st: students, sc: scores })
 
-**_FluentDB_**, then, is to be considered a miniature database.
+The purpose of **_FluentDB_** is to hold and operate on multiple datasets.  Therefore, **_FluentDB_** is a miniature database.
 
 **_FluentDB_** also works with IndexedDb.  If 'scores' were an objectstore inside an indexedDb database called 'sampleIdb', you would instantiate as follows:
 
