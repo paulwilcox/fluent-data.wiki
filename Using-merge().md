@@ -18,7 +18,7 @@ The following operations are supported:
 
 <h2>Example</h2>
 
-The following example loads the 'customers' and 'potentialCustomers' arrays sample datasets into a new **_FluentDB_** instance and names them 'c' and 'pc', respectively.  It then upserts the contents of pc into c wherever they match on the 'id' property.  Upon execution, the contents of 'c' are selected, which now includes the records from 'potentialCustomers'.  
+The following example loads the 'customers', 'potentialCustomers', and 'shoplifters' sample datasets into a new **_FluentDB_** instance and names them 'c', 'pc', and 's', respectively.  It then upserts the contents of pc into c wherever they match on the 'id' property.  It then deletes any contents found in c that exist in s, again based on the 'id' property.  Upon execution, the contents of 'c' are selected, which now includes the records from 'potentialCustomers' and excludes any 'shoplifters'.  
 
     import { sample } from "../dist/FluentDB.sample.client.js";
     import $$ from "../dist/FluentDB.client.next.js";
