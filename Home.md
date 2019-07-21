@@ -92,4 +92,6 @@ The following operations are available on **_FluentDB_**:
   - When two datasets have a property of the same name, one is overwritten by the other.  Go back to an old approach or use an alternate approach where originaldb.propname is created, one for each db.
   - Consider creating a version of join that does not output to a new dataset, but rather overwrites the left dataset and perhaps deletes the right dataset.
   - Allow join to work against grouped data.
+  - Add 'exists' to join operations as a semi-join
+  - Add set-theoretical operations such as 'union', 'intersect', 'except' and the like to merge.
   - Bug in 'print' paging controls when more than one table is printed
