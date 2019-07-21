@@ -16,7 +16,7 @@ The following operations are supported:
 * <b>Upsert:</b> _Logic of insert and update combined_
 * <b>Full:</b> _Upsert, and also delete the target record if not found in the source_
 
-<h2>Example</h2>
+## Example: merging into a FluentDB dataset
 
 The following example loads the 'customers', 'potentialCustomers', and 'shoplifters' sample datasets into a new **_FluentDB_** instance and names them 'c', 'pc', and 's', respectively.  It then upserts the contents of pc into c wherever they match on the 'id' property.  It then deletes any contents found in c that exist in s, again based on the 'id' property.  Upon execution, the contents of 'c' are selected, which now includes the records from 'potentialCustomers' and excludes any 'shoplifters'.  
 
@@ -35,4 +35,32 @@ The following example loads the 'customers', 'potentialCustomers', and 'shoplift
       
     console.log(merged);
 
+## Example: merging into an external dataset
 
+Consider the following function that logs the output of an IndexedDB object store:
+
+    // Just for testing, probably best to write in
+    // some 'onerror' functions in any real version.
+    function logIdbStore (database, storeName) { 
+        window.indexedDB.open(database).onsuccess = event => 
+        event.target.result
+            .transaction(storeName)
+            .objectStore(storeName).getAll().onsuccess = event => 
+                console.log(event.target.result);
+    }
+
+The following example does the same as the first example, except that the 'customers' dataset, which is the target of the merge, is an IndexedDB objectStore.  logIdbStore is used to show the state of 'customers' before and after merge.
+
+    logIdbStore('sample', 'customers');
+
+    $$({
+        sam: $$.idb('sample'),
+        c: sam => 'customers', 
+        pc: sample.potentialCustomers,
+        s: sample.shoplifters
+    })
+    .merge('upsert', c => c.id, pc => pc.id)
+    .merge('delete', c => c.id, s => s.id)
+    .execute();
+
+    logIdbStore('sample', 'customers');
