@@ -8,7 +8,11 @@
 
 The syntax looks like this:
 
-    FluentDBObject.merge('operation', targetStore => targetStore.key, sourceStore => sourceStore.key)
+    FluentDBObject.merge(
+        'operation', 
+        targetStore => targetStore.key, 
+        sourceStore => sourceStore.key
+    );
 
 The following operations are supported:
 
