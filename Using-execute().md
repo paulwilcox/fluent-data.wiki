@@ -71,8 +71,12 @@ The datasets for the 'db' variable are then examined.  After this examination, t
     if (criticalOnly)
         db.filter(o => o.rating < 10);
 
-    console.log(db.value.datasets);
+    console.log(db.value.datasets); 
+    // logs an empty array, because none of the 
+    // commands above have yet been executed
 
     let orders = db.execute(o => o);
 
     console.log(orders); 
+    // logs the filtered rows of 'o', because the 
+    // commands have now been executed
