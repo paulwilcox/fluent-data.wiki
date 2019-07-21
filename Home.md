@@ -55,23 +55,33 @@ The same can be said for mongoDb on the server:
 
 ## Syntax
 
-Operations on **_FluentDB_** datasets typically involve arrow functions inside chained method calls.  The parameters of the arrow functions are taken to refer to the object aliases of the loaded datasets.  Consider, for instance:
+Operations on **_FluentDB_** datasets typically involve arrow functions inside chained method calls.  The return value of most methods is the **_FluentDB_** instance calling the method.  This chaining approach is often referred to as 'fluent' syntax.  Hence the name 'FluentDB'.
+
+One significant feature of **_FluentDB_** is that the parameters of the arrow functions refer to the object aliases of the loaded datasets.  So, for instance, the 'sc' parameter in the filter method below refers to the 'scores' dataset that was passed in during instantiation: 
 
     $$({ sc: scores, st: students })
-        .filter(sc => sc.score != 0) 
-        .join((sc,st) => sc.student == st.id)
-        .orderBy(sc => [sc.score])
-        .groupBy(st => st.name)
-        .map('tm', (sc,st) => ({
-            scoreId: sc.id, 
-            studentId: sc.student, 
-            student: st.name, 
-            score: sc.score
-        }))
-        .print(tm => tm, "#someHtmlDivId", "FluentDB Result Js") 
-        .execute();
+    .filter(sc => sc.score != 0) 
 
-Which will cause **print** to display:
+These features promote concise syntax:
+
+    $$({ 
+        sc: sample.scores, 
+        st: sample.students 
+    })
+    .filter(sc => sc.score != 0) 
+    .join('sct', 'inner', (sc,st) => sc.student == st.id)
+    .sort(sct => sct.score)
+    .group(sct => sct.name)
+    .map(sct => ({
+        scoreId: sct.id, 
+        studentId: sct.student, 
+        student: sct.name, 
+        score: sct.score
+    }))
+    .print(sct => sct, "#someHtmlDivId", "FluentDB Result Js") 
+    .execute();
+
+The example above will cause **print** to display:
 
 ![Results](https://github.com/paulwilcox/FluentDB/blob/master/example/javascript.png).
 
