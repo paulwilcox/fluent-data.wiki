@@ -1,3 +1,5 @@
+## Introduction
+
 **_merge_** causes a change in a target table's data based on records from a source table.  It has three parameters:
 
 * <b>operation:</b> _The type of merge to conduct_
