@@ -34,7 +34,7 @@ Because no parameter is passed to **_execute_**, the entire structure of the **_
 
 ## Example: Returning data for a particular dataset
 
-    Because the parameterless use of **_execute_** returns an object that requires deep traversal to get to a particular dataset's rows, a mapping function can be passed to **_execute_** to output the rows directly.
+Because the parameterless use of **_execute_** returns an object that requires deep traversal to get to a particular dataset's rows, a mapping function can be passed to **_execute_** to output the rows directly.
 
 The example below bypasses the need for the deep traversal of the 'results' variable because the parameterized use of **_execute_** returns a slightly transformed version of the rows from 'o' directly.
 
@@ -55,3 +55,24 @@ The example below bypasses the need for the deep traversal of the 'results' vari
 
 Of course, to return data from 'o' 'as-is', just pass 'o => o' to **_execute_**.
 
+## Example: Breaking up the logic, highlighting deferred execution
+
+As before, the example below loads the 'orders' and 'customers' data into a **_FluentDB_** instance as 'o' and 'c', respectively.  However, before any methods are invoked, the instance is loaded into the variable 'db'.  Then, the 'o' dataset in 'db' is _set_ to be filtered if 'criticalOnly' is set to 'true', which it is (but this filtering does not yet take place).  
+
+The datasets for the 'db' variable are then examined.  After this examination, the filter command is actually invoked by the use of **_execute_**, and, due to the mapping parameter, the rows of the 'o' dataset are returned (as-is). 
+
+    let criticalOnly = true;
+
+    let db = $$({
+        o: sample.orders, 
+        c: sample.customers
+    });
+
+    if (criticalOnly)
+        db.filter(o => o.rating < 10);
+
+    console.log(db.value.datasets);
+
+    let orders = db.execute(o => o);
+
+    console.log(orders); 
