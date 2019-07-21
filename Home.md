@@ -101,7 +101,6 @@ The following operations are available on **_FluentDB_**:
 * [reduce](Using-reduce()-and-reducer()): Aggregate a dataset.  Custom aggregations are possible.
 * [print](Using-print()): Show a dataset as an html table. 
 * [merge](Using-merge()): Merge values from a source dataset into a target dataset.  
-* **printExternal**: same as print(), except it prints from a source outside of FluentDB.
 * **execute**: Execution of all functions above is deferred until execute() is run.
 
 ## The future
