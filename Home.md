@@ -81,7 +81,7 @@ The following operations are available on **_FluentDB_**:
 * [group](Using-group()): Group rows of a dataset into nested arrays internally sharing a common criteria.
 * [reduce](Using-reduce()-and-reducer()): Aggregate a dataset.  Custom aggregations are possible.
 * [print](Using-print()): Show a dataset as an html table. 
-* **merge**: Merge values from one dataset into another.  Inspired by slowly-changing-dimension approach.  More documentation to come on this.  
+* [merge](Using-merge()): Merge values from a source dataset into a target dataset.  
 * **printExternal**: same as print(), except it prints from a source outside of FluentDB.
 * **mergeExternal**: Same as merge(), except it merges into a source outside of FluentDB.
 * **execute**: Execution of all functions above is deferred until execute() is run.
