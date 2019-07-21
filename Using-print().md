@@ -41,7 +41,7 @@ The following example loads the 'orders' array of objects as a dataset into a ne
 
 ## Example: Printing external database data
 
-The following example loads the 'sample' database from IndexedDB as an external database connecter and uses it to load the 'customers' objectStore.  It also loads the 'potentialCustomers' and 'shoplifters' datasets from the standard sample.  It names these datasets 'c', 'pc', and 's', respectively.  Then 'c' is appended as-is to the html of the 'results' div with the caption 'Before Merge'.  'c' is then the target of two merge operations, which transforms its state.  This new state is then appended to the 'results' div.  
+The following example loads the 'sample' database from IndexedDB as an external database connecter and uses it to load the 'customers' objectStore.  It also loads the 'potentialCustomers' and 'shoplifters' datasets from the standard sample.  It names these datasets 'c', 'pc', and 's', respectively.  Then 'c' is appended as-is to the html of the 'results' div with the caption 'Before Merges'.  'c' is then the target of two merge operations, which transforms its state.  This new state is then appended to the 'results' div with the caption 'After Merges'.  
 
     <div id='results'></div>
 
