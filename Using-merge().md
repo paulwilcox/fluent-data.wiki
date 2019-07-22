@@ -78,7 +78,7 @@ The following example does the same as the first example, except that the 'custo
 
     logIdbStore('sample', 'customers');
 
-## Example: Merging using custom operation
+## Example: merging using custom operation
 
 The following example loads the 'customers', 'potentialCustomers', into a new **_FluentDB_** instance as 'c' and 'pc'.  It then updates pc into c wherever they match on the 'id' property, and deletes any row in c not matched by pc.  Upon execution, the contents of 'c' are selected.  
 
