@@ -113,3 +113,4 @@ The following operations are available on **_FluentDB_**:
   - Add set-theoretical operations such as 'union', 'intersect', 'except' and the like to merge.
   - Bug in 'print' paging controls when more than one table is printed
   - merging with external source is not working. 
+  - Allow passing sorting function to sort logic.  Or otherwise make it easier to do descending sorts.
