@@ -22,6 +22,13 @@ The following operations are supported:
 * <b>Upsert:</b> _Logic of insert and update combined_
 * <b>Full:</b> _Upsert, and also delete the target record if not found in the source_
 
+For the rare instance in which the above operations will not cover a need, a four-item boolean array can also be passed to the operation parameter.  It works as follows:
+
+* <b>Position 0:</b> _Update if matched_
+* <b>Position 1:</b> _Delete if matched_
+* <b>Position 2:</b> _Insert if no target_
+* <b>Position 3:</b> _Delete if no source_
+
 ## Example: merging into a FluentDB dataset
 
 The following example loads the 'customers', 'potentialCustomers', and 'shoplifters' sample datasets into a new **_FluentDB_** instance and names them 'c', 'pc', and 's', respectively.  It then upserts the contents of pc into c wherever they match on the 'id' property.  It then deletes any contents found in c that exist in s, again based on the 'id' property.  Upon execution, the contents of 'c' are selected, which now includes the records from 'potentialCustomers' and excludes any 'shoplifters'.  
@@ -70,3 +77,17 @@ The following example does the same as the first example, except that the 'custo
     .execute();
 
     logIdbStore('sample', 'customers');
+
+## Example: Merging using custom operation
+
+The following example loads the 'customers', 'potentialCustomers', into a new **_FluentDB_** instance as 'c' and 'pc'.  It then updates pc into c wherever they match on the 'id' property, and deletes any row in c not matched by pc.  Upon execution, the contents of 'c' are selected.  
+
+    import { sample } from "../dist/FluentDB.sample.client.js";
+    import $$ from "../dist/FluentDB.client.next.js";
+
+    let merged = 
+        $$({ c: sample.customers, pc: sample.potentialCustomers })
+        .merge([true, false, false, true], c => c.id, pc => pc.id)
+        .execute(c => c);
+      
+    console.log(merged);
