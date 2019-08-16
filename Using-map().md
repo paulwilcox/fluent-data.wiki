@@ -17,4 +17,27 @@ The following example loads the **_orders_** array of objects as a dataset into 
 
     console.log(ratingFlags);
 
+But sometimes you have to deal with datasets having many fields.  It can be cumbersome to select all fields from a row except for one, or to select all fields, but then rename one.  Three facts can help save you some typing:
+
+1. Javascript's spread operator (...) will insert all the properties of one object and place it into another.
+2. **_FluentDB_** will delete any field in an object with a value of undefined.
+3. Javascript syntax allows for multiple keys of the same name, but it will process each key in order leaving only the value of the final key.
+
+In the following code, we populate our results with the fields of 'o', then delete the 'customer' and 'speed' keys of 'o', and then we effectively rename the 'id' field to 'orderId' by copying it under a new key and then deleting the old key:
+
+    let mapped = 
+        $$({ o: sample.orders })
+        .map(o => ({
+            ...o,
+            customer: undefined,
+            speed: undefined,
+            orderId: o.id,
+            id: undefined
+        }))
+        .execute(o => o);
+
+    console.log(mapped);
+
+'o' could have dozens of fields and this is still all that would have to be typed.
+
 Note that the use of **_map_** can be similar to the use of **_execute_** with a parameter.  See [this](Differentiating-map()-from-execute()) page to differentiate their use.
