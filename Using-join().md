@@ -45,7 +45,7 @@ Finally, the commands are executed the results of 'opc' are returned.
             'opc',
             'left loop', 
             (o,c) => o.customer == c.id,
-            (o,c) => ({ ...o, ...c, order: o.id, id: undefined })
+            (o,c) => ({ ...c, ...o, order: o.id, id: undefined })
         )
         .execute(opc => opc);
 
