@@ -4,7 +4,7 @@
 
 There are three types of functions you can pass to **_sort_**.  
 
-- <b>Two-Parameter Comparison Function:</b> If you pass a function with two parameters that returns a an integer value, then the sort will work in the same way that Javascript's _Array.sort_ works when utilizing the optional comparison function parameter.  The only difference is that in **_FluentDB_**, the first parameter is bound in that it must be the name of the dataset it seeks to sort.  The second parameter is free, though it is recommended that it be named similarly to the first dataset.  So, for instance, if you wish to sort dataset 'o'.  You may want to pass:
+- <b>Two-Parameter Comparison Function:</b> If you pass a function with two parameters that returns a an integer value, then the sort will work in the same way that Javascript's _Array.sort_ works when utilizing the optional comparison function parameter.  The only difference is that in **_FluentDB_**, the first parameter is bound in that it must be the name of the dataset it seeks to sort.  The second parameter is free, though it is recommended that it be named similarly to the first.  So, for instance, if you wish to sort dataset 'o'.  You may want to pass:
 
     (o,o2) => o.prop > o2.prop ? 1 : o.prop < o2.prop ? -1 : 0
 
