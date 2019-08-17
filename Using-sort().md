@@ -1,6 +1,6 @@
 **_sort_** arranges the rows of a dataset in order.  Pass in a function that returns a value, or an array of values.  The parameter name is important, as it is matched to the name of the dataset it should act on.  If the function returns an array of values, then the dataset will be sorted in multiple levels, according to the values at each position in the array, respectively. 
 
-##Example: multi-parameter boolean function
+## Example: multi-parameter boolean function
 
 The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a sort logic on 'o' that sorts primarily by customer, and secondarily by product rating (in reverse order).  Upon execution, it retrieves the sorted data for 'o'.  
 
@@ -20,7 +20,7 @@ The following example loads the **_orders_** array of objects as a dataset into 
 
     console.log(sorted);
 
-##Example: single parameter array function
+## Example: single parameter array function
 
 As you can see, primary and seondary sorting and reverse order sorting can make the required sort function quite complex and difficult to follow.  That is why **_FluentDB_** offers another equivalent way to perform such sorting:
 
