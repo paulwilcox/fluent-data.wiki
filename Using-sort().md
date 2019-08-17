@@ -8,7 +8,7 @@ There are three types of functions you can pass to **_sort_**.
 
 - <b>One-Parameter Array Function:</b> If you pass in a function that returns an array, then the dataset will be sorted in multiple levels, according to the values at each position in the array, respectively.  The parameter name is important, as it is matched to the name of the dataset it should act on.   
 
-- <b>One-Parameter Non-Array Function:</b>: Equivalent to passing a function with the return value wrapped in an array.
+- <b>One-Parameter Non-Array Function:</b> Equivalent to passing a function with the return value wrapped in an array.
 
 ## Example: multi-parameter boolean function
 
@@ -41,7 +41,7 @@ As you can see, primary and seondary sorting and reverse order sorting can make 
 
     console.log(sorted);
 
-Here, the customer property is considered for equivalency first, then the rating property is considered, in reverse order of the values.
+Here, the customer property is considered for sorting first, then the rating property is considered, in reverse order of the values.
 
 If only one level of sorting is desired, returning an array is not required:
 
