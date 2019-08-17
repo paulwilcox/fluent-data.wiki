@@ -41,7 +41,7 @@ As you can see, primary and seondary sorting and reverse order sorting can make 
 
     console.log(sorted);
 
-Here, the customer property is considered for sorting first, then the rating property is considered, in reverse order of the values.
+Here, the customer property is considered for sorting first, then the rating property is considered in reverse order of the values.
 
 If only one level of sorting is desired, returning an array is not required:
 
