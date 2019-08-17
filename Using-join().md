@@ -51,3 +51,17 @@ Finally, the commands are executed the results of 'opc' are returned.
 
     console.log(joined);
 
+## Example: array of mapping functions for matching logic
+
+In the example below, an inner join is performed between the 'product' field in the 'o' dataset and the 'id' field in the 'p' dataset.  Note that an array is passed to the matchingLogic parameter.  The array has two items, each composed of object selectors.  A match is determined based on the _value_ equality of these object selectors.  
+
+    let joined = 
+        $$({
+            o: sample.orders,
+            p: sample.products,
+            c: sample.customers
+        })
+        .join([o => o.product, p => p.id])
+        .execute(o => o);
+
+    console.log(joined);
