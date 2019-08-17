@@ -19,7 +19,7 @@ Joins act as follows:
 * A **_right join_** will do the reverse, returning any right row whether it was matched or not.
 * A **_full join_** will do it all.  Namely, it will return merged rows for matches, and unmerged rows for unmatched left and right rows.
 
-## Example: boolean function for matching logic
+## Example: boolean function for matchingLogic
 
 In the example below, 'orders', 'products', and 'customers' are loaded into a new **_FluentDB_** as datasets 'o', 'p', and 'c' respectively.  
 
@@ -51,7 +51,7 @@ Finally, the commands are executed the results of 'opc' are returned.
 
     console.log(joined);
 
-## Example: array of mapping functions for matching logic
+## Example: array of mapping functions for matchingLogic
 
 In the example below, an inner join is performed between the 'product' field in the 'o' dataset and the 'id' field in the 'p' dataset.  Note that an array is passed to the matchingLogic parameter.  The array has two items, each composed of object selectors.  A match is determined based on the _value_ equality of these object selectors.  
 
