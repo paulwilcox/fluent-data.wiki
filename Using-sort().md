@@ -10,7 +10,7 @@ There are three types of functions you can pass to **_sort_**.
 
 - <b>One-Parameter Non-Array Function:</b> Equivalent to passing a function with the return value wrapped in an array.
 
-## Example: multi-parameter boolean function
+## Example: multi-parameter function (looks like classic javascript)
 
 The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a sort logic on 'o' that sorts primarily by customer, and secondarily by product rating (in reverse order).  Upon execution, it retrieves the sorted data for 'o'.  
 
@@ -30,7 +30,7 @@ The following example loads the **_orders_** array of objects as a dataset into 
 
     console.log(sorted);
 
-## Example: single parameter array function
+## Example: single parameter function (easier on the eyes)
 
 As you can see, primary and seondary sorting and reverse order sorting can make the required sort function quite complex and difficult to follow.  That is why **_FluentDB_** offers another equivalent way to perform such sorting:
 
