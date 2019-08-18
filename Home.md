@@ -50,8 +50,11 @@ Note that the 'sam' property is not a dataset, but rather a connector to an exte
 
 The same can be said for mongoDb on the server:
 
-    $$({ sam: $$.mongo('sampleIdb'), c: sam => 'customers', o: orders }) 
-
+    $$({ 
+        sam: $$.mongo('mongodb://localhost:27017/sampleMongo'), 
+        c: sam => 'customers', 
+        o: orders 
+    }) 
 
 ## Syntax
 
