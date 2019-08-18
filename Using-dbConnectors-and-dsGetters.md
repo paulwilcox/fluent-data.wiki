@@ -48,7 +48,7 @@ The only observable difference is that 'result' is now a Promise returning an ar
 
 **_FluentDB_** also has a dbConnector and dsGetter for MongoDB built into the core.  As with 'sampleIdb', there is a library built to help set up a sample mongo database: FluentDB.sampleMongo.js.  In the following code, a function is created called _getJson_ which, after giving the option to rebuild the sample mongo database, interacts with mongo in the same way we previously interacted with IndexedDB.  After execution, we take the results and convert them to JSON, in preparation for consumption by the client.
 
-    // server.scratch.js
+    // server-side file
 
     let sampleMongo = require('../dist/FluentDB.sampleMongo.js');
     let $$ = require('../dist/FluentDB.server.next.js');
@@ -78,7 +78,7 @@ The only observable difference is that 'result' is now a Promise returning an ar
 
 In the source code, the server is started and routing is handled (primitively) in server.js.  The _getJson_ function we created is utilized to create the response when '/scratch' is called in the url:
 
-    // server.js
+    // server-start file
 
     let http = require('http');
     let fs = require('fs');
