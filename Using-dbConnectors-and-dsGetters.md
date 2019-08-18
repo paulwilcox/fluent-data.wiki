@@ -114,3 +114,4 @@ This can then be fetched from the client.  In the source code, this is done in '
 
 ## Creating your own dsConnector and dsGetter
 
+**_FluentDB_** is built with the possibility of creating custom dbConnectors and dsGetters in mind.  Documentation for this will come in the future.
