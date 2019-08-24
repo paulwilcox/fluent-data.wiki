@@ -114,12 +114,16 @@ This can then be fetched from the client.  In the source code, this is done in '
 
 ## Creating your own dsConnector and dsGetter
 
-**_FluentDB_** is built with the possibility of creating custom dbConnectors and dsGetters in mind.  Let's rebuild the Mongo connector, but with a custom object, just to see how the process works.  In the example below, a 'connector' class and a 'getter' class are created by extending `FluentDB.dbConnector` and `FluentDB.dsGetter`, respectively.  These are placed inside 'customGetterConnector.js'.  The exported object is simply a function that simply instantiates a new connector.
+**_FluentDB_** is built with the possibility of creating custom dbConnectors and dsGetters in mind.  Let's rebuild the Mongo connector, but with a custom object, just to see how the process works.  
 
-    // customGetterConnector.js
+We will first need the `MongoClient` and `FluentDB`.
 
     let MongoClient = require('mongodb').MongoClient;
     let $$ = require('../dist/FluentDB.server.next.js');
+
+Within `FluentDB`, there is a `dbConnector` class.  Create a class called `connector` that extends `dbConnector`.  In the constructor, allow passage of the mongo url, call `super` to execute what's required to construct the base `dbConnector` class, and then use the url to connect to MongoDB.  Store this connection into a variable on the instance (in this case `client`.  
+
+Then create the required `dsGetter` method.  This accepts the name of a collection (i.e. a dataset or table) as a parameter, and it returns an instance of `getter`, which will be created momentarially, and which accepts the collection name and the connection.
 
     class connector extends $$.dbConnector {
 
@@ -134,10 +138,15 @@ This can then be fetched from the client.  In the source code, this is done in '
 
     } 
 
+Next, create a `getter` class, which will extend `FluentDB.dsGetter`.  Call `super` to execute the base class constructor.  then store the collectionName and connector parameters so that the class methods can access them.  Finally (as far as the constructor goes), create an empty property `filterFunc`.  
+
+Two methods are required for any class extending `dsGetter` -- `filter` and `map`.  You can implement them as you wish, but notice below that `filter` never communicates with `MongoDB`.  Rather, it simply accepts a function (preferrably a lambda) as a parameter and stores it into the `filterFunc` property on the instance.  If the method is called again, the filter rule is simply added atop what exists.
+
+Only in `map` do we finally reach out to `MongoDB`.  But, when we do, we make use of both the mapping function passed in to the `map` method, but we also make use of any previously stored filters.  This is so that mapping and filtering happens simultaneously.  
+
     class getter extends $$.dsGetter {
 
         constructor (collectionName, connector) {
-            console.log('here');
             super();
             this.collectionName = collectionName;
             this.connector = connector;
@@ -182,13 +191,17 @@ This can then be fetched from the client.  In the source code, this is done in '
 
     } 
 
+We can then export our work.  We only need to export the connector.  Below it is exported as wrapped inside a function that calls the constructor.  It is placed inside 'customConnector.js'.
+
+    // customConnector.js
+
     module.exports = function (url) { return new connector(url) };
 
-We can now import this file and build our query just as we did earlier, but this time using our custom objects:
+We can now import this file and build our query just as we did earlier, but this time using our custom object:
 
     let sampleMongo = require('../dist/FluentDB.sampleMongo.js');
     let $$ = require('../dist/FluentDB.server.next.js');
-    let customConnector = require('./customConnectorGetter.js');
+    let customConnector = require('./customConnector.js');
 
     module.exports.getJson = async function (resetMongo) {
 
