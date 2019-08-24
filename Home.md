@@ -106,7 +106,7 @@ The following operations are available on **_FluentDB_**:
 * [merge](Using-merge()): Merge values from a source dataset into a target dataset.  
 * [execute](Using-execute()): Execution of all functions above are deferred until execute() is run.
 
-_FluentDB_ can also [connect](Using dbConnectors and dsGetters) to external datasources such as IndexedDB and MongoDB.
+_FluentDB_ can also [connect](Using-dbConnectors-and-dsGetters) to external datasources such as IndexedDB and MongoDB.
 
 ## The future
 
