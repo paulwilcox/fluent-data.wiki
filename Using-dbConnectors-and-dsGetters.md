@@ -142,7 +142,7 @@ Next, create a _getter_ class, which will extend **_FluentDB.dsGetter_**.  Call 
 
 Two methods are required for any class extending _dsGetter_: **_filter_** and **_map_**.  You can implement them as you wish, but notice below that _filter_ never communicates with _MongoDB_.  Rather, it simply accepts a function (preferrably a lambda) as a parameter and stores it into the 'filterFunc' property on the instance.  If the method is called again, the filter rule is simply added atop what exists.
 
-Only in **_map_** do we finally reach out to `MongoDB`.  When we do, we make use of the mapping function passed in to the _map_ method, but we also make use of any previously stored filters.  This is so that mapping and filtering happens simultaneously.  
+Only in **_map_** do we finally reach out to _MongoDB_.  When we do, we make use of the mapping function passed in to the _map_ method, but we also make use of any previously stored filters.  This is so that mapping and filtering happens simultaneously.  
 
     class getter extends $$.dsGetter {
 
