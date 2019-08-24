@@ -1,5 +1,7 @@
 Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
 
+**I am close to release of Version 1!**  See 'The Future' below.  
+
 ## Datasets and Instantiation
 
 A **dataset** is an array of objects with named properties, such as:
@@ -128,3 +130,10 @@ _FluentDB_ can also [connect](Using-dbConnectors-and-dsGetters) to external data
 ### Known Bugs
 
   - When more than one table is printed, paging controls in resulting tables are a problem
+
+### Before Version 1 Release
+
+  - Add unit-testing to release workflow.
+  - Report on performance-testing.
+  - Ensure license statement appears correctly on minified documents.
+
