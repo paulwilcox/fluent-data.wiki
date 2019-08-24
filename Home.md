@@ -1,6 +1,6 @@
-Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
+**I am close to release of Version 1!  See 'The Future' below.**  
 
-**I am close to release of Version 1!**  See 'The Future' below.  
+Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
 
 ## Datasets and Instantiation
 
