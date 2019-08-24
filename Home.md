@@ -108,14 +108,23 @@ The following operations are available on **_FluentDB_**:
 
 _FluentDB_ can also [connect](Using-dbConnectors-and-dsGetters) to external datasources such as IndexedDB and MongoDB.
 
-## The future
+## The Future
 
-  - Document how to add an external database connector (such as if someone wanted to build one for Postgre).
-  - When two datasets have a property of the same name, one is overwritten by the other.  Go back to an old approach or use an alternate approach where originaldb.propname is created, one for each db.
-  - Consider creating a version of join that does not output to a new dataset, but rather overwrites the left dataset and perhaps deletes the right dataset.
+### Desired Features for the Core
+
   - Allow join to work against grouped data.
-  - Add 'exists' to join operations as a semi-join
-  - Add set-theoretical operations such as 'union', 'intersect', 'except' and the like to merge.
-  - Bug in 'print' paging controls when more than one table is printed
-  - merging with external source is not working. 
-  - Allow passing sorting function to sort logic.  Or otherwise make it easier to do descending sorts.
+  - Add 'exists' and 'not exists' to join operations as a semi and anti-semi-joins
+  - Add set-theoretical operations such as 'union', 'intersect', 'except'.
+
+### Possible Directions for Companion Libraries
+
+  - **_Statistics_**: Special aggregations for statistical use.
+  - **_Math_**: Special datasets that allow matrix operations, linear algebra, and the like.
+  - **_Dimensions_**: working with multi-dimensional data.
+  - **_GraphTheory_**: Graph-theoretical operations
+  - **_UserFocus_**: Graphing capabilities and user interfaces that tie well to _FluentDB_.
+  - **_FullDB_**: Indexing, cascading, query hints, and other features expected of a relational database.  Maybe an ORM.
+
+### Known Bugs
+
+  - When more than one table is printed, paging controls in resulting tables are a problem
