@@ -114,4 +114,101 @@ This can then be fetched from the client.  In the source code, this is done in '
 
 ## Creating your own dsConnector and dsGetter
 
-**_FluentDB_** is built with the possibility of creating custom dbConnectors and dsGetters in mind.  Documentation for this will come in the future.
+**_FluentDB_** is built with the possibility of creating custom dbConnectors and dsGetters in mind.  Let's rebuild the Mongo connector, but with a custom object, just to see how the process works.  In the example below, a 'connector' class and a 'getter' class are created by extending `FluentDB.dbConnector` and `FluentDB.dsGetter`, respectively.  These are placed inside 'customGetterConnector.js'.  The exported object is simply a function that simply instantiates a new connector.
+
+    // customGetterConnector.js
+
+    let MongoClient = require('mongodb').MongoClient;
+    let $$ = require('../dist/FluentDB.server.next.js');
+
+    class connector extends $$.dbConnector {
+
+        constructor (url) {
+            super();
+            this.client = MongoClient.connect(url, { useNewUrlParser: true });
+        }
+
+        dsGetter(collectionName) {
+            return new getter(collectionName, this.client);
+        }
+
+    } 
+
+    class getter extends $$.dsGetter {
+
+        constructor (collectionName, connector) {
+            console.log('here');
+            super();
+            this.collectionName = collectionName;
+            this.connector = connector;
+            this.filterFunc;
+        }
+
+        filter(filterFunc) {
+
+            if (!this.filterFunc) 
+                this.filterFunc = filterFunc;
+            else 
+                this.filterFunc = this.filterFunc && filterFunc;
+
+            return this;
+
+        }
+
+        map(mapFunc) {
+                
+            return this.connector
+                .then(async client => {
+                    
+                    let db = client.db();
+                    let filterFunc = this.filterFunc || (x => true);
+                        
+                    let results = [];
+
+                    await db.collection(this.collectionName)
+                        .find()
+                        .forEach(record => {
+                            if (filterFunc(record))
+                                results.push(mapFunc(record));
+                        });
+
+                    client.close(); 
+                    
+                    return results;
+
+                });
+
+        }
+
+    } 
+
+    module.exports = function (url) { return new connector(url) };
+
+We can now import this file and build our query just as we did earlier, but this time using our custom objects:
+
+    let sampleMongo = require('../dist/FluentDB.sampleMongo.js');
+    let $$ = require('../dist/FluentDB.server.next.js');
+    let customConnector = require('./customConnectorGetter.js');
+
+    module.exports.getJson = async function (resetMongo) {
+
+        if (resetMongo)
+            await sampleMongo('mongodb://localhost:27017/sampleMongo', true);
+
+        return $$({
+                sam: customConnector('mongodb://localhost:27017/sampleMongo'),
+                o: sam => 'orders'
+            })
+            .filter(o => o.customer == 1)
+            .map(o => ({ 
+                id: o.id, 
+                customer: o.customer, 
+                product: o.product,
+                rating: o.rating 
+            }))
+            .group(o => o.rating <= 10)
+            .reduce(o => ({ avgRating: $$.avg(o.rating) }))
+            .execute(o => o)
+            .then(db => JSON.stringify(db));
+
+    }
