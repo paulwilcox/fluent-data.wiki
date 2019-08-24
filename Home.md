@@ -92,7 +92,7 @@ The example above will cause **print** to display:
 
 Upon calling execute(), if any dataset is a promise (such as when using $$.idb() or $$.mongo()), then a promise is returned.  Otherwise, the return value is not a promise.  In either case, the core value is an object of datasets, or in other words: a miniature database.  
 
-## Operations
+## Operations and Features
 
 The following operations are available on **_FluentDB_**:
 
@@ -105,6 +105,8 @@ The following operations are available on **_FluentDB_**:
 * [print](Using-print()): Show a dataset as an html table. 
 * [merge](Using-merge()): Merge values from a source dataset into a target dataset.  
 * [execute](Using-execute()): Execution of all functions above are deferred until execute() is run.
+
+**_FluentDB_** can also [connect](Using dbConnectors and dsGetters) to external datasources such as IndexedDB and MongoDB.
 
 ## The future
 
