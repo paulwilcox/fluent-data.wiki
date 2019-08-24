@@ -12,7 +12,7 @@ These should be called inside the FluentDB constructor.  Assign them as a value 
         sam: $$.idb('sampleIdb')
     });
 
-The key used then becomes the connection alias when trying to fetch data from a dataset.  And doing this is easy.  Simply call a function that has the dsConnector alias as a parameter, and returns a string of the dataset name (aka. 'objectStore') you wish to interact with.  Assign this to a key in the constructor:
+The key used then becomes the connection alias when trying to fetch data from a dataset.  And doing this is easy.  Simply call a function that has the dsConnector alias as a parameter, and returns a string of the dataset name ('objectStore') you wish to interact with.  Assign this to a key in the constructor:
 
     $$({
         sam: $$.idb('sampleIdb'),
@@ -42,7 +42,7 @@ Now you can interact with dataset 'o' in the same way you would if the dataset w
 
     console.log(result);
 
-The only observable difference is that 'result' is now a Promise returning an array, when otherwise it would have been a regular array.
+The only observable difference is that 'result' is now a `Promise` returning an array, when otherwise it would have been a regular array.
 
 ## Interacting with MongoDB
 
@@ -116,14 +116,14 @@ This can then be fetched from the client.  In the source code, this is done in '
 
 **_FluentDB_** is built with the possibility of creating custom dbConnectors and dsGetters in mind.  Let's rebuild the Mongo connector, but with a custom object, just to see how the process works.  
 
-We will first need the `MongoClient` and `FluentDB`.
+We will first need the _MongoClient_ and **_FluentDB_**.
 
     let MongoClient = require('mongodb').MongoClient;
     let $$ = require('../dist/FluentDB.server.next.js');
 
-Within `FluentDB`, there is a `dbConnector` class.  Create a class called `connector` that extends `dbConnector`.  In the constructor, allow passage of the mongo url, call `super` to execute what's required to construct the base `dbConnector` class, and then use the url to connect to MongoDB.  Store this connection into a variable on the instance (in this case `client`.  
+Within FluentDB, there is a **_dbConnector_** class.  Create a class called 'connector' that extends _dbConnector_.  In the constructor, allow passage of the mongo url, call 'super' to execute what's required to construct the base _dbConnector_ class, and then use the url to connect to MongoDB.  Store this connection into a variable on the instance (in this case 'client').  
 
-Then create the required `dsGetter` method.  This accepts the name of a collection (i.e. a dataset or table) as a parameter, and it returns an instance of `getter`, which will be created momentarially, and which accepts the collection name and the connection.
+Then create the required **_dsGetter_** method.  This accepts the name of a collection (i.e. a dataset or table) as a parameter, and it returns an instance of 'getter', which will be created momentarially, and which accepts the collection name and the connection.
 
     class connector extends $$.dbConnector {
 
@@ -138,11 +138,11 @@ Then create the required `dsGetter` method.  This accepts the name of a collecti
 
     } 
 
-Next, create a `getter` class, which will extend `FluentDB.dsGetter`.  Call `super` to execute the base class constructor.  then store the collectionName and connector parameters so that the class methods can access them.  Finally (as far as the constructor goes), create an empty property `filterFunc`.  
+Next, create a _getter_ class, which will extend **_FluentDB.dsGetter_**.  Call 'super' to execute the base class constructor.  then store the _collectionName_ and _connector_ parameters so that the class methods can access them.  Finally (as far as the constructor goes), create an empty property 'filterFunc'.  
 
-Two methods are required for any class extending `dsGetter` -- `filter` and `map`.  You can implement them as you wish, but notice below that `filter` never communicates with `MongoDB`.  Rather, it simply accepts a function (preferrably a lambda) as a parameter and stores it into the `filterFunc` property on the instance.  If the method is called again, the filter rule is simply added atop what exists.
+Two methods are required for any class extending _dsGetter_: **_filter_** and **_map_**.  You can implement them as you wish, but notice below that _filter_ never communicates with _MongoDB_.  Rather, it simply accepts a function (preferrably a lambda) as a parameter and stores it into the 'filterFunc' property on the instance.  If the method is called again, the filter rule is simply added atop what exists.
 
-Only in `map` do we finally reach out to `MongoDB`.  But, when we do, we make use of both the mapping function passed in to the `map` method, but we also make use of any previously stored filters.  This is so that mapping and filtering happens simultaneously.  
+Only in **_map_** do we finally reach out to `MongoDB`.  When we do, we make use of the mapping function passed in to the _map_ method, but we also make use of any previously stored filters.  This is so that mapping and filtering happens simultaneously.  
 
     class getter extends $$.dsGetter {
 
