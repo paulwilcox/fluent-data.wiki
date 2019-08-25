@@ -130,7 +130,7 @@ _FluentDB_ can also [connect](Using-dbConnectors-and-dsGetters) to external data
 ### Known Bugs
 
   - When more than one table is printed, paging controls in resulting tables are a problem
-  - SampleIdb creates a database called 'sample', but a lot of the samples expect 'sampleIdb'.
+  - SampleIdb creates a database called 'sample', but a lot of the examples expect 'sampleIdb'.
 
 ### Before Version 1 Release
 
