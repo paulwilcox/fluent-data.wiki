@@ -5,9 +5,9 @@ The following example loads the **_orders_** array of objects as a dataset into 
     import { sample } from '../dist/FluentDB.sample.client.js';
     import $$ from '../dist/FluentDB.client.next.js';
 
-    let ordersForCustomer2 = 
+    let data = 
         $$({ o: sample.orders })
         .filter(o => o.customer == 2)
         .execute(o => o);
 
-    console.log(ordersForCustomer2);
+    console.log(data);
