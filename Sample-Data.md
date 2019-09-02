@@ -34,6 +34,10 @@ The server file is simply the same but in cjs syntax so that it is are consumabl
 
 This file exports a function that returns an opened IndexedDb promise that you can start working with.  It has the option to reset a given database to a refreshed state.
 
+Import it as follows:
+
+    import sampleIdb from '../dist/sampleData.idb.js';
+
 It has three parameters.  
 
 - <b>dbName:</b> The name of the database you wish to connect to
@@ -41,13 +45,11 @@ It has three parameters.
 - <b>keyPaths:</b> If reset is a object of datasets, then this is an object that shares the same keys as 'reset', but the values are strings indicating which columns are to server as the 'keyPath' property (basically the primary key).  If omitted, then 'id' is used, and if it's not present in the first row of any given dataset, then it is autoincremented.
 
 The following example creates an IndexedDb database called 'sampleData' and sets its contents to what is in sampleData.client.js.  It then outputs the store names to the console.
-
-    import sampleIdb from '../dist/sampleData.idb.js';
  
     sampleIdb('sampleData', true)
     .then(db => console.log(db.objectStoreNames));
 
-The following example does the same as the last, but now because 'sampleData' already exists, it does not need to be reset.
+The following example does the same, but now because 'sampleData' already exists, it does not need to be reset.
 
     sampleIdb('sampleData')
     .then(db => console.log(db.objectStoreNames));
@@ -62,6 +64,40 @@ The following example resets 'sampleData' with custom data. The keyField for tab
     sampleIdb('sampleData', data, { table1: 'a', table2: 'x'})
     .then(db => console.log(db.objectStoreNames));
 
+## sampleData.mongo.js
 
+This file works similarly to sampleData.idb.js.  Of course, instead of just passing a database name, you pass a full url to a mongo database.  But you can reset to a default state or with custom data just as with IDB.  The main difference is that there is no third parameter to pass keyFields.
 
-    let sample = require('../dist/sampleData.mongo.js'); 
+Import is as follows:
+
+    let sampleMongo = require('../dist/sampleData.mongo.js'); 
+
+The following example is extracted from server.js.  It shows how the server is set up to allow the user to reset the mongo instance via url routing.
+
+    let http = require('http');
+    let sampleMongo = require('../dist/sampleData.mongo.js'); 
+
+    module.exports = http.createServer(async (request, response) => {
+
+        switch (request.url) {
+ 
+            case '/resetMongo':
+                await sampleMongo('mongodb://localhost:27017/sampleData', true);
+                response.writeHead(200, { 'Content-type': 'text/plain' });
+                response.end('sampleData in MongoDB has been reset to its original state.');
+                break;
+
+            case '/resetMongoCustom':
+                let data = { 
+                    table1: [{ a: 'ay', b: 'bee' }, { a: 'eigh', b: 'bea' }],
+                    table2: [{ x: 'ex', y: 'why' }, { x: 'ecks', y: 'ooaye' }]
+                };
+                await sampleMongo('mongodb://localhost:27017/sampleData', data);
+                response.writeHead(200, { 'Content-type': 'text/plain' });
+                response.end('sampleData in MongoDB has been reset with custom data.');
+                break;
+
+        }
+  
+    })
+    .listen(8081);
