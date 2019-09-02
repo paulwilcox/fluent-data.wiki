@@ -1,6 +1,6 @@
 To make learning **_FluentDB_** easy, various files prefixed as 'sampleData' are available in the 'dist' folder.  These provide sample data in various forms of memory.  
 
-When working with **_FluentDB_**, you will probably work with the exports of sampleData.client.js and sampleData.server.js directly.  But the primary benefit of sampleData.idb.js and sampleData.mongo.js is their ability to easily reset their state.  After any such reset, you will work with IndexedDB and mongoDB via the dsGetters and dsConnectors available on **_FluentDB_**.
+When working with **_FluentDB_**, you will probably work with the exports of sampleData.client.js and sampleData.server.js directly.  But the primary benefit of sampleData.idb.js and sampleData.mongo.js is their ability to easily reset their state.  After any such reset, you will work with IndexedDB and mongoDB via the dsGetters and dsConnectors available on **_FluentDB_**.  Although, of course, utilizing the objects directly is still possible and may be very useful for other purposes.
 
 ## sampleData.client.js
 
