@@ -28,7 +28,7 @@ Sample data can be found as the default export in 'sampleData.client.js'.
     import sample from "../dist/sampleData.client.js";
     console.log(sample.students, sample.scores);
 
-But there is so much more to sample data available.  To learn more, see .
+But there is so much more to sample data available.  To learn more, see [Working with Sample Data](Working-with-Sample-Data).
 
 The **_FluentDB_** class is the default export in 'FluentDB.client.[version].js'.  In the wiki examples, **_FluentDB_** is imported as '$$', but of course you can import as any name you desire.
 
