@@ -1,0 +1,67 @@
+## sampleData.client.js
+
+The client file forms the basis of all the rest.  To use it directly, simple import the default object:
+
+    import sample from '../dist/sampleData.client.js'; 
+
+It is simply a listing of sample datasets.  Two such datasets are excerpted below:
+
+    export default {
+
+        products: [
+            { id: 123456, price: 5 },
+            { id: 123457, price: 2 },
+            { id: 123458, price: 1.5 },
+            { id: 123459, price: 4 }
+        ],        
+
+        customers: [
+            { id: 1, fullname: "Jane Doe" },
+            { id: 2, fullname: "John Doe" }
+        ],    
+
+        // ...
+
+    }
+
+## sampleData.server.js 
+
+The server file is simply the same but in cjs syntax so that it is are consumable in a 'require' statement as you would use in NodeJS.  
+
+    let sample = require('../dist/sampleData.client.js');
+
+## sampleData.idb.js 
+
+This file exports a function that returns an opened IndexedDb promise that you can start working with.  It has the option to reset a given database to a refreshed state.
+
+It has three parameters.  
+
+- <b>dbName:</b> The name of the database you wish to connect to
+- <b>reset:</b> Either a boolean indicating whether you want to reset the database state, or an object of datasets which will reset the database state to having the passed object.  If 'true' is passed, then the database is reset to have the contents of sampleData.client.js.
+- <b>keyPaths:</b> If reset is a object of datasets, then this is an object that shares the same keys as 'reset', but the values are strings indicating which columns are to server as the 'keyPath' property (basically the primary key).  If omitted, then 'id' is used, and if it's not present in the first row of any given dataset, then it is autoincremented.
+
+The following example creates an IndexedDb database called 'sampleData' and sets its contents to what is in sampleData.client.js.  It then outputs the store names to the console.
+
+    import sampleIdb from '../dist/sampleData.idb.js';
+ 
+    sampleIdb('sampleData', true)
+    .then(db => console.log(db.objectStoreNames));
+
+The following example does the same as the last, but now because 'sampleData' already exists, it does not need to be reset.
+
+    sampleIdb('sampleData')
+    .then(db => console.log(db.objectStoreNames));
+
+The following example resets 'sampleData' with custom data. The keyField for table1 is set to 'a' and that of table2 is set to 'b'.  The version number of sampleData remains '1' because the reset dropped the database and then recreated it.
+
+    let data = { 
+        table1: [{ a: 'ay', b: 'bee' }, { a: 'eigh', b: 'bea' }],
+        table2: [{ x: 'ex', y: 'why' }, { x: 'ecks', y: 'ooaye' }]
+    };
+
+    sampleIdb('sampleData', data, { table1: 'a', table2: 'x'})
+    .then(db => console.log(db.objectStoreNames));
+
+
+
+    let sample = require('../dist/sampleData.mongo.js'); 
