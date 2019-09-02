@@ -1,3 +1,7 @@
+To make learning **_FluentDB_** easy, various files prefixed as 'sampleData' are available in the 'dist' folder.  These provide sample data in various forms of memory.  
+
+When working with **_FluentDB_**, you will probably work with the exports of sampleData.client.js and sampleData.server.js directly.  But the primary benefit of sampleData.idb.js and sampleData.mongo.js is their ability to easily reset their state.  After any such reset, you will work with IndexedDB and mongoDB via the dsGetters and dsConnectors available on **_FluentDB_**.
+
 ## sampleData.client.js
 
 The client file forms the basis of all the rest.  To use it directly, simple import the default object:
@@ -42,7 +46,7 @@ It has three parameters.
 
 - <b>dbName:</b> The name of the database you wish to connect to
 - <b>reset:</b> Either a boolean indicating whether you want to reset the database state, or an object of datasets which will reset the database state to having the passed object.  If 'true' is passed, then the database is reset to have the contents of sampleData.client.js.
-- <b>keyPaths:</b> If reset is a object of datasets, then this is an object that shares the same keys as 'reset', but the values are strings indicating which columns are to server as the 'keyPath' property (basically the primary key).  If omitted, then 'id' is used, and if it's not present in the first row of any given dataset, then it is autoincremented.
+- <b>keyPaths:</b> If reset is a object of datasets, then this is an object that shares the same keys as 'reset', but the values are strings indicating which columns are to server as the 'keyPath' property (basically the primary key).  If omitted, then 'id' is used, and if it's not present in the first row of any given dataset, then it is auto-incremented.
 
 The following example creates an IndexedDb database called 'sampleData' and sets its contents to what is in sampleData.client.js.  It then outputs the store names to the console.
  
@@ -75,7 +79,7 @@ Import is as follows:
 The following example is extracted from server.js.  It shows how the server is set up to allow the user to reset the mongo instance via url routing.
 
     let http = require('http');
-    let sampleMongo = require('../dist/sampleData.mongo.js'); 
+    let sampleMongo = require('./dist/sampleData.mongo.js'); 
 
     module.exports = http.createServer(async (request, response) => {
 
