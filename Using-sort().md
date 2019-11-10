@@ -14,9 +14,6 @@ There are three types of functions you can pass to **_sort_**.
 
 The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a sort logic on 'o' that sorts primarily by customer, and secondarily by product rating (in reverse order).  Upon execution, it retrieves the sorted data for 'o'.  
 
-    import { sample } from '../dist/FluentDB.sample.client.js';
-    import $$ from '../dist/FluentDB.client.next.js';
-
     let sorted = 
         $$({ o: sample.orders })
         .sort((o,o2) => // 'o2' is free, in that it doesn't matter what you name it
