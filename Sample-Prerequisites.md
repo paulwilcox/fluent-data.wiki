@@ -16,11 +16,13 @@ And so you'll likely be working with them like this:
 
 ## Getting Sample Data
 
-The samples in this wiki work with the same set of data.  It is the SampleDB package which you can retrieve from NPM:
+Follow the instructions on the [SampleDB](https://github.com/paulwilcox/SampleDB) github page.  A quick version though is as follows.
+
+In the console, do:
 
     npm install sampledb --save-dev
 
-There are four .js files you can use.  All have the same data, just in different form:
+And, as needed in any .html or .js file, do:
 
     // client
     import sample from './node_modules/sampledb/dist/sampledb.client.js'; 
@@ -30,4 +32,22 @@ There are four .js files you can use.  All have the same data, just in different
     let sample = require('sampledb'); // or require('./node_modules/sampledb/dist/sampledb.server.js');
     let sampleMongo = require('./node_modules/sampledb/dist/sampledb.mongo.js');
 
-To learn more about working with sample data, visit the [github](https://github.com/paulwilcox/SampleDB) page.
+The default exports of sampledb.client.js and sampledb.server.js can be used as is.  They're simple javascript objects, so just start using them.  
+
+For IndexedDB, a quick start that resets all data looks like this:
+
+    sampleIdb('SampleDB', true)
+    .then(db => 
+        console.log([...db.objectStoreNames]) // or whatever
+    );
+
+For MongoDB, it looks like this:
+
+    sampleMongo('mongodb://localhost:27017/SampleDB', true)
+    .then(db =>
+        console.log(db.getCollectionNames()) // or whatever
+    );
+
+To know the actual contents of the sample data, visit the github website referenced above, or just 
+
+    console.log(sample);
