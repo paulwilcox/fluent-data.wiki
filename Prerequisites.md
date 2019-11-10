@@ -16,7 +16,7 @@ And so you'll likely be working with them like this:
 
 ## Getting Sample Data
 
-Follow the instructions on the [SampleDB](https://github.com/paulwilcox/SampleDB) github page.  A quick version though is as follows.
+Follow the instructions on the [SampleDB](https://github.com/paulwilcox/SampleDB) github page.  But if you really, really don't want to visit that page, a quick version follows.
 
 In the console, do:
 
