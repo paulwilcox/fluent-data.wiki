@@ -61,10 +61,10 @@ Consider the following function that logs the output of an IndexedDB object stor
 
 The following example does the same as the first example, except that the 'customers' dataset, which is the target of the merge, is an IndexedDB objectStore.  logIdbStore is used to show the state of 'customers' before and after merge.
 
-    logIdbStore('sampleData', 'customers');
+    logIdbStore('SampleDB', 'customers');
 
     $$({
-        sam: $$.idb('sampleData'),
+        sam: $$.idb('SampleDB'),
         c: sam => 'customers', 
         pc: sample.potentialCustomers,
         s: sample.shoplifters
