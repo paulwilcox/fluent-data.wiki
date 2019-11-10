@@ -12,24 +12,19 @@ The syntax looks like this:
 
 The first parameter maps the rows of a dataset before printing.  To print 'as-is', simply return the parameter of the mapping function.  So, for instance, for a dataset named 'c', pass 'c => c' to show the contents of the dataset.  But, of course, put in stronger mapping logic as desired.
 
-## Example: Printing FluentDB data
 
-Consider the following div:
+## Example: Printing external database data
 
-    <div id='output'></div>
+The following example loads the 'sample' database from IndexedDB as an external database connecter and uses it to load the 'customers' objectStore.  It also loads the 'potentialCustomers' and 'shoplifters' datasets from the standard sample.  It names these datasets 'c', 'pc', and 's', respectively.  Then 'c' is appended as-is to the html of the 'results' div with the caption 'Before Merges'.  'c' is then the target of two merge operations, which transforms its state.  This new state is then appended to the 'results' div with the caption 'After Merges'.  
 
-The following example loads the 'orders' array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  Upon execution it prints a slightly modified version of the contents of 'o'.  The 'printed' results go into the 'output' div, structured as an html table, with the caption 'Orders'.
-
-    $$({o: sample.orders})
-    .print(
-        o => ({ 
-            order: o.id, 
-            customer: o.customer, 
-            product: o.product, 
-            speed: `${o.speed} min`,
-            rating: `${o.rating} points` 
-        }), 
-        '#output', 
-        'Orders'
-    )
+    $$({
+        sam: $$.idb('sample'),
+        c: sam => 'customers', 
+        pc: sample.potentialCustomers,
+        s: sample.shoplifters
+    })
+    .print(c => c, '#results', 'Before Merges')
+    .merge('upsert', c => c.id, pc => pc.id)
+    .merge('delete', c => c.id, s => s.id)
+    .print(c => c, '#results', 'After Merges')
     .execute();
