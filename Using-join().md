@@ -31,9 +31,6 @@ _As of this writing, the 'customers' table in the sample data library does not i
 
 Finally, the commands are executed the results of 'opc' are returned.  
 
-    import { sample, sampleIdb } from "../dist/FluentDB.sample.client.js";
-    import $$ from "../dist/FluentDB.client.next.js";
-
     let joined = 
         $$({
             o: sample.orders,
