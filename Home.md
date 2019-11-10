@@ -2,63 +2,9 @@
 
 Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
 
-## Datasets and Instantiation
+To better understand what kind of data this package is intended for, see the [SampleDB](https://github.com/paulwilcox/SampleDB) GitHub page.
 
-A **dataset** is an array of objects with named properties, such as:
-
-    let students = [
-        { id: "a", name: "Andrea" },
-        { id: "b", name: "Becky" },
-        { id: "c", name: "Colin" }
-    ],
-
-or 
-
-    let scores = [
-        {id: 1, student: "a", score: 5 },
-        {id: 2, student: "b", score: 7 },
-        {id: 3, student: "c", score: 10 },
-        {id: 4, student: "a", score: 0 },
-        {id: 5, student: "b", score: 6 },
-        {id: 6, student: "c", score: 9 }
-    ].
-
-Sample data can be found as the default export in 'sampleData.client.js'.  
-
-    import sample from "../dist/sampleData.client.js";
-    console.log(sample.students, sample.scores);
-
-But there is so much more to sample data available.  To learn more, see [Working with Sample Data](Working-with-Sample-Data).
-
-The **_FluentDB_** class is the default export in 'FluentDB.client.[version].js'.  In the wiki examples, **_FluentDB_** is imported as '$$', but of course you can import as any name you desire.
-
-    import $$ from "../dist/FluentDB.client.next.js";
-
-Instantiate a **_FluentDB_** class as follows:
-
-    import $$ from "../dist/FluentDB.client.next.js";
-
-    $$({ st: students, sc: scores })
-
-The purpose of **_FluentDB_** is to hold and operate on multiple datasets.  Therefore, **_FluentDB_** is a miniature database.
-
-**_FluentDB_** also works with IndexedDb.  If 'scores' were an objectstore inside an indexedDb database called 'sampleIdb', you would instantiate as follows:
-
-    $$({
-        sam: $$.idb('sampleIdb'),
-        c: sam => 'customers',
-        o: orders
-    }) 
-
-Note that the 'sam' property is not a dataset, but rather a connector to an external database.  The 'c' property uses this connector to retrieve a getter for the 'customers' table.  For all intents and purposes, this object can now be treated as a dataset in the same way the 'o' property is.  However, under the hood, the data is not immediately fetched for performance reasons.  
-
-The same can be said for mongoDb on the server:
-
-    $$({ 
-        sam: $$.mongo('mongodb://localhost:27017/sampleMongo'), 
-        c: sam => 'customers', 
-        o: orders 
-    }) 
+To get up and running, see [Prerequisites](Prerequisites)
 
 ## Syntax
 
@@ -66,7 +12,10 @@ Operations on **_FluentDB_** datasets typically involve arrow functions inside c
 
 One significant feature of **_FluentDB_** is that the parameters of the arrow functions refer to the object aliases of the loaded datasets.  So, for instance, the 'sc' parameter in the filter method below refers to the 'scores' dataset that was passed in during instantiation: 
 
-    $$({ sc: scores, st: students })
+    $$({ 
+        sc: scores, 
+        st: students 
+    })
     .filter(sc => sc.score != 0) 
 
 These features promote concise syntax:
