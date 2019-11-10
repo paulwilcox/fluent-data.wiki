@@ -16,9 +16,6 @@ The example below loads the 'orders' and 'customers' sample datasets in to a **_
 
 Because no parameter is passed to **_execute_**, the entire structure of the **_FluentDB_** instance is returned.  This gives access to all datasets in the return object.  The data for the 'o' dataset is placed into the variable 'orders'. 
 
-    import { sample } from "../dist/FluentDB.sample.client.js";
-    import $$ from "../dist/FluentDB.client.next.js";
-
     let results =
         $$({
             o: sample.orders, 
