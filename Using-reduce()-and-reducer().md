@@ -38,9 +38,6 @@ Aggregations are then performed.  In particular, the first customer in each grou
 
 Upon execution, the aggregated data for 'o' is retrieved.  The result is one row for every customer.
 
-    import { sample } from '../dist/FluentDB.sample.client.js';
-    import $$ from '../dist/FluentDB.client.next.js';
-
     let grouped = 
         $$({ o: sample.orders })
         .group(o => o.customer) // if you don't group, '.reduce' will still output an array (with one item)
@@ -86,9 +83,6 @@ In the second parameter, the name 'absSumDiff' is chosen for the reducer because
 In the third parameter, the two parameters expected to be passed by the user calling 'absSumDiff' are parsed into an object with 'x' and 'y' as keys.  These will be pushed into an array for processing.
 
 In the fourth parameter, the core of the 'absSumDiff' logic is implemented.  The array produced by the third parameter is referred to as 'data' in this function.  The received rows are transformed so that each value is made positive.  Then a local object called 'agg' is created which, using **_runEmulators_**, aggregates the data with two uses of **_sum_**.  The output of 'absSumDiff' is then made to be the absolute value of the difference of the two intermediate summations.
-
-    import { sample } from '../dist/FluentDB.sample.client.js';
-    import $$ from '../dist/FluentDB.client.next.js';
 
     let custom = {}; // the object that will hold your custom reducers
 
