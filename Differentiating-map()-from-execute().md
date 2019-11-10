@@ -1,9 +1,5 @@
 The use of **_map_** and the use of **_execute_** with a parameter have similar effects.  Consider the following **_FluentDB_**:
 
-    
-    import sample from '../dist/sampleData.client.js';
-    import $$ from '../dist/FluentDB.client.next.js';
-
     let db = $$({ o: sample.orders });
 
 
