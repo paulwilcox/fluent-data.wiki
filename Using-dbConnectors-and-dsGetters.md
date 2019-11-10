@@ -1,32 +1,31 @@
 A **_dbConnector_** is an object that helps **_FluentDB_** connect to an external database.  It works together with a **_dsGetter_**, which uses the dbConnector to retrieve data and in some cases even modify data for a dataset in an external database.
 
+In the following guidance, be sure to mind your [Prerequisites](Prerequisites).
+
 ## Interacting with IndexedDB
 
-**_FluentDB_** has a dbConnector and dsGetter for IndexedDB built into the core.  dbConnectors are instantiated by static methods in FluentDB.  In the case of IndexedDB, pass the database name as the parameter.  In the case of MongoDB, pass the url connection string.  Assuming FluentDB is imported as '$$' and the database name we're seeking to connect to in either case is called 'sapleData', then:
+**_FluentDB_** has a dbConnector and dsGetter for IndexedDB built into the core.  dbConnectors are instantiated by static methods in FluentDB.  In the case of IndexedDB, pass the database name as the parameter.  In the case of MongoDB, pass the url connection string.  For instance:
 
-    $$.idb('sampleData')
+    $$.idb('SampleDB');
 
-These should be called inside the FluentDB constructor.  Assign them as a value to a key just as you would a dataset.  In the case of sampleIdb:
+These should be called inside the FluentDB constructor.  Assign them as a value to a key just as you would a dataset.  In the case of IndexedDB:
 
     $$({
-        sam: $$.idb('sampleData')
+        sam: $$.idb('SampleDB')
     });
 
 The key used then becomes the connection alias when trying to fetch data from a dataset.  And doing this is easy.  Simply call a function that has the dsConnector alias as a parameter, and returns a string of the dataset name ('objectStore') you wish to interact with.  Assign this to a key in the constructor:
 
     $$({
-        sam: $$.idb('sampleData'),
+        sam: $$.idb('SampleDB'),
         o: sam => 'customers'
     });
 
-Now you can interact with dataset 'o' in the same way you would if the dataset were a regular dataset.  Below is a sample of such an interaction from the 'sampleData' database that is constructed from then FluentDB.sample.client.js library:
-
-    import sampleData from "../dist/sampleData.client.js"; 
-    import $$ from "../dist/FluentDB.client.next.js";
+Now you can interact with dataset 'o' in the same way you would if the dataset were a regular dataset:
 
     let result = 
         $$({
-            sam: $$.idb('sampleData'),
+            sam: $$.idb('SampleDB'),
             o: sam => 'orders'
         })
         .filter(o => o.customer == 1)
@@ -46,20 +45,19 @@ The only observable difference is that 'result' is now a `Promise` returning an 
 
 ## Interacting with MongoDB
 
-**_FluentDB_** also has a dbConnector and dsGetter for MongoDB built into the core.  As with IDB, there is a library built to help set up a sample mongo database: sampleData.mongo.js.  In the following code, a function is created called _getJson_ which, after giving the option to rebuild the sample mongo database, interacts with mongo in the same way we previously interacted with IndexedDB.  After execution, we take the results and convert them to JSON, in preparation for consumption by the client.
+**_FluentDB_** also has a dbConnector and dsGetter for MongoDB built into the core.  In the following code, a function is created called _getJson_ which, after giving the option to rebuild the sample mongo database, interacts with mongo in the same way we previously interacted with IndexedDB.  After execution, we take the results and convert them to JSON, in preparation for consumption by the client.
 
     // server-side file
 
-    let sampleMongo = require('../dist/sampleData.mongo.js');
-    let $$ = require('../dist/FluentDB.server.next.js');
+    ... 
 
     module.exports.getJson = async function (resetMongo) {
 
         if (resetMongo)
-            await sampleMongo('mongodb://localhost:27017/sampleData', true);
+            await sampleMongo('mongodb://localhost:27017/SampleDB', true);
 
         return $$({
-            sam: $$.mongo('mongodb://localhost:27017/sampleData'),
+            sam: $$.mongo('mongodb://localhost:27017/SampleDB'),
             o: sam => 'orders'
         })
         .filter(o => o.customer == 1)
@@ -116,10 +114,9 @@ This can then be fetched from the client.  In the source code, this is done in '
 
 **_FluentDB_** is built with the possibility of creating custom dbConnectors and dsGetters in mind.  Let's rebuild the Mongo connector, but with a custom object, just to see how the process works.  
 
-We will first need the _MongoClient_ and **_FluentDB_**.
+We will first need the _MongoClient_.
 
     let MongoClient = require('mongodb').MongoClient;
-    let $$ = require('../dist/FluentDB.server.next.js');
 
 Within FluentDB, there is a **_dbConnector_** class.  Create a class called 'connector' that extends _dbConnector_.  In the constructor, allow passage of the mongo url, call 'super' to execute what's required to construct the base _dbConnector_ class, and then use the url to connect to MongoDB.  Store this connection into a variable on the instance (in this case 'client').  
 
@@ -199,17 +196,15 @@ We can then export our work.  We only need to export the connector.  Below it is
 
 We can now import this file and build our query just as we did earlier, but this time using our custom object:
 
-    let sampleMongo = require('../dist/sampleData.mongo.js');
-    let $$ = require('../dist/FluentDB.server.next.js');
     let customConnector = require('./customConnector.js');
 
     module.exports.getJson = async function (resetMongo) {
 
         if (resetMongo)
-            await sampleMongo('mongodb://localhost:27017/sampleData', true);
+            await sampleMongo('mongodb://localhost:27017/SampleDB', true);
 
         return $$({
-                sam: customConnector('mongodb://localhost:27017/sampleData'),
+                sam: customConnector('mongodb://localhost:27017/SampleDB'),
                 o: sam => 'orders'
             })
             .filter(o => o.customer == 1)
