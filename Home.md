@@ -138,7 +138,9 @@ _FluentDB_ can also [connect](Using-dbConnectors-and-dsGetters) to external data
 
 ### Before Version 1 Release
 
-  - Add unit-testing to release workflow.
-  - Report on performance-testing.
-  - Ensure license statement appears correctly on minified documents.
+  - Seperate logic in 'print' to create 'printExternal' function
+  - Update markdown for mergeExternal and printExternal
+  - Update markdown for home page to make shorter and to use 'customer' related tables and not 'student' tables
+  - Do performance-testing and report in wiki.
+  - Maybe change parameter order for print and parameter syntax for merge and mergeExternal
 
