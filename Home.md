@@ -1,7 +1,5 @@
 ** **I am close to release of Version 1!  See 'The Future' below.** **
 
-__* Sample Data works differently, so a lot of the documentation needs to be updated for this__
-
 Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
 
 ## Datasets and Instantiation
@@ -138,9 +136,11 @@ _FluentDB_ can also [connect](Using-dbConnectors-and-dsGetters) to external data
 
 ### Before Version 1 Release
 
+  - Document 'catch'
   - Seperate logic in 'print' to create 'printExternal' function
   - Update markdown for mergeExternal and printExternal
-  - Update markdown for home page to make shorter and to use 'customer' related tables and not 'student' tables
+  - Update markdown for home page to make shorter, especially since much is now caught in 'prerequisites' 
+  - Update markdown for home to use 'customer' related tables and not 'student' tables
   - Do performance-testing and report in wiki.
   - Maybe change parameter order for print and parameter syntax for merge and mergeExternal
 
