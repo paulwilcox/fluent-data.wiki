@@ -2,9 +2,6 @@
 
 The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a filter on 'o', and, upon execution, it retrieves the filtered data for 'o'.  
 
-    import { sample } from '../dist/FluentDB.sample.client.js';
-    import $$ from '../dist/FluentDB.client.next.js';
-
     let data = 
         $$({ o: sample.orders })
         .filter(o => o.customer == 2)
