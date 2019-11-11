@@ -65,7 +65,7 @@ The example below cleans the data a bit, and then 'prints' it to the div.
 
 Which will display:
 
-![Results](https://github.com/paulwilcox/FluentDB/blob/master/example/javascript.png).
+![Results](images/javascript.png).
 
 ### Return Value
 
