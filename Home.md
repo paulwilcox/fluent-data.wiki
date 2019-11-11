@@ -68,7 +68,7 @@ Which will display:
 ![Results](/images/javascript.png)
 [[/images/javascript.png]]
 
-![Results](/wiki/images/javascript.png)
+![Results](wiki/images/javascript.png)
 ![Results](javascript.png)
 [[javascript.png]]
 
