@@ -69,6 +69,7 @@ Which will display:
 [[/images/javascript.png]]
 
 ![Results](images/javascript.png)
+![Results](javascript.png)
 [[javascript.png]]
 
 ### Return Value
