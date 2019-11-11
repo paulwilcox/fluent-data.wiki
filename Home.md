@@ -66,6 +66,7 @@ The example below cleans the data a bit, and then 'prints' it to the div.
 Which will display:
 
 ![Results](images/javascript.png).
+[[/images/javascript.png|Results]]
 
 ### Return Value
 
