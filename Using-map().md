@@ -36,4 +36,16 @@ In the following code, we populate our results with the fields of 'o', then dele
 
 'o' could have dozens of fields and this is still all that would have to be typed.
 
-Note that the use of **_map_** can be similar to the use of **_execute_** with a parameter.  See [this](Differentiating-map()-from-execute()) page to differentiate their use.
+Note, however, that if the results of a **_map_** is what you desire in your final output, you can make a map right out of **_execute_**.  So the above is equivalent to the following:
+
+    let mapped = 
+        $$({ o: sample.orders })
+        .execute(o => ({
+            ...o,
+            customer: undefined,
+            speed: undefined,
+            orderId: o.id,
+            id: undefined
+        }));
+
+    console.log(mapped);
