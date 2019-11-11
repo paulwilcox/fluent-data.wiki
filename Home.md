@@ -9,34 +9,61 @@ Work with datasets (arrays of objects) by chaining methods -- similar to c# linq
 
 Operations on **_FluentDB_** datasets typically involve arrow functions inside chained method calls.  The return value of most methods is the **_FluentDB_** instance calling the method.  This chaining approach is often referred to as 'fluent' syntax.  Hence the name 'FluentDB'.
 
-One significant feature of **_FluentDB_** is that the parameters of the arrow functions refer to the object aliases of the loaded datasets.  So, for instance, the 'sc' parameter in the filter method below refers to the 'scores' dataset that was passed in during instantiation: 
+One significant feature of **_FluentDB_** is that the parameters of the arrow functions refer to the object aliases of the loaded datasets.  So, for instance, the 'cc' parameter in the filter method below refers to the 'customers' dataset that was passed in during instantiation: 
 
-    $$({ 
-        sc: scores, 
-        st: students 
+    let result = $$({
+        c: sample.customers
     })
-    .filter(sc => sc.score != 0) 
+    .filter(c => c.id != 1) 
 
 These features promote concise syntax:
 
-    $$({ 
-        sc: sample.scores, 
-        st: sample.students 
+    let result = $$({
+        o: sample.orders,
+        p: sample.products,
+        c: sample.customers,
+        pc: sample.potentialCustomers,
+        s: sample.shoplifters 
     })
-    .filter(sc => sc.score != 0) 
-    .join('sct', 'inner', (sc,st) => sc.student == st.id)
-    .sort(sct => sct.score)
-    .group(sct => sct.name)
-    .map(sct => ({
-        scoreId: sct.id, 
-        studentId: sct.student, 
-        student: sct.name, 
-        score: sct.score
+    .join((o,p) => o.product == p.id)
+    .join('left hash', (o,c) => o.customer == c.id)
+    .merge('delete', o => o.customer, s => s.id)
+    .group(o => o.customer) 
+    .reduce(o => ({
+        customerId: $$.first(o.customer || 'n/a'), 
+        customer: $$.first(o.fullname || 'No Name'),
+        orders: $$.count(o.id), 
+        price: $$.avg(o.price),
+        speed: $$.avg(o.speed),
+        rating: $$.avg(o.rating),
+        correlation: $$.cor(o.speed, o.rating)
     }))
-    .print(sct => sct, "#someHtmlDivId", "FluentDB Result Js") 
+    .catch(err => console.log(err))
+    .execute(o => o);
+
+    console.log(result);
+
+The example above will produce an array of objects grouped by customer, with other properties aggregating information about their ordering behavior. 
+
+Perhaps instead of the console, you wish to display in a browser div:
+
+    <div id='printDiv'></div>
+
+The example below cleans the data a bit, and then 'prints' it to the div.
+
+    $$({ r: result })
+    .map(r => ({
+        ...r,
+        price: $$.round(r.price, 2) || '',
+        speed: $$.round(r.speed, 2) || '',
+        rating: $$.round(r.rating, 2) || '',
+        ['correlation (s:r)']: $$.round(r.correlation, 2) || '',
+        correlation: undefined
+    }))
+    .print(r => r, '#printDiv', 'Analysis of Customer Orders')
     .execute();
 
-The example above will cause **print** to display:
+Which will display:
 
 ![Results](https://github.com/paulwilcox/FluentDB/blob/master/example/javascript.png).
 
