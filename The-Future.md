@@ -1,10 +1,10 @@
-## Desired Features for the Core
+### Desired Features for the Core
 
   - Allow join to work against grouped data.
   - Add 'exists' and 'not exists' to join operations as a semi and anti-semi-joins
   - Add set-theoretical operations such as 'union', 'intersect', 'except'.
 
-## Possible Directions for Companion Libraries
+### Possible Directions for Companion Libraries
 
   - **_Statistics_**: Special aggregations for statistical use.
   - **_Math_**: Special datasets that allow matrix operations, linear algebra, and the like.
@@ -13,12 +13,12 @@
   - **_UserFocus_**: Graphing capabilities and user interfaces that tie well to _FluentDB_.
   - **_FullDB_**: Indexing, cascading, query hints, and other features expected of a relational database.  Maybe an ORM.
 
-## Known Bugs
+### Known Bugs
 
   - When more than one table is printed, paging controls in resulting tables are a problem
   - SampleIdb creates a database called 'sample', but a lot of the examples expect 'sampleIdb'.
 
-## Before Version 1 Release
+### Before Version 1 Release
 
   - Document 'catch'
   - Seperate logic in 'print' to create 'printExternal' function
