@@ -11,20 +11,18 @@
   - **_Dimensions_**: working with multi-dimensional data.
   - **_GraphTheory_**: Graph-theoretical operations
   - **_UserFocus_**: Graphing capabilities and user interfaces that tie well to _FluentDB_.
-  - **_FullDB_**: Indexing, cascading, query hints, and other features expected of a relational database.  Maybe an ORM.
+  - **_TrueDB_**: Indexing, cascading, query hints, and other features expected of a relational database.  Maybe an ORM.
+  _ **_InfiniteSets_**: Allowing representation for infinite sets (datasets with records allowing for properties representing ranges, and operations on such sets)
 
 ### Known Bugs
 
   - When more than one table is printed, paging controls in resulting tables are a problem
-  - SampleIdb creates a database called 'sample', but a lot of the examples expect 'sampleIdb'.
 
 ### Before Version 1 Release
 
   - Document 'catch'
   - Seperate logic in 'print' to create 'printExternal' function
   - Update markdown for mergeExternal and printExternal
-  - Update markdown for home page to make shorter, especially since much is now caught in 'prerequisites' 
-  - Update markdown for home to use 'customer' related tables and not 'student' tables
   - Do performance-testing and report in wiki.
   - Maybe change parameter order for print and parameter syntax for merge and mergeExternal
 
