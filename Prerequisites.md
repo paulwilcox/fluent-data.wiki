@@ -36,14 +36,14 @@ The default exports of sampledb.client.js and sampledb.server.js can be used as 
 
 For IndexedDB, a quick start that resets all data looks like this:
 
-    sampleIdb('SampleDB', true)
+    sampleIdb('SampleDB', true, true)
     .then(db => 
         console.log([...db.objectStoreNames]) // or whatever
     );
 
 For MongoDB, it looks like this:
 
-    sampleMongo('mongodb://localhost:27017/SampleDB', true)
+    sampleMongo('mongodb://localhost:27017/SampleDB', true, true)
     .then(db =>
         console.log(db.getCollectionNames()) // or whatever
     );

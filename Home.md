@@ -25,9 +25,9 @@ These features promote concise syntax:
         pc: sample.potentialCustomers,
         s: sample.shoplifters 
     })
-    .join((o,p) => o.product == p.id)
-    .join('left hash', (o,c) => o.customer == c.id)
-    .merge('delete', o => o.customer, s => s.id)
+    .merge((o,p) => o.product == p.id, 'both null')  // inner join
+    .merge((o,c) => o.customer == c.id, 'both left') // left join
+    .merge((o,s) => o.customer == s.id, 'null left') // not exists
     .group(o => o.customer) 
     .reduce(o => ({
         customerId: $$.first(o.customer || 'n/a'), 
