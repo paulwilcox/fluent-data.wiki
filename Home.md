@@ -1,6 +1,8 @@
 ** **I am close to release of Version 1!  Go to [The Future](The-Future) and check out 'Before Version 1 Release'.** **
 
-Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. Query datasets composed from regular javascript, from indexedDb, from mongoDb, or mix them using the same API. 
+Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. 
+
+Includes connectors for indexedDb, and mongoDb (and in the future, for other sources) that utilize the same syntax for interacting with them. 
 
 - To get up and running, see [Prerequisites](Prerequisites)
 - To better understand what kind of data this package is intended for, see the [SampleDB](https://github.com/paulwilcox/SampleDB) GitHub page.
@@ -9,12 +11,12 @@ Work with datasets (arrays of objects) by chaining methods -- similar to c# linq
 
 Operations on **_FluentDB_** datasets typically involve arrow functions inside chained method calls.  The return value of most methods is the **_FluentDB_** instance calling the method.  This chaining approach is often referred to as 'fluent' syntax.  Hence the name 'FluentDB'.
 
-One significant feature of **_FluentDB_** is that the parameters of the arrow functions refer to the object aliases of the loaded datasets.  So, for instance, the 'cc' parameter in the filter method below refers to the 'customers' dataset that was passed in during instantiation: 
+One significant feature of **_FluentDB_** is that the parameters of the arrow functions refer to the object aliases of the loaded datasets.  So, for instance, the 'c' parameter in the filter method below refers to the 'customers' dataset that was passed in during instantiation: 
 
     let result = $$({
         c: sample.customers
     })
-    .filter(c => c.id != 1) 
+    .filter(c => c.id != 1); 
 
 These features promote concise syntax:
 
@@ -38,8 +40,7 @@ These features promote concise syntax:
         rating: $$.avg(o.rating),
         correlation: $$.cor(o.speed, o.rating)
     }))
-    .catch(err => console.log(err))
-    .execute(o => o);
+    .get(o => o);
 
     console.log(result);
 
@@ -60,16 +61,11 @@ The example below cleans the data a bit, and then 'prints' it to the div.
         ['correlation (s:r)']: $$.round(r.correlation, 2) || '',
         correlation: undefined
     }))
-    .print(r => r, '#printDiv', 'Analysis of Customer Orders')
-    .execute();
+    .print(r => r, '#printDiv', 'Analysis of Customer Orders');
 
 Which will display:
 
 ![Results](https://github.com/paulwilcox/FluentDB/blob/master/images/AnalysisOfOrders.png)
-
-### Return Value
-
-Upon calling execute(), if any dataset is a promise (such as when using $$.idb() or $$.mongo()), then a promise is returned.  Otherwise, the return value is not a promise.  In either case, the core value is an object of datasets, or in other words: a miniature database.  
 
 ## Operations and Features
 
@@ -83,6 +79,6 @@ The following operations are available on **_FluentDB_**:
 * [reduce](Using-reduce()-and-reducer()): Aggregate a dataset.  Custom aggregations are possible.
 * [print](Using-print()): Show a dataset as an html table. 
 * [merge](Using-merge()): Merge values from a source dataset into a target dataset.  
-* [execute](Using-execute()): Execution of all functions above are deferred until execute() is run.
+* [get](Using-get()): Execution of all functions above are deferred until execute() is run.
 
-_FluentDB_ can also [connect](Using-dbConnectors-and-dsGetters) to external datasources such as IndexedDB and MongoDB.
+_FluentDB_ also has helper methods to [connect](Using-Connectors) to external datasources such as IndexedDB and MongoDB using similar syntax between them.
