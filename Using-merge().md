@@ -101,3 +101,7 @@ If the matching logic involves full equivalence between objects, then some other
 - 'Difference' is also known as 'except'.
 
 Other deviations on common merge types with these methods can be achieved by using the `distinct` parameter, or by using `stacked` or `thob` in place of `both`.
+
+## Distinct behavior
+
+The distinct keyword acts on the left dataset and right datasets before merge logic is applied.  It will not guarantee unduplicated records in the final output after the merge operation.  To guarantee that, handle your matching logic appropriately.
