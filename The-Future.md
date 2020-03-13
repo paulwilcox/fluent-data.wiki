@@ -1,11 +1,18 @@
 ### Before Version 1 Release
 
-  - Return dataset class when array passed to FluentDB constructor.  From there, it's like linq and not a databaes anymore.  Describe in documentation.
   - Create join method that is a training wheels for merge, where the first keyword is 'both', and the user passes in the second keyword.
-  - Parsing for inequalities in matching logic for merge
-  - Loop join and hybrid joining in merge when hash not possible
-  - Merge distinct performance testing.
-  - When more than one table is printed, paging controls in resulting tables are a problem.  And also consider just extracting visualizations into their own library entirely.  I may have to create a '.withDataset()' method so that such a library can be used in intermediate commands.
+  - More powerful parsing of logic in the merge method, if possible.
+  - Maybe more rigourous performance testing.
+  - Consider extracting distinct from merge and into its own method.
+  - Consider adding .with() to connectors if feasible.
+  - Consider deleting connector.js
+  - Get test code to point to src, not dist
+  - Document the mergeMethod enum, and the change from distinct to method parameter in merge.
+  - Implement distinct as a stand alone function.
+  - Give option in 'reduce' that, if result would be a one-item array, that it stays as an array instead of converting to an object.
+  - Implement ungroup.  The difficulty is ungrouping from the inside out.
+  - Give one more look into deferred execution.
+
   
 ### Nice to have for the core but lower priority
 

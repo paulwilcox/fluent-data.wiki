@@ -5,7 +5,7 @@
 * **incoming:** _The source data to merge in._
 * **matchingLogic:** _The function to match records between datasets._
 * **mapper:** _The function to determine what output records look like._
-* **distinct:** _If true (default false), only outputs one record when equality is determined._
+* **distinct:** _If true (default false), only outputs distinct records only._
 
 Merging always involves two datasets: the left dataset, and the right dataset.  `mapper` is a function that expects two parameters.  When there is a match, the the record from the left dataset and the record from the right dataset are defined, and your job as the user is to decide what the result looks like to combine them.  When there is no match, then either the left record or the right record will be undefined.  Your job then is to decide what, if anything, from the defined record passes through.
 
@@ -102,6 +102,3 @@ If the matching logic involves full equivalence between objects, then some other
 
 Other deviations on common merge types with these methods can be achieved by using the `distinct` parameter, or by using `stacked` or `thob` in place of `both`.
 
-## Distinct behavior
-
-The distinct keyword acts on the left dataset and right datasets before merge logic is applied.  It will not guarantee unduplicated records in the final output after the merge operation.  To guarantee that, handle your matching logic appropriately.

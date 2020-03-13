@@ -7,7 +7,7 @@ Includes connectors for indexedDb, and mongoDb (and in the future, for other sou
 - To get up and running, see [Prerequisites](Prerequisites)
 - To better understand what kind of data this package is intended for, see the [SampleDB](https://github.com/paulwilcox/SampleDB) GitHub page.
 
-## Syntax
+## Database Syntax
 
 Operations on **_FluentDB_** datasets typically involve arrow functions inside chained method calls.  The return value of most methods is the **_FluentDB_** instance calling the method.  This chaining approach is often referred to as 'fluent' syntax.  Hence the name 'FluentDB'.
 
@@ -46,26 +46,16 @@ These features promote concise syntax:
 
 The example above will produce an array of objects grouped by customer, with other properties aggregating information about their ordering behavior. 
 
-Perhaps instead of the console, you wish to display in a browser div:
+## Dataset Syntax
 
-    <div id='printDiv'></div>
+If the database mentality is not desired, there is also a syntax that allows you to work at the dataset level.  Instead of passing an object of arrays, just pass an array:
 
-The example below cleans the data a bit, and then 'prints' it to the div.
+    result = 
+        $$(sample.orders)
+        .merge(sample.products, (o,p) => o.product == p.id, 'both null') 
+        .get(o => ({o.customerId, o.rating}));
 
-    $$({ r: result })
-    .map(r => ({
-        ...r,
-        price: $$.round(r.price, 2) || '',
-        speed: $$.round(r.speed, 2) || '',
-        rating: $$.round(r.rating, 2) || '',
-        ['correlation (s:r)']: $$.round(r.correlation, 2) || '',
-        correlation: undefined
-    }))
-    .print(r => r, '#printDiv', 'Analysis of Customer Orders');
-
-Which will display:
-
-![Results](https://github.com/paulwilcox/FluentDB/blob/master/images/AnalysisOfOrders.png)
+In this syntax, the parameters don't serve as aliases for anything, so you are free to use any labels you like.  For any method, if a second dataset is referenced in the aliases of the database syntax, the actual dataset is passed as a parameter before the lambda.
 
 ## Operations and Features
 
