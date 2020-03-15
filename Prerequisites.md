@@ -24,29 +24,10 @@ In the console, do:
 
 And, as needed in any .html or .js file, do:
 
-    // client
     import sample from './node_modules/sampledb/dist/sampledb.client.js'; 
-    import sampleIdb from './node_modules/sampledb/dist/sampledb.idb.js';
-
-    // server
-    let sample = require('sampledb'); // or require('./node_modules/sampledb/dist/sampledb.server.js');
-    let sampleMongo = require('./node_modules/sampledb/dist/sampledb.mongo.js');
+    let sample = require('sampledb'); 
 
 The default exports of sampledb.client.js and sampledb.server.js can be used as is.  They're simple javascript objects, so just start using them.  
-
-For IndexedDB, a quick start that resets all data looks like this:
-
-    sampleIdb('SampleDB', true, true)
-    .then(db => 
-        console.log([...db.objectStoreNames]) // or whatever
-    );
-
-For MongoDB, it looks like this:
-
-    sampleMongo('mongodb://localhost:27017/SampleDB', true, true)
-    .then(db =>
-        console.log(db.getCollectionNames()) // or whatever
-    );
 
 To know the actual contents of the sample data, visit the github website referenced above, or just 
 

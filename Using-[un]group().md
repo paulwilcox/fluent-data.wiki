@@ -9,7 +9,7 @@ By 'grouped' data, what is meant is that the data for 'o' is now, instead of bei
     let grouped = 
         $$({ o: sample.orders })
         .group(o => o.customer)
-        .execute(o => o);
+        .get(o => o);
 
     console.log(grouped);
 
@@ -21,14 +21,25 @@ Many operations, will work for grouped rows.  In the following example, the grou
         $$({ o: sample.orders })
         .group(o => o.customer)
         .filter(o => o.rating < 10)
-        .map(o => ({
+        .get(o => ({
             cust: o.customer, 
             prod: o.product,
             speed: `${o.speed} min`,
             rating: o.rating
-        }))
-        .execute(o => o);
+        }));
 
     console.log(grouped);
 
 **_fold_** works the same way, except that it unnests the inner groups and places the folded results into a combined dataset.
+
+## Ungrouping Rows
+
+To undo the effects of the last level of grouping, simply call ungroup.  The parameter to ungroup allows you to perform any mapping on the resulting records simultaneous with the ungrouping.  
+
+    let unGrouped = 
+        $$({ o: sample.orders })
+        .group(o => o.customer)
+        .ungroup(o => o)
+        .get(o => o);
+
+    console.log(unGrouped);

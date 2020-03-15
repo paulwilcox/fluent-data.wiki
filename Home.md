@@ -2,8 +2,6 @@
 
 Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. 
 
-Includes connectors for indexedDb, and mongoDb (and in the future, for other sources) that utilize the same syntax for interacting with them. 
-
 - To get up and running, see [Prerequisites](Prerequisites)
 - To better understand what kind of data this package is intended for, see the [SampleDB](https://github.com/paulwilcox/SampleDB) GitHub page.
 
@@ -65,10 +63,8 @@ The following operations are available on **_FluentDB_**:
 * [map](Using-map()): Replace each row in a dataset with the result of a function called on each row. 
 * [sort](Using-sort()): Sort a dataset.  Supports multi-level sorting.
 * [join](Using-join()): Horizontally join rows from two datasets.  Can do inner, left, right, and full joins. Will use hash algorithm (default) or loop algorithm.
-* [group](Using-group()): Group rows of a dataset into nested arrays internally sharing a common criteria.
-* [reduce](Using-reduce()-and-reducer()): Aggregate a dataset.  Custom aggregations are possible.
-* [print](Using-print()): Show a dataset as an html table. 
+* [group](Using-[un]group()): Group rows of a dataset into nested arrays internally sharing a common criteria.
+* [reduce](Using-reduce[r]()): Aggregate a dataset.  Custom aggregations are possible.
 * [merge](Using-merge()): Merge values from a source dataset into a target dataset.  
-* [get](Using-get()): Execution of all functions above are deferred until execute() is run.
-
-_FluentDB_ also has helper methods to [connect](Using-Connectors) to external datasources such as IndexedDB and MongoDB using similar syntax between them.
+* [with](Using-with()): Work with a dataset without breaking the fluency/chaining syntax. 
+* [get](Using-get()): Outputs the dataset in question.

@@ -1,6 +1,6 @@
 **_map_** is similar to Javascript's _map_ method, except of course it operates on and returns a **_FluentDB_** (or a Promise of one).  The parameter name is important, as it is matched to the name of the dataset it should act on.
 
-The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a mapping to an object on 'o' which selects a subset of properties, and creates a calculated property based on the rating property.  Upon execution, it retrieves the mapped data for 'o'.  
+The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a mapping to an object on 'o' which selects a subset of properties, and creates a calculated property based on the rating property.  It then retrieves the mapped data for 'o'.  
 
     let ratingFlags = 
         $$({ o: sample.orders })
@@ -9,7 +9,7 @@ The following example loads the **_orders_** array of objects as a dataset into 
             rating: o.rating,
             flag: o.rating < 10 ? 'bad' : o.rating < 50 ? 'okay' : 'good'
         }))
-        .execute(o => o);
+        .get(o => o);
 
     console.log(ratingFlags);
 
@@ -30,17 +30,17 @@ In the following code, we populate our results with the fields of 'o', then dele
             orderId: o.id,
             id: undefined
         }))
-        .execute(o => o);
+        .get(o => o);
 
     console.log(mapped);
 
 'o' could have dozens of fields and this is still all that would have to be typed.
 
-Note, however, that if the results of a **_map_** is what you desire in your final output, you can make a map right out of **_execute_**.  So the above is equivalent to the following:
+Note, however, that if the results of a **_map_** is what you desire in your final output, you can make a map right out of **_get_**.  So the above is equivalent to the following:
 
     let mapped = 
         $$({ o: sample.orders })
-        .execute(o => ({
+        .get(o => ({
             ...o,
             customer: undefined,
             speed: undefined,

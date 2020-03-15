@@ -4,12 +4,6 @@
 
 **_reduce_** works in tandem with **_reducers_**.  The former is the outer function used in the **_FluentDB_** chain.  The latter are specific functions operating on individual properties, or _columns_.  
 
-Assuming **_FluentDB_** is imported as '$$', you would reduce like this:
-
-    $$({ds: SomeData})
-    .reduce(ds => $$.someReducer(ds.someField))
-    .execute();
-
 ## Built-in reducers
 
 The following reducers are built into the core **_FluentDB_** structure:
@@ -26,32 +20,62 @@ The following reducers are built into the core **_FluentDB_** structure:
 
 ## Ungrouping Behavior
 
-Note that **_reduce_** takes a dataset, which is in essence an array of objects, and aggregates it into an object.  So a dataset grouped one level deep (an array of arrays) will automatically ungroup to become an ungrouped dataset, with each row representing the aggregation of what used to be a group.  
+**_reduce_** ungroups the lowest level of groupings in a dataset.  If a dataset has groups and subgroups, the result will be a dataset with groups and no subgroups.  
 
-However, for an ungrouped dataset to begin with, this would cause a naked object (one not inside an array) to output.  This would render most methods in **_FluentDB_** inoperable.  Therefore, in this situation, the resulting row is wrapped inside an array.
+**The implication** is that, when a dataset with no groups is passed, a simple object (one not inside an array) is returned.  If you desire to avoid this, you can always ensure that such objects are returned as a one-item dataset by setting the `keepGruoped` parameter to 'true'.
 
-## Example of Reduce
+## Example: Reducing grouped data
 
-The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a grouping on 'o' based on the 'customer' property.  
-
-Aggregations are then performed.  In particular, the first customer in each group is retrieved (since it's grouped by customer, it really serves as the key), the average speed and rating are computed, and the correlation between speed and rating is computed. 
-
-Upon execution, the aggregated data for 'o' is retrieved.  The result is one row for every customer.
+The following example loads the 'orders' array as 'o', groups by the 'customer' property, performs various aggregations, and returns the dataset.
 
     let grouped = 
         $$({ o: sample.orders })
-        .group(o => o.customer) // if you don't group, '.reduce' will still output an array (with one item)
+        .group(o => o.customer) 
         .reduce(o => ({
             customer: $$.first(o.customer), 
             speed: $$.avg(o.speed),
             rating: $$.avg(o.rating),
             speed_cor: $$.cor(o.speed, o.rating)
         }))
-        .execute(o => o);
+        .get(o => o);
 
-    console.log(grouped);
+    // ungrouped dataset with one row per customer
+    console.log(grouped); 
 
-Note that if you comment out the line beginning with '.group', a one-item array will result for dataset 'o' (as opposed to a 'naked' object not wrapped in an array).  
+## Example: Reducing ungrouped data
+
+The following example does the same as above, but does not group first by customers.  Note that the result is not an array in this case.
+
+    let grouped = 
+        $$({ o: sample.orders })
+        .reduce(o => ({
+            speed: $$.avg(o.speed),
+            rating: $$.avg(o.rating),
+            speed_cor: $$.cor(o.speed, o.rating),
+            n: $$.count(o.id)
+        }))
+        .get('o'); // 'o' is not a dataset, lambdas aren't appropriate
+
+    // object of four properties, NOT inside an array 
+    console.log(grouped); 
+
+But you can force the result to be a dataset by setting 'keepGrouped' to true:
+
+    let grouped = 
+        $$({ o: sample.orders })
+        .reduce(
+            o => ({
+                speed: $$.avg(o.speed),
+                rating: $$.avg(o.rating),
+                speed_cor: $$.cor(o.speed, o.rating),
+                n: $$.count(o.id)
+            }),
+            true // ensures the result is a dataset
+        )
+        .get(o => o); 
+
+    // single object wrapped by a dataset/array 
+    console.log(grouped); 
 
 ## Custom Reducers
 
@@ -109,7 +133,7 @@ In the fourth parameter, the core of the 'absSumDiff' logic is implemented.  The
             sumRating: $$.sum(o.rating),
             sumDif: custom.absSumDiff(o.speed, o.rating)
         }))
-        .execute();
+        .get(o => o);
 
     console.log(grouped);
 

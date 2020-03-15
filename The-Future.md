@@ -1,23 +1,16 @@
 ### Before Version 1 Release
 
   - Create join method that is a training wheels for merge, where the first keyword is 'both', and the user passes in the second keyword.
+  - Allow merge to work against grouped data.
+  - Consider 'relate' instead of 'merge'
+  - Cosider single character merge keywords (bb, bl, br, bn, etc)
   - More powerful parsing of logic in the merge method, if possible.
-  - Maybe more rigourous performance testing.
-  - Consider extracting distinct from merge and into its own method.
-  - Consider adding .with() to connectors if feasible.
-  - Consider deleting connector.js
-  - Get test code to point to src, not dist
-  - Document the mergeMethod enum, and the change from distinct to method parameter in merge.
-  - Implement distinct as a stand alone function.
-  - Give option in 'reduce' that, if result would be a one-item array, that it stays as an array instead of converting to an object.
-  - Implement ungroup.  The difficulty is ungrouping from the inside out.
-  - Give one more look into deferred execution.
+  - Give one more look into deferred execution and extending array.
+  - Server to client transfer and the reverse
+  - Reworking of the wiki
 
-  
 ### Nice to have for the core but lower priority
 
-  - Allow join to work against grouped data.
-  - Allow keyword in merge matchingLogic to match on full equality
   - Report performance-testing in wiki.
 
 ### Possible Directions for Companion Libraries

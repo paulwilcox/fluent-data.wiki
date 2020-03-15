@@ -2,14 +2,35 @@
 
 **_merge_** causes a change in a target table's data based on records from a source table.  It has these parameters:
 
-* **incoming:** _The source data to merge in._
-* **matchingLogic:** _The function to match records between datasets._
-* **mapper:** _The function to determine what output records look like._
-* **distinct:** _If true (default false), only outputs distinct records only._
+* **matcher:** _The function to match records between datasets._
+* **options:** _Directive(s) to determine what output records look like._
+* **method:** _(Optional) The algorithm to use when merging._
 
-Merging always involves two datasets: the left dataset, and the right dataset.  `mapper` is a function that expects two parameters.  When there is a match, the the record from the left dataset and the record from the right dataset are defined, and your job as the user is to decide what the result looks like to combine them.  When there is no match, then either the left record or the right record will be undefined.  Your job then is to decide what, if anything, from the defined record passes through.
+### matcher
 
-## Example: Merging using a lambda for mapper
+A two-parameter lambda function that returns a boolean.  This is used to compare records between the datasets and identifies matches or non-matches.  
+
+### options
+
+Can be either, a two-parameter lambda function, a string of keywords, or an object with named properties. 
+
+If options is a two-parameter lambda function, then the parameters represent datasource names.  The first parameter represents a row from the target (left) datasource.  The second parameter represents a row from the incoming (right) datasource.  When there is no match between records, either the first or the second parameter will be undefined, and you must handle it appropriately.  Return undefined if the desire is to exclude the record from the merged dataset.
+
+If options is a string, it is expected to represent keywords.  These keywords get translated into a function as described above.  See 'keywords' below for more information.
+
+If options is an object with properties, it allows more granular controll of the merge process.  To pass object to be hashed for comparison, pass single parameter functions to properties 'leftHasher' and 'rightHasher' which construct objects from the left and right rows, respectively.  Alternatively, pass one single parameter function to the 'hasher' property to be applied to both rows.  In either case, also pass 'mapper', which can either be a two-parameter function or a string of keywords, as you would pass to options if you didn't pass an object. 
+
+### method
+
+Pass a string of 'loop', 'hash', or 'hashDistinct'.  Other algorithms may become available in the future.  The static 'mergeMethod' property on FluentDB gives an enum of available methods.  For instance:
+
+    $$.mergeMethod.loop
+    $$.mergeMethod.hash
+    $$.mergeMethod.hashDistinct
+
+Loop matching and hash matching have their normal meanings.  'HashDistinct' indicates that, during the hashing process, only one item from each created bucket is selected.  This can improve performance if the context lends itself to it's use.  Do not confuse it with a distinct operation in the result set.  This will not always be the case.
+
+## Example: Merging using a lambda for options
 
 In the example below, two datasets ('p' and 'm') are analyzed for a match based on the 'id' property of each.  If either `p` or `m` are undefined (meaning either a row in p was not matched by a row in m or the reverse), then the output row is undefined (undefined rows don't output in the final dataset).  If they are both defined (meaning there was a match), then their properties are combined in a new object.  
 
@@ -101,4 +122,26 @@ If the matching logic involves full equivalence between objects, then some other
 - 'Difference' is also known as 'except'.
 
 Other deviations on common merge types with these methods can be achieved by using the `distinct` parameter, or by using `stacked` or `thob` in place of `both`.
+
+## Manipulating the Algorithm:
+
+The algorithm used to work the merge can be dictated by the `method` parameter and by making full use of the `options` parameter.  Imagine, for instance, that you desired a hash join, and you wanted full control over the objects that are used for hash comparisons.  In this case, you would want to pass 'hash' as the method, and define 'leftHasher' and 'rightHasher' in the objects parameter.
+
+    let results = 
+        $$({
+            p: data.philosophites,
+            m: data.mathematicians
+        })
+        .merge(
+            (p,m) => p.id == m.id, 
+            {
+                // In this case, you could also just 
+                // pass a single 'hasher' for both
+                leftHasher: x => x.id,
+                rightHasher: x => x.id,
+                mapper: 'both both'
+            },
+            $$.mergeMethod.hash
+        )
+        .get(p => p);
 

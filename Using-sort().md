@@ -12,7 +12,7 @@ There are three types of functions you can pass to **_sort_**.
 
 ## Example: multi-parameter function 
 
-The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a sort logic on 'o' that sorts primarily by customer, and secondarily by product rating (in reverse order).  Upon execution, it retrieves the sorted data for 'o'.  
+The following example loads the **_orders_** array of objects as a dataset into a new **_FluentDB_** instance and names the dataset 'o'.  It then creates a sort logic on 'o' that sorts primarily by customer, and secondarily by product rating (in reverse order).  It retrieves the sorted data for 'o'.  
 
     let sorted = 
         $$({ o: sample.orders })
@@ -23,7 +23,7 @@ The following example loads the **_orders_** array of objects as a dataset into 
             : o.rating < o2.rating ? 1
             : 0
         )
-        .execute(o => o);
+        .get(o => o);
 
     console.log(sorted);
 
@@ -34,7 +34,7 @@ As you can see, primary and seondary sorting and reverse order sorting can make 
     let sorted = 
         $$({ o: sample.orders })
         .sort(o => [o.customer, -o.rating])
-        .execute(o => o);
+        .get(o => o);
 
     console.log(sorted);
 
