@@ -8,7 +8,9 @@
 
 ### matcher
 
-A two-parameter lambda function that returns a boolean.  This is used to compare records between the datasets and identifies matches or non-matches.  
+A two-parameter lambda function that returns a boolean.  This is used to compare records between the datasets and identifies matches or non-matches.
+
+Alterntively, a two-parameter lambda function that returns a string representing a merge method (see 'method' parameter);  If this alternative is used, then matching is based on object equality by value.  
 
 ### options
 
@@ -123,6 +125,8 @@ If the matching logic involves full equivalence between objects, then some other
 
 Other deviations on common merge types with these methods can be achieved by using the `distinct` parameter, or by using `stacked` or `thob` in place of `both`.
 
+Use the alternate version of the 'matcher' parameter for a friendlier syntax for full-object equivalence comparisons.
+
 ## Manipulating the Algorithm:
 
 The algorithm used to work the merge can be dictated by the `method` parameter and by making full use of the `options` parameter.  Imagine, for instance, that you desired a hash join, and you wanted full control over the objects that are used for hash comparisons.  In this case, you would want to pass 'hash' as the method, and define 'leftHasher' and 'rightHasher' in the objects parameter.
@@ -144,4 +148,35 @@ The algorithm used to work the merge can be dictated by the `method` parameter a
             $$.mergeMethod.hash
         )
         .get(p => p);
+
+## Merge using full object equality
+
+In javascript, 
+
+    let obj1 = { x: 0, y: 1, z: { a: 3 } };
+    let obj2 = { x: 0, y: 1, z: { a: 3 } };
+    console.log(obj1 == obj2); // false
+
+outputs `false` becuase comparison between objects is by their reference.  To get equality by value, you have to compare equality for each property individually:
+
+    console.log(
+           obj1.x == obj2.x 
+        && obj1.y == obj2.y
+        && obj1.z.a == obj2.z.a
+    );
+    // true
+
+This can be cumbersome in merge operations.  Therefore, an alternate syntax for the merge parameter is provided.  Pass a two-parameter lamba funciton, with parameters representing datasets, and return a string representing a merge algorithm method.  This will compare the objects by the value of each of their properties.  
+
+For instance, the following takes the symmetric difference of philosophites and mathematicians, using all their properties in the comparison, without having to actually list out all properties.
+
+    let results = 
+        $$({
+            p: data.philosophites,
+            m: data.mathematicians
+        })
+        .merge((p,m) => 'hash', 'null both')
+        .get(p => p);
+
+    console.log(results);
 
