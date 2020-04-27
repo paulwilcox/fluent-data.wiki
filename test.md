@@ -7,7 +7,7 @@ console.log(array.map(x => x*x));
 
 ```
 
-```results
+```javascript
 
 Some text
 [ 1, 4, 9, 16 ]
