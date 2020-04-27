@@ -10,5 +10,6 @@ console.log(array.map(x => x*x));
 ```results
 
 Some text
+[ 1, 4, 9, 16 ]
 
 ```
