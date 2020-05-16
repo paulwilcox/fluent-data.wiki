@@ -5,12 +5,15 @@
   - Reworking of the wiki
      * include single character keywords
      * include description of stack and thob and returning arrays in function
+  - Review TODOs
 
 ### Nice to have for the core but lower priority
 
   - Report performance-testing in wiki.
   - More powerful parsing of logic in the merge method, if possible.
   - Commenting and changing variable names in reduce
+  - Implement a reduce that doesn't return one record, such as a factor or cluster
+    analysis, just to show the concept.
   - Can reusable iterable functions be gotten, instead of the iterators
     directly?
 

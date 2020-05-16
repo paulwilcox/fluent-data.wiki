@@ -1,3 +1,5 @@
+**This wiki is currently under construction**
+
 ** **I am close to release of Version 1!  Go to [The Future](The-Future) and check out 'Before Version 1 Release'.** **
 
 Work with datasets (arrays of objects) by chaining methods -- similar to c# linq method syntax, though in many ways more pleasant. 
@@ -59,8 +61,9 @@ In this syntax, the parameters don't serve as aliases for anything, so you are f
 
 The following operations are available on **_FluentDB_**:
 
+* [map](Using-map()#rows-with-many-properties): Replace each row in a dataset with the result of a 
+  function called on each row. 
 * [filter](Using-filter()): Eliminate rows from a dataset. 
-* [map](Using-map()): Replace each row in a dataset with the result of a function called on each row. 
 * [sort](Using-sort()): Sort a dataset.  Supports multi-level sorting.
 * [join](Using-join()): Horizontally join rows from two datasets.  Can do inner, left, right, and full joins. Will use hash algorithm (default) or loop algorithm.
 * [group](Using-[un]group()): Group rows of a dataset into nested arrays internally sharing a common criteria.
