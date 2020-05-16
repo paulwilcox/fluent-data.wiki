@@ -155,6 +155,7 @@ Unmatched (um): vertical axis
         <th>null</th>
     </tr>
     <tr>
+        <th rowspan=2>When Unmatched</th>
         <td>full join</td>
         <td>insert</td>
         <td>upsert</td>
