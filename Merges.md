@@ -5,7 +5,8 @@
 Merge has these parameters:
 
 * **matcher:** the function to match records between datasets.
-* **options:** directives to determine what output records look like.
+* **options/mapper:** directives to determine what output records look like.  If 
+  a function, serves as a mapper to shape the output.
 * **method:** (optional) The algorithm to use when merging.
 
 ### Setup
@@ -142,6 +143,21 @@ Unmatched (um): vertical axis
 | um-left  | left join  | preserve       | update  | not exists         |
 | um-right | inner join | reverse update | replace | reverse not exists | 
 | um-null  | right join | exists         | uplete  | clear              |
+
+<table>
+    <tr>
+        <td>full join</td>
+        <td>insert</td>
+        <td>upsert</td>
+        <td>dual-not-exists</td>
+    </tr>
+    <tr>
+        <td>left join</td>
+        <td>preserve</td>
+        <td>update</td>
+        <td>not-exists</td>
+    </tr>
+</table>
 
 - **preserve** means that the the left dataset is left untouched.
 - **replace** is a reverse preserve, meaning the right dataset is output.
