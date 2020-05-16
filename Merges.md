@@ -146,6 +146,15 @@ Unmatched (um): vertical axis
 
 <table>
     <tr>
+        <th colspan=4>When Matched</th>
+    </tr>
+    <tr>
+        <th>both</th>
+        <th>left</th>
+        <th>right</th>
+        <th>null</th>
+    </tr>
+    <tr>
         <td>full join</td>
         <td>insert</td>
         <td>upsert</td>
