@@ -1,10 +1,8 @@
-### Introduction
-
 `group` bundles the elements of a dataset into seperate datasets enveloped by an outer dataset.  This can happen at arbitrary levels of nesting.
 
 `ungroup` flattens the elements of a grouped dataset by one level.
 
-### Setup
+## Setup
 
 Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
@@ -21,7 +19,7 @@ Below, the FluentDB library is loaded into the variable `$$` and an array of dat
     ];
     ```
 
-### Grouping Rows with One Criteria
+## Grouping Rows with One Criteria
 
 The example below groups the dataset by customer:
 
@@ -51,7 +49,7 @@ This produces:
     ]
     ```
 
-### Grouping Rows with Multiple Criteria
+## Grouping Rows with Multiple Criteria
 
 To group by multiple criteria, it is possible to pass an arrow function that returns an object with multiple properties.  The following code, for instance, groups a dataset by both the 'customer' and 'rating' properties:
 
@@ -108,7 +106,7 @@ The results are the same as above:
     ]
     ```
 
-### Working with Grouped Rows
+## Working with Grouped Rows
 
 Most other methods operate inside the nested groups.  For instance, the example below filters after grouping has occured. 
 
@@ -137,7 +135,7 @@ This results in:
     ]
     ```
 
-### Ungrouping Rows
+## Ungrouping Rows
 
 If you have grouped rows and are ready to ungroup them, simply call `ungroup`.  The example below is the same as before, except that the results are ungrouped before returning the result:
 
@@ -167,7 +165,7 @@ Which results in:
 
 If ungrouping with the database syntax, you must pass an arrow function with the parameter matching the key of a dataset, even if the function just outputs the parameter passed to it (i.e. `.ungroup(p => p)`).
 
-### Contrasting with C# LINQ
+## Contrasting with C# LINQ
 
 `FluentDB.Group` is similar to C#'s `IEnumerable.GroupBy`, but has significant differences.  The following code samples compare c# vs javascript using FluentDB to accomplish a conceptually similar task:
 

@@ -1,10 +1,11 @@
 ### Before Version 1 Release
 
-  - Create join method that is a training wheels for merge, where the first
-    keyword is 'both', and the user passes in the second keyword.
+  - Consider a new name for the library
+  - Get all tests successful
   - Reworking of the wiki
-     * include single character keywords
-     * include description of stack and thob and returning arrays in function
+     * Match home to readme, and take care of image links in the process
+     * Take care of ```javascript lines
+     * describe deferred execution
   - Review TODOs
 
 ### Nice to have for the core but lower priority

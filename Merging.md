@@ -2,6 +2,7 @@
 
 Merge has these parameters:
 
+* **incoming:** the data to merge in.
 * **matcher:** the function to match records between datasets.
 * **options/mapper:** directives to determine what output records look like.  If 
   a function, serves as a mapper to shape the output.
@@ -197,7 +198,7 @@ To get equality by value, you have to compare equality for each property individ
 
 Requiring full object equality by value is common in relational code, such as with unions and intersections.  Yet full object equality is cumbersome to type as a matching logic.
 
-To avoid this, pass a function that returns a string representing a merge algorithm.  The processor will know to compare by full value equality.
+To avoid this, simply pass the string '=' as the second parameter.  The processor will know to compare by full value equality.
 
 The following example is effectively an intersection using this feature.
 
@@ -216,7 +217,7 @@ The following example is effectively an intersection using this feature.
 
     let results = 
         $$(a)
-        .merge(b, (p,m) => 'hash', 'both null')
+        .merge(b, '=', 'both null')
         .distinct()
         .get();
 
@@ -232,6 +233,7 @@ The intersection, as expected, results in only one record:
 If `distinct` is utilized, and the matching logic involves full equivalence between objects, then some other common set-theoretical operations emerge:
 
 ![MergeMatrixFE](images/MergeMatrixFE.png)
+
 
 
 

@@ -1,10 +1,8 @@
-### Introduction
-
 `reduce` scrolls over a dataset and accumulates rows to return an aggregated result. 
 
 A `reducer` is an object used inside of a function passed to `reduce` to operate on an input object's property for the purpose of accumulating it.
 
-### Setup
+## Setup
 
 Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
@@ -23,7 +21,7 @@ Below, the FluentDB library is loaded into the variable `$$` and an array of dat
     ];
     ```
 
-### Reducing grouped data
+## Reducing grouped data
 
 The example below groups purchaces by customer and then applies the `first`, `avg`, and `cor` reducers.
 
@@ -61,7 +59,7 @@ This results in an ungrouped array with one row of aggregated results per custom
     ]
     ```
 
-### Reducing ungrouped data
+## Reducing ungrouped data
 
 The following example aggregates purchases.  This time, it does not first group by customer.  
 
@@ -83,7 +81,7 @@ The result becomes an object, as opposed to an array:
     { speed: 10.5, rating: 61.75, correlation: -0.7626515008901722 }
     ```
 
-### Keeping the Group Level the Same
+## Keeping the Group Level the Same
 
 In general, one level of grouping is lost on each use of `reduce`.  If this is not desired, `reduce` has a second parameter: `ungroup`.  This defaults to true, but can be set to false.
 
@@ -107,7 +105,7 @@ This time, the result is still a one-item array:
     [ { speed: 10.5, rating: 61.75, correlation: -0.7626515008901722 } ]
     ```
 
-### Reducing to Primitive Values
+## Reducing to Primitive Values
 
 The return value of a reduction need not be a dataset of objects having properties.  It can instead return a dataset of primitive values, or a single primitive value.  To do this, return a single reducer not wrapped in an object.
 
@@ -128,7 +126,7 @@ The result is an integer:
     10.5
     ```
 
-### Built-In Reducers
+## Built-In Reducers
 
 The following reducers are available within `FluentDB`:
 
@@ -140,7 +138,7 @@ The following reducers are available within `FluentDB`:
 - **mad():** mean absolute deviation of the values
 - **cor():** correlation between two values
 
-### Simple Custom Reducers
+## Simple Custom Reducers
 
 To build a custom reducer, use `reducer`.  `reducer` has two parameters:
 
@@ -169,7 +167,7 @@ The following is an example of a reducer that produces the sum of two columns:
     { mcs: 578 }
     ```
 
-### Complex Custom Reducers (runEmulators)
+## Complex Custom Reducers (runEmulators)
 
 Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  To recycle existing reducers, use `runEmulators(array, function)` where the second parameter has the same syntax as the function you would pass to `reduce`.
 
@@ -207,7 +205,7 @@ This produces:
 
 *'Emulators' in `runEmulators` signifies that the reducers used above such as `$$.sum` and `$$.count` aren't functions, but rather objects that emulate functions in order to defer the application of their logic.*
 
-### Reduce Syntax Limitation
+## Reduce Syntax Limitation
 
 Reduce will fail if the input function returns an object that does not have a reducer as one of it's properties.  In the example below, any of the properties would cause a failure:
 

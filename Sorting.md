@@ -1,8 +1,6 @@
-### Introduction
-
 `sort` arranges the rows of a dataset in order.  
 
-### Setup
+## Setup
 
 Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
@@ -19,7 +17,7 @@ Below, the FluentDB library is loaded into the variable `$$` and an array of dat
     ];
     ```
 
-### Filtering by Two-Parameter Comparison (The Hard Way)
+## Sorting by Two-Parameter Comparison (The Hard Way)
 
 When a two-parameter function is passed to `sort`, a comparison function is expected.  The comparison function determines the ordering of the two rows passed to it based on whether the return value is negative (the left parameter is lesser), positive (the right parameter is greater), or zero (they are equal in order).
 
@@ -55,7 +53,7 @@ Which results in:
 
 When sorting in database-style, the first parameter must match the key of a dataset.  The second parameter is free.
 
-### Filtering by Array Comparison (The Easy Way)
+## Sorting by Array Comparison (The Easy Way)
 
 As experienced above, a comparison sort can be cumbersome and inelegant.  For this reason, FluentDB offers a different form of sort.  When a one-parameter function is passed to `sort`, an array is expected as the return value.  Simply pass values to each entry in the array.  The order that values are placed in the array indicate their sorting primacy.
 
@@ -83,7 +81,7 @@ The results are the same:
     ]
     ```
 
-### Filtering By Value 
+## Sorting By Value 
 
 If only one level of sorting is required, you do not need to wrap the return value of the one-parameter function into an array.  You can simply return a value:
 
