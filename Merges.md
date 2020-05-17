@@ -82,7 +82,7 @@ The left join in the last example can be expressed with `.merge(ma, (p,m) => p.i
     ```javascript {log=true, setup=import}
     let results = 
         $$(ph)
-        .merge(ma, (p,m) => p.id == m.id, 'both left')
+        .merge(ma, (p,m) => p.id == m.id, 'bl')
         .get();
 
     console.log(results);
@@ -98,136 +98,195 @@ This results in the same array as above:
     ]
     ```
 
+Common merge operations can be derived by these two keywords alone: 
 
-
-
-
-### matcher
-
-A two-parameter lambda function that returns a boolean.  This is used to compare records between the datasets and identifies matches or non-matches.
-
-Alterntively, a two-parameter lambda function that returns a string representing a merge method (see 'method' parameter);  If this alternative is used, then matching is based on object equality by value.  
-
-### options
-
-Can be either, a two-parameter lambda function, a string of keywords, or an object with named properties. 
-
-If options is a two-parameter lambda function, then the parameters represent datasource names.  The first parameter represents a row from the target (left) datasource.  The second parameter represents a row from the incoming (right) datasource.  When there is no match between records, either the first or the second parameter will be undefined, and you must handle it appropriately.  Return undefined if the desire is to exclude the record from the merged dataset.
-
-If options is a string, it is expected to represent keywords.  These keywords get translated into a function as described above.  See 'keywords' below for more information.
-
-If options is an object with properties, it allows more granular controll of the merge process.  To pass object to be hashed for comparison, pass single parameter functions to properties 'leftHasher' and 'rightHasher' which construct objects from the left and right rows, respectively.  Alternatively, pass one single parameter function to the 'hasher' property to be applied to both rows.  In either case, also pass 'mapper', which can either be a two-parameter function or a string of keywords, as you would pass to options if you didn't pass an object. 
-
-### method
-
-Pass a string of 'loop', 'hash', or 'hashDistinct'.  Other algorithms may become available in the future.  The static 'mergeMethod' property on FluentDB gives an enum of available methods.  For instance:
-
-    $$.mergeMethod.loop
-    $$.mergeMethod.hash
-    $$.mergeMethod.hashDistinct
-
-Loop matching and hash matching have their normal meanings.  'HashDistinct' indicates that, during the hashing process, only one item from each created bucket is selected.  This can improve performance if the context lends itself to it's use.  Do not confuse it with a distinct operation in the result set.  This will not always be the case.
-
-
-
-## Keywords and the types of merges they represent 
-
-Common merge operations can be placed into the matrix produced by crossing on matched (m) strategy with on unmatched (um) strategy. 
-
-Matched (m): horizontal axis
-Unmatched (um): vertical axis
-
-|          | m-both     | m-left         | m-right | m-null             |
-| -------- | ---------- | -------------- | ------- | ------------------ |
-| um-both  | full join  | insert         | upsert  | dual not exists    |
-| um-left  | left join  | preserve       | update  | not exists         |
-| um-right | inner join | reverse update | replace | reverse not exists | 
-| um-null  | right join | exists         | uplete  | clear              |
+<br/>
+<style>
+    table {
+        border-collapse: collapse;
+        border: 1px solid maroon;
+    }
+    td { 
+        background-color: white; 
+        color: maroon;
+        text-align: center;
+        vertical-align: middle;
+        line-height: 14px;
+    }
+    th { 
+        background-color: navajowhite; 
+        color: maroon; 
+        font-weight: normal 
+    }
+    .vdiv {
+        writing-mode: vertical-rl; 
+        white-space: nowrap;
+    }
+    .weak {
+        font-style: italic;
+        font-size: xx-small;
+        color: gray;
+    }
+</style>
 
 <table>
     <tr>
-        <th colspan=4>When Matched</th>
+        <th></th>
+        <th colspan=5><b>When Matched</b></th>
     </tr>
     <tr>
+        <th></th>
+        <th></th>
         <th>both</th>
         <th>left</th>
         <th>right</th>
         <th>null</th>
     </tr>
     <tr>
-        <th rowspan=2>When Unmatched</th>
-        <td>full join</td>
+        <th rowspan=4>
+            <div class="vdiv" style="max-width:9ch">
+                <b>When Not Matched</b>
+            </div>
+        </th>
+        <th>both</th>
+        <td>full-join</td>
         <td>insert</td>
         <td>upsert</td>
-        <td>dual-not-exists</td>
+        <td>
+            dual-not-exists
+            <br/><span class="weak">(either, delete matched)</span>
+        </td>
     </tr>
     <tr>
-        <td>left join</td>
-        <td>preserve</td>
+        <th>left</th>
+        <td>left-join</td>
+        <td>
+            preserve
+            <br/><span class="weak">(output left dataset)</span>
+        </td>
         <td>update</td>
-        <td>not-exists</td>
+        <td>
+            not-exists
+            <br/><span class="weak">(left, delete matched)</span>
+        </td>
+    </tr>
+    <tr>
+        <th>right</th>
+        <td>inner-join</td>
+        <td>
+            reverse-update
+            <br/><span class="weak">(right target, left source)</span>
+        </td>
+        <td>
+            replace
+            <br/><span class="weak">(output right dataset)</span>
+        </td>
+        <td>
+            reverse-not-exists
+            <br/><span class="weak">(right, delete matched)</span>
+        </td> 
+    </tr>
+    <tr>
+        <th>null</th>
+        <td>right-join</td>
+        <td>exists</td>
+        <td>
+            uplete
+            <br/><span class="weak">(okay, not common)</span>
+        </td>
+        <td>clear</td>
     </tr>
 </table>
 
-- **preserve** means that the the left dataset is left untouched.
-- **replace** is a reverse preserve, meaning the right dataset is output.
-- **uplete** is not a common operation, just one that pops up in this analysis.
-- The **not exists** entries are forms of 'delete'.
+### Working with Algorithmic Options
 
-If the matching logic involves full equivalence between objects, then some other set-theoretical operations emerge:
+If you desire to specify an algorithm for merging, you may do so with the third parameter:
 
-|          | m-both/left/right | m-null               |
-| -------- | ----------------- | -------------------- |
-| um-both  | union             | symmetric difference |
-| um-left  |                   | difference           |
-| um-right |                   | reverse difference   | 
-| um-null  | intersection      |                      |
+    ```javascript {log=false} 
+    $$(ph).merge(
+        ma, 
+        (p,m) => p.id == m.id, 
+        'both left',
+        'loop'
+    );
+    ```
 
-- On full equivalence, the left record is equal to the right record.  So on matched strategy is identical for 'both', 'left', or 'right'.
-- 'Difference' is also known as 'except'.
+`FluentDB.mergeMethod` gives an enum of available methods:
 
-Other deviations on common merge types with these methods can be achieved by using the `distinct` parameter, or by using `stacked` or `thob` in place of `both`.
+    $$.mergeMethod.loop (fallback, if hash is not possible)
+    $$.mergeMethod.hash (default, if possible)
+    $$.mergeMethod.hashDistinct (must be requested explicitly)
 
-Use the alternate version of the 'matcher' parameter for a friendlier syntax for full-object equivalence comparisons.
+<div class="weak">
+    Loop matching and hash matching have their normal meanings.  'HashDistinct' indicates that, during the hashing process, only one item from each created bucket is selected.  This can improve performance if the context lends itself to it's use.  Do not confuse it with a distinct operation in the result set.  This will not always be the same thing.
+</div>
 
-## Manipulating the Algorithm:
+If using a hash algorithm, the matching function is parsed to determine which properties are relevant.  These properties are then stringified to produce hashing keys.  But to have greater control over the hashing method, it is possible to pass custom hashing functions.
 
-The algorithm used to work the merge can be dictated by the `method` parameter and by making full use of the `options` parameter.  Imagine, for instance, that you desired a hash join, and you wanted full control over the objects that are used for hash comparisons.  In this case, you would want to pass 'hash' as the method, and define 'leftHasher' and 'rightHasher' in the objects parameter.
+The example below searches for mismatched names.  A hash merge is requested.  However, the matching function would have trouble passing the parser to prepare for hashing due to the inequality operator.  However, because the hash functions are passed explicitly, the function can proceed.  
 
+    ```javascript {log=true, setup=import}
     let results = 
-        $$({
-            p: data.philosophites,
-            m: data.mathematicians
-        })
+        $$(ph)
         .merge(
-            (p,m) => p.id == m.id, 
+            ma,
+            (p,m) => p.id == m.id && p.name != m.name,  
             {
-                // In this case, you could also just 
-                // pass a single 'hasher' for both
+                // In this case, a single 'hasher' property would suffice as well
                 leftHasher: x => x.id,
                 rightHasher: x => x.id,
-                mapper: 'both both'
+                mapper: 'stack null'
             },
-            $$.mergeMethod.hash
+            'hash'
         )
-        .get(p => p);
+        .get();
 
-## Merge using full object equality
+    console.log(results);
+    ```
 
-In javascript, 
+This returns the records for 'b', which have mis-matching names:
 
+    ```javascript {output=true}
+    [
+      { id: 'b', name: 'Brie', topic: 'ontology', hobby: 'hiking' },
+      { id: 'b', name: 'Brielle', topic: 'set theory' }
+    ]
+    ```
+
+## Merge Using Full Object Equality
+
+Consider two objects, 
+
+    ```javascript {id=objects}
     let obj1 = { x: 0, y: 1, z: { a: 3 } };
-    let obj2 = { x: 0, y: 1, z: { a: 3 } };
-    console.log(obj1 == obj2); // false
+    let obj2 = { x: 0, y: 1, z: { a: 3 } }; 
+    ```
 
-outputs `false` becuase comparison between objects is by their reference.  To get equality by value, you have to compare equality for each property individually:
+In javascript,
 
+    ```javascript {log=true, setup=objects}
+    console.log(obj1 == obj2)
+    ```
+
+returns
+
+    ```javascript {output=true}
+    false
+    ```
+
+becuase comparison between objects is by their reference.  `obj1` is not the same thing as `obj2`, despite their identical values.  
+
+To get equality by value, you have to compare equality for each property individually:
+
+    ```javascript {log=true, setup=objects}
     console.log(
            obj1.x == obj2.x 
         && obj1.y == obj2.y
         && obj1.z.a == obj2.z.a
     );
-    // true
+    ```
+    ```javascript {output=true}
+    ```
 
 This can be cumbersome in merge operations.  Therefore, an alternate syntax for the merge parameter is provided.  Pass a two-parameter lamba funciton, with parameters representing datasets, and return a string representing a merge algorithm method.  This will compare the objects by the value of each of their properties.  
 
@@ -242,6 +301,92 @@ For instance, the following takes the symmetric difference of philosophites and 
         .get(p => p);
 
     console.log(results);
+
+
+
+
+
+
+
+
+### Merging on Full Equivalence
+
+If the matching logic involves full equivalence between objects, then some other set-theoretical operations emerge:
+
+<table>
+    <tr>
+        <th></th>
+        <th colspan=3><b>When Matched</b></th>
+    </tr>
+    <tr>
+        <th></th>
+        <th></th>
+        <th>both/left/right</th>
+        <th>null</th>
+    </tr>
+    <tr>
+        <th rowspan=4>
+            <div class="vdiv" style="max-width:9ch">
+                <b>When Not Matched</b>
+            </div>
+        </th>
+        <th>both</th>
+        <td>union</td>
+        <td>
+            symmetric-difference
+            <br/><span class="weak">(symmetric-except)</span>
+        </td>
+    </tr>
+    <tr>
+        <th>left</th>
+        <td></td>
+        <td>
+            difference
+            <br/><span class="weak">(left except right)</span>
+        </td>
+    </tr>
+    <tr>
+        <th>right</th>
+        <td></td>
+        <td>
+            right-difference
+            <br/><span class="weak">(right except left)</span>
+        </td>
+    </tr>
+    <tr>
+        <th>null</th>
+        <td>intersection</td>
+        <td></td>
+    </tr>
+</table>
+
+<div class="weak"> 
+    For full equivalence, the left record is fully equal to the right record.<br/> 
+    So 'on matched' strategy is identical for 'both', 'left', or 'right'.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
