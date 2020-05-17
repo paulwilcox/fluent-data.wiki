@@ -65,17 +65,21 @@ There are many common types of merges between datasets.  Most must address two q
 
 Either one can be addressed with one of the following keywords:
 
-- **both:** Return either or both records.  If both are present, combine thier 
+- **both:** Return either or both records.  If both are present, combine their 
   properties into one object.  If there are name collisions, favor the left record.
-- **thob:** Same as `both`, except favor the right record on name collision (
-  phonetically backward for 'both').
+- **thob:** Same as `both`, except favor the right record on name collision 
+  (phonetically backward for 'both').
 - **stack:** Same as 'both', except if both are present, output each as a seperate 
   record.
 - **left:** Return the left record only (if present).  Ignore the right record.
 - **right:** Return the right record only (if present).  Ignore the left record.
 - **null:** Ignore all records.  Output nothing in all cases.
 
-The left join in the last example can be expressed with `.merge(ma, (p,m) => p.id == m.id, 'both left')`.  But the keywords can be reduced further by simply passing two characters, one letter each representing the first letter of the full keyword.
+The left join in the last example can be expressed with 
+
+    .merge(ma, (p,m) => p.id == m.id, 'both left')
+    
+But the keywords can be reduced further by simply passing two characters, one letter each representing the first letter of the full keyword.
 
     ```javascript {log=true, setup=import}
     let results = 
@@ -119,9 +123,9 @@ If you desire to specify an algorithm for merging, you may do so with the third 
     $$.mergeMethod.hash (default, if possible)
     $$.mergeMethod.hashDistinct (must be requested explicitly)
 
-<div class="weak">
+<span style="color:grey; font-size:x-small">
     Loop matching and hash matching have their normal meanings.  'HashDistinct' indicates that, during the hashing process, only one item from each created bucket is selected.  This can improve performance if the context lends itself to it's use.  Do not confuse it with a distinct operation in the result set.  This will not always be the same thing.
-</div>
+</span>
 
 If using a hash algorithm, the matching function is parsed to determine which properties are relevant.  These properties are then stringified to produce hashing keys.  But to have greater control over the hashing method, it is possible to pass custom hashing functions.
 
