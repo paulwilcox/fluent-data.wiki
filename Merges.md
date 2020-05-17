@@ -129,9 +129,9 @@ Common merge operations can be derived by these two keywords alone:
     }
 </style>
 
-<table>
+<table style="border:1px solid maroon">
     <tr>
-        <th></th>
+        <th style="background-color:orange"></th>
         <th colspan=5><b>When Matched</b></th>
     </tr>
     <tr>
@@ -244,6 +244,7 @@ The example below searches for mismatched names.  A hash merge is requested.  Ho
     console.log(results);
     ```
 
+
 This returns the records for 'b', which have mis-matching names:
 
     ```javascript {output=true}
@@ -255,14 +256,14 @@ This returns the records for 'b', which have mis-matching names:
 
 ## Merge Using Full Object Equality
 
-Consider two objects, 
+Consider two objects:
 
     ```javascript {id=objects}
     let obj1 = { x: 0, y: 1, z: { a: 3 } };
     let obj2 = { x: 0, y: 1, z: { a: 3 } }; 
     ```
 
-In javascript,
+Comparing their equality directly
 
     ```javascript {log=true, setup=objects}
     console.log(obj1 == obj2)
@@ -274,7 +275,7 @@ returns
     false
     ```
 
-becuase comparison between objects is by their reference.  `obj1` is not the same thing as `obj2`, despite their identical values.  
+becuase in javascript comparison between objects is by their reference.  `obj1` is not the same thing as `obj2`, despite their identical values, so they are not equal in this sense.  
 
 To get equality by value, you have to compare equality for each property individually:
 
@@ -285,33 +286,44 @@ To get equality by value, you have to compare equality for each property individ
         && obj1.z.a == obj2.z.a
     );
     ```
+
     ```javascript {output=true}
+    true
     ```
 
-This can be cumbersome in merge operations.  Therefore, an alternate syntax for the merge parameter is provided.  Pass a two-parameter lamba funciton, with parameters representing datasets, and return a string representing a merge algorithm method.  This will compare the objects by the value of each of their properties.  
+To avoid this, pass a function that returns a string representing a merge algorithm.  The processor will know to compare by full value equality.
 
-For instance, the following takes the symmetric difference of philosophites and mathematicians, using all their properties in the comparison, without having to actually list out all properties.
+The following example is effectively an intersection.
+
+    ```javascript {log=true, setup=import}
+
+    let a = [
+        { x: 'ex', y: 'why', z: ['zee', 'zei' ]},
+        { x: 'ecks', y: 'whai', z: ['zee', 'zei' ]}
+    ];
+
+    let b = [
+        { x: 'ex', y: 'why', z: ['zee', 'zei' ]},
+        { x: 'ex', y: 'why', z: ['zee', 'zei' ]},
+        { x: 'aecks', y: 'whoi', z: ['zey', 'zei' ]}
+    ];
 
     let results = 
-        $$({
-            p: data.philosophites,
-            m: data.mathematicians
-        })
-        .merge((p,m) => 'hash', 'null both')
-        .get(p => p);
+        $$(a)
+        .merge(b, (p,m) => 'hash', 'both null')
+        .distinct()
+        .get();
 
     console.log(results);
+    ```
 
+The intersection, as expected, results in only one record:
 
+    ```javascript {output=true}
+    [ { x: 'ex', y: 'why', z: [ 'zee', 'zei' ] } ]
+    ```
 
-
-
-
-
-
-### Merging on Full Equivalence
-
-If the matching logic involves full equivalence between objects, then some other set-theoretical operations emerge:
+If `distinct` is utilized, and the matching logic involves full equivalence between objects, then some other common set-theoretical operations emerge:
 
 <table>
     <tr>
@@ -364,6 +376,15 @@ If the matching logic involves full equivalence between objects, then some other
     For full equivalence, the left record is fully equal to the right record.<br/> 
     So 'on matched' strategy is identical for 'both', 'left', or 'right'.
 </div>
+
+
+
+
+
+
+
+
+
 
 
 
