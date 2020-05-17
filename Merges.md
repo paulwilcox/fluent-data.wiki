@@ -129,7 +129,7 @@ If you desire to specify an algorithm for merging, you may do so with the third 
 
 If using a hash algorithm, the matching function is parsed to determine which properties are relevant.  These properties are then stringified to produce hashing keys.  But to have greater control over the hashing method, it is possible to pass custom hashing functions.
 
-The example below searches for mismatched names.  A hash merge is requested.  However, the matching function would have trouble passing the parser to prepare for hashing due to the inequality operator.  However, because the hash functions are passed explicitly, the function can proceed.  
+The example below searches for mismatched names.  A hash merge is requested.  In the normal case, the matching function could not be parsed to prepare for hashing (due to the inequality operator).  However, because the hash functions are passed explicitly, the code does not fail.  
 
     ```javascript {log=true, setup=import}
     let results = 
@@ -169,19 +169,17 @@ Consider two objects:
     let obj2 = { x: 0, y: 1, z: { a: 3 } }; 
     ```
 
-Comparing their equality directly
+Comparing their equality directly returns 'false':
 
     ```javascript {log=true, setup=objects}
     console.log(obj1 == obj2)
     ```
 
-returns
-
     ```javascript {output=true}
     false
     ```
 
-becuase in javascript comparison between objects is by their reference.  `obj1` is not the same thing as `obj2`, despite their identical values, so they are not equal in this sense.  
+This is becuase comparison between objects under `==` is by their reference.  `obj1` is not the same thing as `obj2`, despite their identical values, so they are not equal in this sense.  
 
 To get equality by value, you have to compare equality for each property individually:
 
@@ -197,9 +195,11 @@ To get equality by value, you have to compare equality for each property individ
     true
     ```
 
+Requiring full object equality by value is common in relational code, such as with unions and intersections.  Yet full object equality is cumbersome to type as a matching logic.
+
 To avoid this, pass a function that returns a string representing a merge algorithm.  The processor will know to compare by full value equality.
 
-The following example is effectively an intersection.
+The following example is effectively an intersection using this feature.
 
     ```javascript {log=true, setup=import}
 
