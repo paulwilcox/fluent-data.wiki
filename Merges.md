@@ -101,7 +101,7 @@ This results in the same array as above:
 Common merge operations can be derived by these two keywords alone: 
 
 <br/>
-![MergeMatrix](images/MergeMatrix.png?raw=true "Title")
+![MergeMatrix](MergeMatrix.png?raw=true "Title")
 
 ### Working with Algorithmic Options
 
