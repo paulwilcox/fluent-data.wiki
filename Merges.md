@@ -1,4 +1,4 @@
-**_merge_** combines the results of two datasets into a single dataset.  
+`merge` combines the results of two datasets into a single dataset.  
 
 Merge has these parameters:
 
