@@ -1,8 +1,14 @@
 <style>
+
+    body {
+        background-color: white;
+    }
+
     table {
         border-collapse: collapse;
         border: 1px solid maroon;
     }
+
     td { 
         background-color: white; 
         color: maroon;
@@ -10,20 +16,24 @@
         vertical-align: middle;
         line-height: 14px;
     }
+
     th { 
         background-color: navajowhite; 
         color: maroon; 
         font-weight: normal 
     }
+
     .vdiv {
         writing-mode: vertical-rl; 
         white-space: nowrap;
     }
+
     .weak {
         font-style: italic;
         font-size: xx-small;
         color: gray;
     }
+
 </style>
 
 <br/>
@@ -95,3 +105,56 @@
         <td>clear</td>
     </tr>
 </table>
+<br/>
+
+<table>
+    <tr>
+        <th></th>
+        <th colspan=3><b>When Matched</b></th>
+    </tr>
+    <tr>
+        <th></th>
+        <th></th>
+        <th>both/left/right</th>
+        <th>null</th>
+    </tr>
+    <tr>
+        <th rowspan=4>
+            <div class="vdiv" style="max-width:9ch">
+                <b>When Not Matched</b>
+            </div>
+        </th>
+        <th>both</th>
+        <td>union</td>
+        <td>
+            symmetric-difference
+            <br/><span class="weak">(symmetric-except)</span>
+        </td>
+    </tr>
+    <tr>
+        <th>left</th>
+        <td></td>
+        <td>
+            difference
+            <br/><span class="weak">(left except right)</span>
+        </td>
+    </tr>
+    <tr>
+        <th>right</th>
+        <td></td>
+        <td>
+            right-difference
+            <br/><span class="weak">(right except left)</span>
+        </td>
+    </tr>
+    <tr>
+        <th>null</th>
+        <td>intersection</td>
+        <td></td>
+    </tr>
+</table>
+
+<div class="weak"> 
+    For full equivalence, the left record is fully equal to the right record.<br/> 
+    So 'on matched' strategy is identical for 'both', 'left', or 'right'.
+</div>
