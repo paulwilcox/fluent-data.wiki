@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 
 **_merge_** combines the results of two datasets into a single dataset.  
 
@@ -9,7 +9,7 @@ Merge has these parameters:
   a function, serves as a mapper to shape the output.
 * **method:** (optional) The algorithm to use when merging.
 
-### Setup
+## Setup
 
 Below, the FluentDB library is loaded into the variable `$$` and two arrays of data are created.  These are used by all examples in this page.
 
@@ -58,7 +58,7 @@ In other words, the merge is a left join favoring the pholosopher properties whe
     ]
     ```
 
-### Merging with Keywords
+## Merging with Keywords
 
 There are many common types of merges between datasets.  Most must address two questions:
 
@@ -102,7 +102,7 @@ Common merge operations can be derived by these two keywords alone:
 
 ![MergeMatrix](images/MergeMatrix.png)
 
-### Working with Algorithmic Options
+## Working with Algorithmic Options
 
 If you desire to specify an algorithm for merging, you may do so with the third parameter:
 
