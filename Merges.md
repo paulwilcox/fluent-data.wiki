@@ -124,7 +124,7 @@ If you desire to specify an algorithm for merging, you may do so with the third 
     $$.mergeMethod.hashDistinct (must be requested explicitly)
 
 <p><i><sub>
-Loop matching and hash matching have their normal meanings.  'HashDistinct' indicates that, during the hashing process, only one item from each created bucket is selected.  This can improve performance if the context lends itself to it's use.  Do not confuse it with a distinct operation in the result set.  This will not always be the same thing.
+    'HashDistinct' indicates that, during the hashing process, only one item from each created bucket is selected.  This can improve performance if the context lends itself to it's use.  Do not confuse it with a distinct operation in the result set.  This will not always be the same thing.
 </sub></i></p>
 
 If using a hash algorithm, the matching function is parsed to determine which properties are relevant.  These properties are then stringified to produce hashing keys.  But to have greater control over the hashing method, it is possible to pass custom hashing functions.
