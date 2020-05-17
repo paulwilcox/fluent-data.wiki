@@ -125,9 +125,9 @@ If you desire to specify an algorithm for merging, you may do so with the third 
 
 Loop matching and hash matching have their normal meanings.  'HashDistinct' indicates that, during the hashing process, only one item from each created bucket is selected.  This can improve performance if the context lends itself to it's use.  Do not confuse it with a distinct operation in the result set.  This will not always be the same thing.
 
-<p style="color:grey">
+<sub>
 If using a hash algorithm, the matching function is parsed to determine which properties are relevant.  These properties are then stringified to produce hashing keys.  But to have greater control over the hashing method, it is possible to pass custom hashing functions.
-</p>
+</sub>
 
 The example below searches for mismatched names.  A hash merge is requested.  However, the matching function would have trouble passing the parser to prepare for hashing due to the inequality operator.  However, because the hash functions are passed explicitly, the function can proceed.  
 
