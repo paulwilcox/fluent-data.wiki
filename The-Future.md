@@ -1,7 +1,6 @@
 ### Before Version 1 Release
 
   - Consider a new name for the library
-  - Get all tests successful
   - Reworking of the wiki
      * Match home to readme, and take care of image links in the process
      * Take care of ```javascript lines
