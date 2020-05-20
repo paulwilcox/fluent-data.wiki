@@ -3,7 +3,6 @@
   - Consider a new name for the library
   - Reworking of the wiki
      * Take care of ```javascript lines
-     * describe deferred execution and put the link in the home page
   - Review TODOs
 
 ### Nice to have for the core but lower priority
