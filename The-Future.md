@@ -2,9 +2,8 @@
 
   - Consider a new name for the library
   - Reworking of the wiki
-     * Match home to readme, and take care of image links in the process
      * Take care of ```javascript lines
-     * describe deferred execution
+     * describe deferred execution and put the link in the home page
   - Review TODOs
 
 ### Nice to have for the core but lower priority

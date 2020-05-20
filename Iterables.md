@@ -1,4 +1,3 @@
-When an object representing a dataset is passed to the FluentDB constructor, it is converted to an Iterable.  This has a few implications.
 
 ## Setup
 
@@ -14,10 +13,10 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
     ];
     ```
 
-## Deferred Execution
+## Example
 
     ```javascript {log=true, setup=import} 
-    let calibrations = 
+    var calibrations = 
         $$(purchases).map(p => ({
             ...p, 
             recalibrated: p.speed - 10
@@ -30,7 +29,7 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
     console.log('Calibrations 2:', calibrations.get());
     ```
 
-    ```javascript {output=true}
+    [comment] # (```javascript {output=true})
     Calibrations 1: [
       { customer: 'Alice', speed: 5, rating: 5, recalibrated: -5 },
       { customer: 'Benny', speed: 10, rating: 25, recalibrated: 0 },
@@ -42,7 +41,20 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
       { customer: 'Benny', speed: 10, rating: 25, recalibrated: 0 },
       { customer: 'Cathy', speed: 15, rating: 75, recalibrated: 5 }
     ]
-    ``` 
+    [comment] # (```)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
