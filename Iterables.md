@@ -29,7 +29,7 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
     console.log('Calibrations 2:', calibrations.get());
     ```
 
-    [comment]: # (```javascript {output=true})
+[comment]: # (```javascript {output=true})
 
     Calibrations 1: [
       { customer: 'Alice', speed: 5, rating: 5, recalibrated: -5 },
@@ -43,7 +43,7 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
       { customer: 'Cathy', speed: 15, rating: 75, recalibrated: 5 }
     ]
 
-    [comment]: # (```)
+[comment]: # (```)
 
 
 
