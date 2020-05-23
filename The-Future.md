@@ -1,8 +1,6 @@
 ### Before Version 1 Release
 
   - Consider a new name for the library
-  - Reworking of the wiki
-     * Take care of ```javascript lines
   - Review TODOs
 
 ### Nice to have for the core but lower priority
