@@ -6,7 +6,8 @@
 
 Below, the FluentDB library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
 
-    ```javascript {id=import} 
+[javascript]: # (id=import)
+
     let $$ = require('./dist/FluentDB.server.js');
 
     let orders = [
@@ -14,13 +15,15 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
         { customer: 'Benny', speed: 10, rating: 25 },
         { customer: 'Cathy', speed: 15, rating: 75 }
     ];
-    ```
+
+[--]: # ()
 
 ## Mapping
 
 The example below maps `orders` to produce rating flags.  The use of `get` is required to return the dataset as an array.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let result = 
         $$(orders)
         .map(o => ({
@@ -31,23 +34,27 @@ The example below maps `orders` to produce rating flags.  The use of `get` is re
         .get();
 
     console.log(result);
-    ```
+
+[--]: # ()
 
 This results in:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { customer: 'Alice', rating: 5, flag: 'bad' },
       { customer: 'Benny', rating: 25, flag: 'okay' },
       { customer: 'Cathy', rating: 75, flag: 'good' }
     ]
-    ```
+
+[--]: # ()
 
 ## Getting
 
 The simple use of `get` is shown above in the uses of `map`.  However, `get` also has an overload that accepts a lambda for mapping.  A chained occurrence of `.map().get()` can simply be replaced with `get`.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let result = $$(orders).get(o => ({
         customer: o.customer,
         rating: o.rating,
@@ -55,17 +62,20 @@ The simple use of `get` is shown above in the uses of `map`.  However, `get` als
     }));
 
     console.log(result);
-    ```
+
+[--]: # ()
 
 The results are the same:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { customer: 'Alice', rating: 5, flag: 'bad' },
       { customer: 'Benny', rating: 25, flag: 'okay' },
       { customer: 'Cathy', rating: 75, flag: 'good' }
     ]
-    ```
+
+[--]: # ()
 
 ## Rows with Many Properties
 
@@ -78,7 +88,8 @@ Sometimes you have to deal with rows having many properties.  It can be cumberso
 
 Below, the orders dataset has the 'speed' property deleted, and the 'id' property renamed to 'orderId':
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let result = $$(orders).get(o => ({
         ...o,
         speed: undefined,
@@ -87,17 +98,21 @@ Below, the orders dataset has the 'speed' property deleted, and the 'id' propert
     }));
 
     console.log(result);
-    ```
+
+[--]: # ()
 
 This results in:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { customer: 'Alice', rating: 5 },
       { customer: 'Benny', rating: 25 },
       { customer: 'Cathy', rating: 75 }
     ]
-    ```
+
+[--]: # ()
+
 
 
 

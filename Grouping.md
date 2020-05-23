@@ -6,7 +6,8 @@
 
 Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
-    ```javascript {id=import} 
+[javascript]: # (id=import)
+
     let $$ = require('./dist/FluentDB.server.js');
 
     let purchases = [
@@ -17,24 +18,28 @@ Below, the FluentDB library is loaded into the variable `$$` and an array of dat
         { customer: 'Alice', speed: 25, rating: 35 },
         { customer: 'Benny', speed: 4, rating: 88 }
     ];
-    ```
+
+[--]: # ()
 
 ## Grouping Rows with One Criteria
 
 The example below groups the dataset by customer:
 
-    ```javascript {setup=import, log=true}
+[javascript]: # (setup=import,log=true)
+
     let results = 
         $$(purchases)
         .group(p => p.customer)
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 This produces:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       [
         { customer: 'Benny', speed: 15, rating: 50 },
@@ -47,13 +52,15 @@ This produces:
         { customer: 'Alice', speed: 25, rating: 35 }
       ]
     ]
-    ```
+
+[--]: # ()
 
 ## Grouping Rows with Multiple Criteria
 
 To group by multiple criteria, it is possible to pass an arrow function that returns an object with multiple properties.  The following code, for instance, groups a dataset by both the 'customer' and 'rating' properties:
 
-    ```javascript {setup=import, log=true}
+[javascript]: # (setup=import,log=true)
+
     let results = 
         $$(purchases)
         .group(p => ({ 
@@ -63,11 +70,13 @@ To group by multiple criteria, it is possible to pass an arrow function that ret
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 This results in many one-item groups, except for 'Benny' with rating of '88', which occurs twice and and so therefore pair together into one group:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       [ { customer: 'Benny', speed: 15, rating: 50 } ],
       [ { customer: 'Alice', speed: 5, rating: 90 } ],
@@ -78,22 +87,26 @@ This results in many one-item groups, except for 'Benny' with rating of '88', wh
       ],
       [ { customer: 'Alice', speed: 25, rating: 35 } ]
     ]
-    ```
+
+[--]: # ()
 
 But to avoid having to provide keys for every property you wish to group by, you can simply place the property values in an array:
 
-    ```javascript {setup=import, log=true}
+[javascript]: # (setup=import,log=true)
+
     let results = 
         $$(purchases)
         .group(p => [p.customer, p.rating])
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 The results are the same as above:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       [ { customer: 'Benny', speed: 15, rating: 50 } ],
       [ { customer: 'Alice', speed: 5, rating: 90 } ],
@@ -104,13 +117,15 @@ The results are the same as above:
       ],
       [ { customer: 'Alice', speed: 25, rating: 35 } ]
     ]
-    ```
+
+[--]: # ()
 
 ## Working with Grouped Rows
 
 Most other methods operate inside the nested groups.  For instance, the example below filters after grouping has occured. 
 
-    ```javascript {setup=import, log=true}
+[javascript]: # (setup=import,log=true)
+
     let results = 
         $$(purchases)
         .group(p => p.customer)
@@ -118,11 +133,13 @@ Most other methods operate inside the nested groups.  For instance, the example 
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 This results in:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       [
         { customer: 'Benny', speed: 6, rating: 88 },
@@ -133,13 +150,15 @@ This results in:
         { customer: 'Alice', speed: 7, rating: 55 }
       ]
     ]
-    ```
+
+[--]: # ()
 
 ## Ungrouping Rows
 
 If you have grouped rows and are ready to ungroup them, simply call `ungroup`.  The example below is the same as before, except that the results are ungrouped before returning the result:
 
-    ```javascript {setup=import, log=true}
+[javascript]: # (setup=import,log=true)
+
     let results = 
         $$(purchases)
         .group(p => p.customer)
@@ -148,18 +167,21 @@ If you have grouped rows and are ready to ungroup them, simply call `ungroup`.  
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 Which results in:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { customer: 'Benny', speed: 6, rating: 88 },
       { customer: 'Benny', speed: 4, rating: 88 },
       { customer: 'Alice', speed: 5, rating: 90 },
       { customer: 'Alice', speed: 7, rating: 55 }
     ]
-    ```
+
+[--]: # ()
 
 `ungroup` accepts an optional function that allows you to perform a map while ungrouping.  
 
@@ -171,7 +193,8 @@ If ungrouping with the database syntax, you must pass an arrow function with the
 
 C#: 
 
-    ```C# {log=false}
+[C#]: # (log=false)
+
     IEnumerable
         .GroupBy(row => new {row.a, row.b})
         .SelectMany(group => 
@@ -180,11 +203,13 @@ C#:
                 .Select(row => new { row.a, row.b, row.c, d = row.d * 10})
         )
         .ToArray();
-    ```
+
+[--]: # ()
 
 Javascript:
 
-    ```javascript {log=false}
+[javascript]: # (log=false)
+
     FluentDB
         .group(row => [row.a, row.b])
         .filter(row => row.c != 0)
@@ -192,7 +217,9 @@ Javascript:
             ...row,
             d: row.d * 10 // overwrites 'd' in ...row
         }));
-    ```
+
+[--]: # ()
+
 
 
 

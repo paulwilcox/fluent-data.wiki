@@ -4,7 +4,8 @@
 
 Below, the FluentDB library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
 
-    ```javascript {id=import} 
+[javascript]: # (id=import)
+
     let $$ = require('./dist/FluentDB.server.js');
     
     let orders = [
@@ -12,27 +13,33 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
         { customer: 'Benny', speed: 10, rating: 25 },
         { customer: 'Cathy', speed: 15, rating: 75 }
     ];
-    ```
+
+[--]: # ()
 
 ## Filtering
 
 The example below filters `orders` to focus on the lower performing ratings.  
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let result = 
         $$(orders)
         .filter(o => o.rating < 50)
         .get();
 
     console.log(result);
-    ```
+
+[--]: # ()
 
 This results in:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { customer: 'Alice', speed: 5, rating: 5 },
       { customer: 'Benny', speed: 10, rating: 25 }
     ]
-    ```
+
+[--]: # ()
+
 

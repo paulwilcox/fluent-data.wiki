@@ -6,7 +6,8 @@ A `reducer` is an object used inside of a function passed to `reduce` to operate
 
 Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
-    ```javascript {id=import} 
+[javascript]: # (id=import)
+
     let $$ = require('./dist/FluentDB.server.js');
 
     let purchases = [
@@ -19,13 +20,15 @@ Below, the FluentDB library is loaded into the variable `$$` and an array of dat
         { customer: 'Benny', speed: 4, rating: 88 },
         { customer: 'Alice', speed: 13, rating: 22 }
     ];
-    ```
+
+[--]: # ()
 
 ## Reducing grouped data
 
 The example below groups purchaces by customer and then applies the `first`, `avg`, and `cor` reducers.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let results = 
         $$(purchases)
         .group(p => p.customer) 
@@ -38,11 +41,13 @@ The example below groups purchaces by customer and then applies the `first`, `av
         .get();
 
     console.log(results); 
-    ```
+
+[--]: # ()
 
 This results in an ungrouped array with one row of aggregated results per customer.
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       {
         customer: 'Benny',
@@ -57,13 +62,15 @@ This results in an ungrouped array with one row of aggregated results per custom
         correlation: -0.6613435247207501
       }
     ]
-    ```
+
+[--]: # ()
 
 ## Reducing ungrouped data
 
 The following example aggregates purchases.  This time, it does not first group by customer.  
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let results = 
         $$(purchases)
         .reduce(p => ({
@@ -74,12 +81,15 @@ The following example aggregates purchases.  This time, it does not first group 
         .get(); 
 
     console.log(results); 
-    ```
+
+[--]: # ()
 The result becomes an object, as opposed to an array:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     { speed: 10.5, rating: 61.75, correlation: -0.7626515008901722 }
-    ```
+
+[--]: # ()
 
 ## Keeping the Group Level the Same
 
@@ -87,7 +97,8 @@ In general, one level of grouping is lost on each use of `reduce`.  If this is n
 
 The example below is the same as the last, except that it prevents ungrouping:
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let results = 
         $$(purchases)
         .reduce(p => ({
@@ -98,12 +109,15 @@ The example below is the same as the last, except that it prevents ungrouping:
         .get(); 
 
     console.log(results); 
-    ```
+
+[--]: # ()
 This time, the result is still a one-item array:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [ { speed: 10.5, rating: 61.75, correlation: -0.7626515008901722 } ]
-    ```
+
+[--]: # ()
 
 ## Reducing to Primitive Values
 
@@ -111,20 +125,24 @@ The return value of a reduction need not be a dataset of objects having properti
 
 The example below averages the speed property for all purchases.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let results = 
         $$(purchases)
         .reduce(p => $$.avg(p.speed))
         .get();
         
     console.log(results);
-    ```
+
+[--]: # ()
 
 The result is an integer:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     10.5
-    ```
+
+[--]: # ()
 
 ## Built-In Reducers
 
@@ -147,7 +165,8 @@ To build a custom reducer, use `reducer`.  `reducer` has two parameters:
 
 The following is an example of a reducer that produces the sum of two columns:
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let multiColSum = $$.reducer(
         (x,y) => x + y, 
         data => data.reduce((a,b) => a + b)
@@ -161,17 +180,21 @@ The following is an example of a reducer that produces the sum of two columns:
         .get(); 
 
     console.log(results);     
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     { mcs: 578 }
-    ```
+
+[--]: # ()
 
 ## Complex Custom Reducers (runEmulators)
 
 Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  To recycle existing reducers, use `runEmulators(array, function)` where the second parameter has the same syntax as the function you would pass to `reduce`.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let multiColAvg = $$.reducer(
         (x,y) => ({x,y}), 
         data => {
@@ -195,13 +218,16 @@ Often, the logic of a desired aggregation calls for use of existing aggregations
         .get(); 
 
     console.log(results);     
-    ```
+
+[--]: # ()
 
 This produces:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     { mca: 36.125 }
-    ```
+
+[--]: # ()
 
 *'Emulators' in `runEmulators` signifies that the reducers used above such as `$$.sum` and `$$.count` aren't functions, but rather objects that emulate functions in order to defer the application of their logic.*
 
@@ -209,7 +235,8 @@ This produces:
 
 Reduce will fail if the input function returns an object that does not have a reducer as one of it's properties.  In the example below, any of the properties would cause a failure:
 
-    ```javascript {log=false}
+[javascript]: # (log=false)
+
     $$(purchases)
     .reduce(p => ({
         customer: p.customer,
@@ -219,7 +246,9 @@ Reduce will fail if the input function returns an object that does not have a re
     .get(); 
 
     // This would fail
-    ```
+
+[--]: # ()
+
 
 
 

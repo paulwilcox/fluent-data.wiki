@@ -12,7 +12,8 @@ Merge has these parameters:
 
 Below, the FluentDB library is loaded into the variable `$$` and two arrays of data are created.  These are used by all examples in this page.
 
-    ```javascript {id=import} 
+[javascript]: # (id=import)
+
     let $$ = require('./dist/FluentDB.server.js');
 
     // philosophers
@@ -28,13 +29,15 @@ Below, the FluentDB library is loaded into the variable `$$` and two arrays of d
         { id: 'c', name: 'Chloe', topic: 'calculus', age: 39 },
         { id: 'd', name: 'David', topic: 'geometry', age: 61 }
     ];
-    ```
+
+[--]: # ()
 
 ## Merging with Function Logic
 
 In the example below mathematicians are merged into philosophers using 'id' as the matching field.  If a mathematician is unmatched, nothing is output.  Otherwise, a record merging their properties is returned.   
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let results = 
         $$(ph)
         .merge(
@@ -45,17 +48,20 @@ In the example below mathematicians are merged into philosophers using 'id' as t
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 In other words, the merge is a left join favoring the pholosopher properties when there's a name clash:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { id: 'a', name: 'Andrea', topic: 'linguistics', hobby: 'running' },
       { id: 'b', name: 'Brie', topic: 'ontology', hobby: 'hiking' },
       { id: 'c', name: 'Chloe', topic: 'ethics', age: 39, hobby: 'biking' }
     ]
-    ```
+
+[--]: # ()
 
 ## Merging with Keywords
 
@@ -82,24 +88,28 @@ The left join in the last example can be expressed with
     
 But the keywords can be reduced further by simply passing two characters, one letter each representing the first letter of the full keyword.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let results = 
         $$(ph)
         .merge(ma, (p,m) => p.id == m.id, 'bl')
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 This results in the same array as above:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { id: 'a', name: 'Andrea', topic: 'linguistics', hobby: 'running' },
       { id: 'b', name: 'Brie', topic: 'ontology', hobby: 'hiking' },
       { id: 'c', name: 'Chloe', topic: 'ethics', age: 39, hobby: 'biking' }
     ]
-    ```
+
+[--]: # ()
 
 Common merge operations can be derived by these two keywords alone: 
 
@@ -109,14 +119,16 @@ Common merge operations can be derived by these two keywords alone:
 
 If you desire to specify an algorithm for merging, you may do so with the third parameter:
 
-    ```javascript {log=false} 
+[javascript]: # (log=false)
+
     $$(ph).merge(
         ma, 
         (p,m) => p.id == m.id, 
         'both left',
         'loop'
     );
-    ```
+
+[--]: # ()
 
 `FluentDB.mergeMethod` gives an enum of available methods:
 
@@ -132,7 +144,8 @@ If using a hash algorithm, the matching function is parsed to determine which pr
 
 The example below searches for mismatched names.  A hash merge is requested.  In the normal case, the matching function could not be parsed to prepare for hashing (due to the inequality operator).  However, because the hash functions are passed explicitly, the code does not fail.  
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let results = 
         $$(ph)
         .merge(
@@ -149,52 +162,65 @@ The example below searches for mismatched names.  A hash merge is requested.  In
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 
 This returns the records for 'b', which have mis-matching names:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { id: 'b', name: 'Brie', topic: 'ontology', hobby: 'hiking' },
       { id: 'b', name: 'Brielle', topic: 'set theory' }
     ]
-    ```
+
+[--]: # ()
 
 ## Merge Using Full Object Equality
 
 Consider two objects:
 
-    ```javascript {id=objects}
+[javascript]: # (id=objects)
+
     let obj1 = { x: 0, y: 1, z: { a: 3 } };
     let obj2 = { x: 0, y: 1, z: { a: 3 } }; 
-    ```
+
+[--]: # ()
 
 Comparing their equality directly returns 'false':
 
-    ```javascript {log=true, setup=objects}
-    console.log(obj1 == obj2)
-    ```
+[javascript]: # (log=true,setup=objects)
 
-    ```javascript {output=true}
+    console.log(obj1 == obj2)
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     false
-    ```
+
+[--]: # ()
 
 This is becuase comparison between objects under `==` is by their reference.  `obj1` is not the same thing as `obj2`, despite their identical values, so they are not equal in this sense.  
 
 To get equality by value, you have to compare equality for each property individually:
 
-    ```javascript {log=true, setup=objects}
+[javascript]: # (log=true,setup=objects)
+
     console.log(
            obj1.x == obj2.x 
         && obj1.y == obj2.y
         && obj1.z.a == obj2.z.a
     );
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     true
-    ```
+
+[--]: # ()
 
 Requiring full object equality by value is common in relational code, such as with unions and intersections.  Yet full object equality is cumbersome to type as a matching logic.
 
@@ -202,7 +228,7 @@ To avoid this, simply pass the string '=' as the second parameter.  The processo
 
 The following example is effectively an intersection using this feature.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
 
     let a = [
         { x: 'ex', y: 'why', z: ['zee', 'zei' ]},
@@ -222,17 +248,21 @@ The following example is effectively an intersection using this feature.
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 The intersection, as expected, results in only one record:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [ { x: 'ex', y: 'why', z: [ 'zee', 'zei' ] } ]
-    ```
+
+[--]: # ()
 
 If `distinct` is utilized, and the matching logic involves full equivalence between objects, then some other common set-theoretical operations emerge:
 
 ![MergeMatrixFE](images/MergeMatrixFE.png)
+
 
 
 

@@ -21,7 +21,7 @@ Below, the FluentDB library is loaded into the variable `$$` and an array of dat
 
 [--]: # ()
 
-### Logging a dataset to the console
+## Logging a dataset to the console
 
 The following example uses `with` to log the intermediate state of data in the chain.  It then processes further and logs the final output as well.
 

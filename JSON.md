@@ -6,7 +6,8 @@
 
 Below, the FluentDB library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
 
-    ```javascript {id=import} 
+[javascript]: # (id=import)
+
     let $$ = require('./dist/FluentDB.server.js');
     
     let customers = [
@@ -14,32 +15,38 @@ Below, the FluentDB library is loaded into the variable `$$` and an array is cre
         { id: 2, name: 'Benny' },
         { id: 3, name: 'Cathy' }
     ];
-    ```
+
+[--]: # ()
 
 ## toJsonString
 
 The example below manipulates customers and then converts it to JSON.  
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let json = 
         $$(customers)
         .map(c => ({...c, initial: c.name.substring(0,1)}))
         .toJsonString();
 
     console.log(json);
-    ```
+
+[--]: # ()
 
 This results in:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     {"data":[{"id":1,"name":"Alice","initial":"A"},{"id":2,"name":"Benny","initial":"B"},{"id":3,"name":"Cathy","initial":"C"}],"groupLevel":1}
-    ```
+
+[--]: # ()
 
 ## fromJson
 
 This example takes a json string, instantiates a FluentDB object with it, then manipulates the data a bit.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     let json = `{
         "data":[
             {"id":1,"name":"Alice","initial":"A"},
@@ -55,16 +62,19 @@ This example takes a json string, instantiates a FluentDB object with it, then m
         .get();
 
     console.log(results);
-    ```
+
+[--]: # ()
 
 This returns:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     [
       { id: 1, name: 'Alice', initial: 'A' },
       { id: 2, name: 'Benny', initial: 'B' }
     ]
-    ```
+
+[--]: # ()
 
 ## Server and Client Communication
 
@@ -124,5 +134,6 @@ It can be posted to quite easily:
             if (result !== 'true')
                 throw `${prefix}: test did not pass on server.`;
         });
+
 
 
