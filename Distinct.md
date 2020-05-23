@@ -1,4 +1,4 @@
-`Distinct` returns unique elements in a dataset. 
+`distinct` returns unique elements in a dataset. 
 
 ## Setup
 

@@ -122,5 +122,33 @@ Which results in:
 [--]: # ()
 
 
+## Contrasting with C# LINQ
+
+`FluentDB.sort` is similar to C#'s `IEnumerable.OrderBy`, but has significant differences.  The following code samples compare c# vs javascript using FluentDB to accomplish a conceptually similar task:
+
+C#: 
+
+[C#]: # (log=false)
+
+    IEnumerable
+        .OrderBy(row => row.a)
+        .ThenByDescending(row => row.b)
+        .ToArray();
+
+[--]: # ()
+
+Javascript:
+
+[javascript]: # (log=false)
+
+    FluentDB
+        .sort(row => [row.a, -row.b])
+        .get();
+
+[--]: # ()
+
+
+
+
 
 
