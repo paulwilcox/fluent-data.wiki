@@ -1,3 +1,4 @@
+
 `with` allows you to work with the full FluentDB dataset while returning control to the FluentDB instance upon completion.  
 
 Note that the dataset is converted to an array for use inside with. 
@@ -6,7 +7,7 @@ Note that the dataset is converted to an array for use inside with.
 
 Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
-    ```javascript {id=import} 
+[javascript]: # (id=import)
     let $$ = require('./dist/FluentDB.server.js');
 
     let purchases = [
@@ -17,13 +18,13 @@ Below, the FluentDB library is loaded into the variable `$$` and an array of dat
         { customer: 'Alice', speed: 25, rating: 35 },
         { customer: 'Benny', speed: 4, rating: 88 }
     ];
-    ```
+[--]: # ()
 
 ### Logging a dataset to the console
 
 The following example uses `with` to log the intermediate state of data in the chain.  It then processes further and logs the final output as well.
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=truesetup=import)
     let results = 
         $$(purchases)
         .filter(p => p.customer == 'Alice')
@@ -36,11 +37,11 @@ The following example uses `with` to log the intermediate state of data in the c
         }));
 
     console.log({final: results});
-    ```
+[--]: # ()
 
 This returns 
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
     {
       intermediate: [
         { customer: 'Alice', speed: 5, rating: 90 },
@@ -55,7 +56,8 @@ This returns
         { speed: 25, rating: 35 }
       ]
     }
-    ```
+[--]: # ()
+
 
 
 
