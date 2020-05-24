@@ -128,3 +128,5 @@ The following operations are available on fluent-data:
   syntax. 
 
 Click on the links to go to the wiki and learn more about them.
+
+To see possible directions for this library, go to [The-Future](The-Future).

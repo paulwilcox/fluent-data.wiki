@@ -1,3 +1,5 @@
+This file is just for producing some images.  It's not intended to be viewed directly as a source for documentation.
+
 <style>
 
     body {
