@@ -10,11 +10,11 @@ Merge has these parameters:
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and two arrays of data are created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and two arrays of data are created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
 
     // philosophers
     let ph = [
@@ -130,7 +130,7 @@ If you desire to specify an algorithm for merging, you may do so with the third 
 
 [--]: # ()
 
-`FluentDB.mergeMethod` gives an enum of available methods:
+`fluent-data.mergeMethod` gives an enum of available methods:
 
     $$.mergeMethod.loop (fallback, if hash is not possible)
     $$.mergeMethod.hash (default, if possible)

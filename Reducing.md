@@ -4,11 +4,11 @@ A `reducer` is an object used inside of a function passed to `reduce` to operate
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
 
     let purchases = [
         { customer: 'Benny', speed: 15, rating: 50 },
@@ -83,6 +83,7 @@ The following example aggregates purchases.  This time, it does not first group 
     console.log(results); 
 
 [--]: # ()
+
 The result becomes an object, as opposed to an array:
 
 [javascript]: # (output=true)
@@ -111,6 +112,7 @@ The example below is the same as the last, except that it prevents ungrouping:
     console.log(results); 
 
 [--]: # ()
+
 This time, the result is still a one-item array:
 
 [javascript]: # (output=true)
@@ -146,7 +148,7 @@ The result is an integer:
 
 ## Built-In Reducers
 
-The following reducers are available within `FluentDB`:
+The following reducers are available within `fluent-data`:
 
 - **first():** the first non-null value
 - **last():** the last non-null value

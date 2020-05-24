@@ -1,14 +1,14 @@
 `toJsonString` outputs a dataset as JSON string.
 
-`fromJson` instantiates a FluentDB dataset from JSON.
+`fromJson` instantiates a fluent-data dataset from JSON.
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
     
     let customers = [
         { id: 1, name: 'Alice' },
@@ -43,7 +43,7 @@ This results in:
 
 ## fromJson
 
-This example takes a json string, instantiates a FluentDB object with it, then manipulates the data a bit.
+This example takes a json string, instantiates a fluent-data object with it, then manipulates the data a bit.
 
 [javascript]: # (log=true,setup=import)
 
@@ -78,7 +78,7 @@ This returns:
 
 ## Server and Client Communication
 
-As can be imagined, the primary purpose of this is to get FluentDB instances to pass data to each other from client to server and back.
+As can be imagined, the primary purpose of this is to get fluent-data instances to pass data to each other from client to server and back.
 
 Imangine a JSON Sender:
 

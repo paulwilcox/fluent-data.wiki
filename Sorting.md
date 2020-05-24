@@ -2,11 +2,11 @@
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
 
     let purchases = [
         { customer: 'Benny', speed: 15, rating: 50 },
@@ -61,7 +61,7 @@ When sorting in database-style, the first parameter must match the key of a data
 
 ## Sorting by Array Comparison (The Easy Way)
 
-As experienced above, a comparison sort can be cumbersome and inelegant.  For this reason, FluentDB offers a different form of sort.  When a one-parameter function is passed to `sort`, an array is expected as the return value.  Simply pass values to each entry in the array.  The order that values are placed in the array indicate their sorting primacy.
+As experienced above, a comparison sort can be cumbersome and inelegant.  For this reason, `fluent-data` offers a different form of sort.  When a one-parameter function is passed to `sort`, an array is expected as the return value.  Simply pass values to each entry in the array.  The order that values are placed in the array indicate their sorting primacy.
 
 The above sort can be expressed as follows:
 
@@ -124,7 +124,7 @@ Which results in:
 
 ## Contrasting with C# LINQ
 
-`FluentDB.sort` is similar to C#'s `IEnumerable.OrderBy`, but has significant differences.  The following code samples compare c# vs javascript using FluentDB to accomplish a conceptually similar task:
+`fluent-data.sort` is similar to C#'s `IEnumerable.OrderBy`, but has significant differences.  The following code samples compare c# vs javascript using fluent-data to accomplish a conceptually similar task:
 
 C#: 
 
@@ -141,7 +141,7 @@ Javascript:
 
 [javascript]: # (log=false)
 
-    FluentDB
+    fluent-data
         .sort(row => [row.a, -row.b])
         .get();
 

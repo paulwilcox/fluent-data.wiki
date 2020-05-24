@@ -2,11 +2,11 @@
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
     
     let orders = [
         { customer: 'Alice', speed: 5, rating: 5 },

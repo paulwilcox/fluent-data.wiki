@@ -1,14 +1,14 @@
-`with` allows you to work with the full FluentDB dataset while returning control to the FluentDB instance upon completion.  
+`with` allows you to work with the full fluent-data dataset while returning control to the fluent-data instance upon completion.  
 
 Note that the dataset is converted to an array for use inside with. 
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
 
     let purchases = [
         { customer: 'Benny', speed: 15, rating: 50 },

@@ -1,8 +1,3 @@
-### Before Version 1 Release
-
-  - Consider a new name for the library
-  - Review TODOs
-
 ### Nice to have for the core but lower priority
 
   - Report performance-testing in wiki.
@@ -19,7 +14,7 @@
   - **_Math_**: Special datasets that allow matrix operations, linear algebra, and the like.
   - **_Dimensions_**: working with multi-dimensional data.
   - **_GraphTheory_**: Graph-theoretical operations
-  - **_UserFocus_**: Graphing capabilities and user interfaces that tie well to _FluentDB_.
+  - **_UserFocus_**: Graphing capabilities and user interfaces that tie well to _fluent-data_.
   - **_TrueDB_**: Indexing, cascading, query hints, and other features expected of a relational database.  Maybe an ORM.
   _ **_InfiniteSets_**: Allowing representation for infinite sets (datasets with records allowing for properties representing ranges, and operations on such sets)
 

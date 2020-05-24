@@ -4,11 +4,11 @@
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and an array of data is created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
 
     let purchases = [
         { customer: 'Benny', speed: 15, rating: 50 },
@@ -189,7 +189,7 @@ If ungrouping with the database syntax, you must pass an arrow function with the
 
 ## Contrasting with C# LINQ
 
-`FluentDB.Group` is similar to C#'s `IEnumerable.GroupBy`, but has significant differences.  The following code samples compare c# vs javascript using FluentDB to accomplish a conceptually similar task:
+`fluent-data.Group` is similar to C#'s `IEnumerable.GroupBy`, but has significant differences.  The following code samples compare c# vs javascript using fluent-data to accomplish a conceptually similar task:
 
 C#: 
 
@@ -210,7 +210,7 @@ Javascript:
 
 [javascript]: # (log=false)
 
-    FluentDB
+    fluent-data
         .group(row => [row.a, row.b])
         .filter(row => row.c != 0)
         .get(row => ({

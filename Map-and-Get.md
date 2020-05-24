@@ -1,14 +1,14 @@
 `map` creates a new dataset produced by calling a function on every element of the input dataset.  
 
-`get` returns a loaded dataset as an array.  FluentDB operations are no longer available on the returned object.  `get` accepts an arrow function that often lets it replace the use of `map`.
+`get` returns a loaded dataset as an array.  `fluent-data` operations are no longer available on the returned object.  `get` accepts an arrow function that often lets it replace the use of `map`.
 
 ## Setup
 
-Below, the FluentDB library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
+Below, the fluent-data library is loaded into the variable `$$` and an array is created.  These are used by all examples in this page.
 
 [javascript]: # (id=import)
 
-    let $$ = require('./dist/FluentDB.server.js');
+    let $$ = require('./dist/fluent-data.server.js');
 
     let orders = [
         { customer: 'Alice', speed: 5, rating: 5 },
