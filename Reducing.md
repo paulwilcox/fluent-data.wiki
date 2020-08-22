@@ -1,6 +1,6 @@
 `reduce` scrolls over a dataset and accumulates rows to return an aggregated result. 
 
-A `reducer` is an object used inside of a function passed to `reduce` to operate on an input object's property for the purpose of accumulating it.
+In this document, a `reducer` refers to an aggregating function passed to `reduce`.
 
 ## Setup
 
@@ -32,11 +32,11 @@ The example below groups purchaces by customer and then applies the `first`, `av
     let results = 
         $$(purchases)
         .group(p => p.customer) 
-        .reduce(p => ({
-            customer: $$.first(p.customer), 
-            speed: $$.avg(p.speed),
-            rating: $$.avg(p.rating),
-            correlation: $$.cor(p.speed, p.rating)
+        .reduce(({
+            customer: $$.first(p => p.customer), 
+            speed: $$.avg(p => p.speed),
+            rating: $$.avg(p => p.rating),
+            correlation: $$.cor(p => [p.speed, p.rating])
         }))
         .get();
 
@@ -73,11 +73,11 @@ The following example aggregates purchases.  This time, it does not first group 
 
     let results = 
         $$(purchases)
-        .reduce(p => ({
-            speed: $$.avg(p.speed),
-            rating: $$.avg(p.rating),
-            correlation: $$.cor(p.speed, p.rating)
-        }))
+        .reduce({
+            speed: $$.avg(p => p.speed),
+            rating: $$.avg(p => p.rating),
+            correlation: $$.cor(p => [p.speed, p.rating])
+        })
         .get(); 
 
     console.log(results); 
@@ -102,11 +102,11 @@ The example below is the same as the last, except that it prevents ungrouping:
 
     let results = 
         $$(purchases)
-        .reduce(p => ({
-            speed: $$.avg(p.speed),
-            rating: $$.avg(p.rating),
-            correlation: $$.cor(p.speed, p.rating)
-        }), false)
+        .reduce({
+            speed: $$.avg(p => p.speed),
+            rating: $$.avg(p => p.rating),
+            correlation: $$.cor(p => [p.speed, p.rating])
+        }, false)
         .get(); 
 
     console.log(results); 
@@ -131,7 +131,7 @@ The example below averages the speed property for all purchases.
 
     let results = 
         $$(purchases)
-        .reduce(p => $$.avg(p.speed))
+        .reduce($$.avg(p => p.speed))
         .get();
         
     console.log(results);
@@ -156,29 +156,83 @@ The following reducers are available within `fluent-data`:
 - **count():** count of the values
 - **avg():** average of the values
 - **mad():** mean absolute deviation of the values
-- **cor():** correlation between two values
+- **cor():** correlation between two values.
+
+All except `cor()` require a function that returns a scalar value as a parameter.
+
+`cor()` requies a lambda that returns an array of exactly two numbers.  Optionally it can accept a second parameter that is an
+object containing options.  If the second parameter is omitted, then a simple coefficient is returned.  But if the options object 
+has a property called 'tails' and is set to '1' or '2', then an object is returned that includes the correlation coefficient, but also
+the p-value and other statistics.
+
+The example below shows each reducer above in action:
+
+[javascript]: # (log=true,setup=import)
+
+    let results = 
+        $$(purchases)
+        .reduce({
+            first: $$.first(p => p.customer),
+            last: $$.last(p => p.customer),
+            sum: $$.sum(p => p.rating),
+            count: $$.count(p => p.rating),
+            avg: $$.avg(p => p.rating),
+            mad: $$.mad(p => p.rating),
+            cor: $$.cor(p => [p.speed, p.rating]),
+            corFull: $$.cor(p => [p.speed, p.rating], { tails: 1 })
+        })
+        .get();
+        
+    console.log(results);
+
+[--]: # ()
+
+This results in:
+
+[javascript]: # (output=true)
+
+    {
+      first: 'Benny',
+      last: 'Alice',
+      sum: 494,
+      count: 8,
+      avg: 61.75,
+      mad: 21.25,
+      cor: -0.7626515008901722,
+      corFull: {
+        cor: -0.7626515008901722,
+        pVal: 0.9861203952147797,
+        n: 8,
+        df: 6,
+        t: -2.888186821595356
+      }
+    }
+
+[--]: # ()
 
 ## Simple Custom Reducers
 
-To build a custom reducer, use `reducer`.  `reducer` has two parameters:
-
-- **inputShaper:** A function that shapes each row of an input dataset to prepare it for consumption by a 'processor' used in the reduction.  
-- **processor:** A function that holds the logic of the reduction.
+To build a custom reducer, create a function that accepts a function as its first parameter and returns a function as it's output.  The parameter function is to be used in the output function body to operate on each row of a dataset.  It shapes the row for use in aggregation.  Optionally, additional parameters can be required and later used in the output funciton body.  The output function returned by the reducer should have one parameter that expects a dataset.     
 
 The following is an example of a reducer that produces the sum of two columns:
 
 [javascript]: # (log=true,setup=import)
 
-    let multiColSum = $$.reducer(
-        (x,y) => x + y, 
-        data => data.reduce((a,b) => a + b)
-    );
+    let multiColSum = rowFunc => 
+        data => {
+            let s = 0;
+            for(let row of data) {
+                let shaped = rowFunc(row);
+                s += shaped[0] + shaped[1];
+            }
+            return s;
+        }
 
     let results = 
         $$(purchases)
-        .reduce(p => ({
-            mcs: multiColSum(p.speed, p.rating)
-        }))
+        .reduce({
+            mcs: multiColSum(p => [p.speed, p.rating])
+        })
         .get(); 
 
     console.log(results);     
@@ -191,32 +245,32 @@ The following is an example of a reducer that produces the sum of two columns:
 
 [--]: # ()
 
+See the code for `cor` for an example of a reducer that can accept a second parameter from the user.  In that case it permits the user to
+pass options.
+
 ## Complex Custom Reducers (runEmulators)
 
-Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  To recycle existing reducers, use `runEmulators(array, function)` where the second parameter has the same syntax as the function you would pass to `reduce`.
+Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  Below is an example of a more complex reducer that makes use of existing reducers.  
 
 [javascript]: # (log=true,setup=import)
 
-    let multiColAvg = $$.reducer(
-        (x,y) => ({x,y}), 
+    let multiColAvg = rowFunc =>
         data => {
 
-            let agg = $$.runEmulators(data, val => ({
-                xSum: $$.sum(val.x),
-                ySum: $$.sum(val.y), 
-                xCount: $$.count(val.x),
-                yCount: $$.count(val.y)     
-            }));
+            let xSum = $$.sum(row => rowFunc(row)[0])(data);
+            let ySum = $$.sum(row => rowFunc(row)[1])(data);
+            let xCount = $$.count(row => rowFunc(row)[0])(data);
+            let yCount = $$.count(row => rowFunc(row)[1])(data);
 
-            return (agg.xSum + agg.ySum) / (agg.xCount + agg.yCount);
+            return (xSum + ySum) / (xCount + yCount);
 
-        });
+        };
 
     let results = 
         $$(purchases)
-        .reduce(p => ({
-            mca: multiColAvg(p.speed, p.rating)
-        }))
+        .reduce({
+            mca: multiColAvg(p => [p.speed, p.rating])
+        })
         .get(); 
 
     console.log(results);     
@@ -235,21 +289,22 @@ This produces:
 
 ## Reduce Syntax Limitation
 
-Reduce will fail if the input function returns an object that does not have a reducer as one of it's properties.  In the example below, any of the properties would cause a failure:
+Reduce will fail if the input function returns an object that does not have a reducer as one of it's properties.  In the example below, either of the properties would cause a failure:
 
 [javascript]: # (log=false)
 
     $$(purchases)
-    .reduce(p => ({
-        customer: p.customer,
-        speed: $$.avg(p.speed) + 10,
-        rating: $$.sum(p.rating) / $$.count(p.rating)
-    }))
+    .reduce({
+        speed: $$.avg(p => p.speed) + 10,
+        rating: $$.sum(p => p.rating) / $$.count(p.rating)
+    })
     .get(); 
 
     // This would fail
 
 [--]: # ()
+
+
 
 
 

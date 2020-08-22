@@ -1,4 +1,10 @@
-Manipulate datasets by chaining methods.  Includes capacity to map, filter, sort, group, reduce, and merge data.  
+## Announcement(s)
+
+Breaking change, hence the major tick in semver.  This is for the reduce function.  New syntax is shown in the example below and [here](Reducing).
+This new syntax makes under-the-hood code much more straigtforward, and allows more flexibility in the input parameters.  For instance, I added
+the capacity to output p-value to correlation output (see [here](Reducing#Built-In-Reducers)).  I could not make this happen using the old syntax.
+
+## Summary Manipulate datasets by chaining methods.  Includes capacity to map, filter, sort, group, reduce, and merge data.  
 
 `fluent-data` works like many of the methods on `Array.prototype`.  However, fluent-data makes it much easier to work with arrays when their elements are objects.  It also includes methods simply not available on `Array.prototype`.   
 
@@ -45,6 +51,7 @@ Consider these datasets:
         { customer: 1, speed: 1, rating: 94, storeId: 2 }
     ];
 
+
 [--]: # ()
 
 The following exmaple uses many of the methods available to analyze the two datasets.
@@ -58,14 +65,14 @@ The following exmaple uses many of the methods available to analyze the two data
         .filter(p => !p.closed)
         .merge(customers, (p,c) => p.customer == c.id, 'both null') // inner join
         .group(p => [p.customer, p.storeId]) 
-        .reduce(p => ({
-            customer: $$.first(p.name),
-            store: $$.first(p.storeId),
-            orders: $$.count(p.id), 
-            speed: $$.avg(p.speed),
-            rating: $$.avg(p.rating),
-            correlation: $$.cor(p.speed, p.rating)
-        }))
+        .reduce({
+            customer: $$.first(p => p.name),
+            store: $$.first(p => p.storeId),
+            orders: $$.count(p => p.id), 
+            speed: $$.avg(p => p.speed),
+            rating: $$.avg(p => p.rating),
+            correlation: $$.cor(p => [p.speed, p.rating])
+        })
         .sort(p => [p.customer, -p.rating])
         .get(p => ({
             ...p, 
@@ -75,6 +82,7 @@ The following exmaple uses many of the methods available to analyze the two data
         }));
 
     console.log(result);
+
 
 [--]: # ()
 
@@ -122,8 +130,7 @@ The following operations are available on fluent-data:
   horizontally (such as with a join) or vertically (such as with an insert).
 * [group](Grouping): Group rows of a dataset into nested datasets.  Or reverse 
   this with [ungroup](Grouping#Ungrouping-Rows)
-* [reduce](Reducing): Aggregate a dataset.  Create custom aggregators with 
-  [reducer](Reducing#Simple-Custom-Reducers).
+* [reduce](Reducing): Aggregate a dataset.  Create custom aggregators as well. 
 * [with](With): Work with a dataset without breaking the fluency/chaining
   syntax. 
 
