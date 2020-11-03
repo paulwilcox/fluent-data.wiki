@@ -9,11 +9,12 @@ so, I'm adding matrix algebra capabilities.  So some of [the future](The-Future)
 
 ## Summary 
 
-Manipulate datasets by chaining methods.  Includes capacity to map, filter, sort, group, reduce, and merge data.  
+Manipulate datasets and perform statistics by chaining methods.  Includes capacity to map, filter, sort, group, reduce, and merge data.  
+Built in reducers includes multiple regression.  
 
 `fluent-data` works like many of the methods on `Array.prototype`.  However, fluent-data makes it much easier to work with arrays when their elements are objects.  It also includes methods simply not available on `Array.prototype`.   
 
-`fluent-data` syntax is similar to LINQ in c#.  C# developers frustrated with the lack of a LINQ functionality in javascript may be encouraged by fluent-data.  Some of the syntax can even be friendlier and more powerful in comparison.   
+`fluent-data` syntax is similar to LINQ in C#.  C# developers frustrated with the lack of a LINQ functionality in javascript may be encouraged by fluent-data.  Some of the syntax can even be friendlier and more powerful in comparison.   
 
 ## Getting Started
 
@@ -76,7 +77,8 @@ The following exmaple uses many of the methods available to analyze the two data
             orders: $$.count(p => p.id), 
             speed: $$.avg(p => p.speed),
             rating: $$.avg(p => p.rating),
-            correlation: $$.cor(p => [p.speed, p.rating])
+            correlation: $$.cor(p => [p.speed, p.rating]) 
+            // other reducers, such as multiple regression, are built in!
         })
         .sort(p => [p.customer, -p.rating])
         .get(p => ({
@@ -136,6 +138,8 @@ The following operations are available on fluent-data:
 * [group](Grouping): Group rows of a dataset into nested datasets.  Or reverse 
   this with [ungroup](Grouping#Ungrouping-Rows)
 * [reduce](Reducing): Aggregate a dataset.  Create custom aggregators as well. 
+  Built in reducers allow some deeper [statistics](Statistics), such as multiple 
+  regression.
 * [with](With): Work with a dataset without breaking the fluency/chaining
   syntax. 
 
