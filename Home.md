@@ -1,11 +1,8 @@
 ## Announcement(s)
 
-Version 2.0.0 has a breaking change, hence the major tick in semver.  This is for the reduce function.  New syntax is shown in the example 
-below and [here](Reducing).  This new syntax makes under-the-hood code much more straigtforward, and allows more flexibility in the input parameters.  For instance, I added the capacity to output p-value to correlation output (see [here](Reducing#Built-In-Reducers)).  I could 
-not make this happen using the old syntax.
+Version 2.2.0 allows multiple regression.  
 
-Version 2.1.0 adds non-production code (see scratch.js).  Basically, I'm preparing to develop multiple-regression functionality.  In doing
-so, I'm adding matrix algebra capabilities.  So some of [the future](The-Future) is coming sooner than expected.      
+Be on the lookout for release of a matrix object and of the capacity for factor analysis with rotation.  
 
 ## Summary 
 
