@@ -69,8 +69,11 @@ is included and the value is 1 or 2, then a p-value and other associated statist
 ## Covariance and Correlation Matricies
 
 Covariance and correlation matrix reducers are available.  Pass comma separated property 
-names or a function returning an array.  The default is to output sample matricies, but
-set the second parameter ('isSample') to 'false' to output population matricies.
+names or a function returning an array.  For a covariance matrix, the default is to 
+output sample covariances, but set the second parameter ('isSample') to 'false' to output 
+population results.  This parameter is not necessry for a correlation matrix because the
+results are the same whether it be sample or population (but of course your interperetation 
+is different).
 
 [javascript]: # (setup=base,log=true)
 
