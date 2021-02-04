@@ -301,7 +301,7 @@ Add or subtract two matrices from each other: cell by cell.
 <details>
 <summary>reduce</summary>
 
-Aggregate (summarize, fold, etc) a matrix.  
+Aggregate (aka: summarize or fold) a matrix.  
 
 The first parameter indicates the direction of the aggregation.  You can choose 
 'row', 'col', or 'all'.  Alternatively, you can plug in 1, 2, or 0 to get the 
@@ -362,7 +362,22 @@ demonstrates the use of a seed of 100.
     ```
 </details>
 
+<details>
+<summary>multiply</summary>
 
+Multiply a matrix with a scalar value, a 'vector', or another matrix.
+
+    ```javascript {log=true,setup=import}
+    let mxCommunity = $$(community).matrix('x, y', 'marker');
+    let mxPlotA = $$(plotA).clone().matrix('x, y', 'marker'); 
+    let MultbyArray = mxCommunity.multiply([10,10])
+    $$.matrix.logMany({multByArray}, null); 
+    ```
+
+    ```javascript {output=true}
+    ```
+
+</details>
 
 
 
