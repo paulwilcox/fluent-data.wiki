@@ -1,4 +1,4 @@
-**This documentation is in progress.  It is not yet complete**
+**The testing structure is not yet complete for Matrix.  That is presently in progress.**
 
 A `matrix` is a structure of numbers in tabular format for which mathematical operations
 that are analagous to arithmetic or that are geometrical in nature are available. 
@@ -6,14 +6,16 @@ that are analagous to arithmetic or that are geometrical in nature are available
 ## Setup
 
 Below, the fluent-data library is loaded into the variable `$$` and and three arrays are 
-created.  These arrays are used by the examples in this page.  
+created.  These arrays are then pushed into three corresponding matricies.  These arrays 
+and matricies are used by the examples in this page.  
 
     ```javascript {id=import}
     let $$ = require('./dist/fluent-data.server.js');
     
-    let community = [
+    let community_array = [
         { marker: 'Applewood Park', x: 0, y: 0 },
         { marker: 'Orangewood School', x: 10, y: 0},
+        { marker: 'Kiwitown Market', x: 1, y: 10 },
         { marker: `The Millers`, x: -5, y: 0 },
         { marker: 'The Romeros', x: 0, y: -5 },
         { marker: 'The Lees', x: 5, y: 5 },
@@ -21,18 +23,60 @@ created.  These arrays are used by the examples in this page.
         { marker: 'The Lebedevs', x: 15, y: 5 }
     ];
     
-    let plotA = [
+    let plotA_array = [
         { marker: 'possible park', x: 660, y: -660 },
         { marker: 'possible school', x: -1320, y: 1320 }
     ];
 
-    let plotB = [
+    let plotB_array = [
         { marker: 'possible park', x: 112.1830, y: 33.5425 },
         { marker: 'possible school', x: 112.3693, y: 33.6295 }
     ];
+
+    let community = $$(community_array).matrix('x,y', 'marker');
+    let plotA = $$(plotA_array).matrix('x,y', 'marker');
+    let plotB = $$(plotB_array).matrix('x,y', 'marker');
     ```
 
-## Construction and Reading Out
+For reference in the expandable examples below, the contents of the matricies are as
+follows:
+
+    ```javascript {log=true, setup=import}
+    $$.matrix.logMany({community, plotA, plotB}, null, 8);
+    ```
+
+    ```javascript {output=true}
+    Matrix For: community
+    ┌───────────────────┬────┬────┐
+    │      (index)      │ x  │ y  │
+    ├───────────────────┼────┼────┤
+    │  Applewood Park   │ 0  │ 0  │
+    │ Orangewood School │ 10 │ 0  │
+    │  Kiwitown Market  │ 1  │ 10 │
+    │    The Millers    │ -5 │ 0  │
+    │    The Romeros    │ 0  │ -5 │
+    │     The Lees      │ 5  │ 5  │
+    │    The Keitas     │ 5  │ 0  │
+    │   The Lebedevs    │ 15 │ 5  │
+    └───────────────────┴────┴────┘
+     Matrix For: plotA
+    ┌─────────────────┬───────┬──────┐
+    │     (index)     │   x   │  y   │
+    ├─────────────────┼───────┼──────┤
+    │  possible park  │  660  │ -660 │
+    │ possible school │ -1320 │ 1320 │
+    └─────────────────┴───────┴──────┘
+     Matrix For: plotB
+    ┌─────────────────┬──────────┬─────────┐
+    │     (index)     │    x     │    y    │
+    ├─────────────────┼──────────┼─────────┤
+    │  possible park  │ 112.183  │ 33.5425 │
+    │ possible school │ 112.3693 │ 33.6295 │
+    └─────────────────┴──────────┴─────────┘
+    ```
+
+<detail> 
+<summary>Constructing a Matrix</summary>
 
 Perhaps the quickest method to constructing a matrix is to use the csv
 syntax.  Simply list the properties you wish to include in the matrix
@@ -41,130 +85,206 @@ for inclusion into the matrix and it will set the column names.  You
 can add an optional second string parameter to identify the property
 having the row names.
 
-    ```javascript {log=true,setup=import}
-    let mxPlotA = $$(plotA)
-        .matrix('x, y', 'marker');
-
-    console.log(mxPlotA);
-    ```
-
-    ```javascript {output=true}
-    matrix {
-      colNames: [ 'x', 'y' ],
-      rowNames: [ 'possible park', 'possible school' ],
-      data: [ [ 660, -660 ], [ -1320, 1320 ] ]
-    }
-    ```
-
-Matrices have a 'log` method that will read out the matrix in tabular form.
-It takes an optional parameter that will round all cells in the matrix to
-the specified number of digits.  Below are readouts of matrix versions of 
-plotA and B.
-
-    ```javascript {log=true,setup=import}
-    let mxPlotB = $$(plotB).matrix('x, y', 'marker').log(2);
-    ```
-
-    ```javascript {output=true}
-    ┌─────────────────┬────────┬───────┐
-    │     (index)     │   x    │   y   │
-    ├─────────────────┼────────┼───────┤
-    │  possible park  │ 112.18 │ 33.54 │
-    │ possible school │ 112.37 │ 33.63 │
-    └─────────────────┴────────┴───────┘
+    ```javascript {log=false}
+    let community = $$(community_array).matrix(
+        'x, y', // the properties to include in the matrix
+        'marker' // the property describing a given row's name
+    );
     ```
 
 Sometimes it is necessary to construct a matrix in a way that doesn't simply
 just list the property names.  For such situations, an alternate constructor 
 syntax is available that accepts a lambda function returning an array.  Its
 use is below, as is the use of methods that can set the row and column names
-outside of the constructor.  Finally, the use of the `log` method is 
-shown in the middle of the method chain below.  Note that because it was 
-invoked befoe the second renaming of the columns, the renaming is not shown.
+outside of the constructor.  
 
-    ```javascript {log=true,setup=import}
-    let mxCommunity = $$(community)
-        .matrix(row => [row.x, row.y])
-        .setColNames('x, y')
-        .setRowNames(community.map(row => row.marker))
-        .log()
-        .setColNames('ex, why');
+    ```javascript {log=false}
+    let community = $$(community_array)
+        .matrix(row => [row.x + 1, row.y / 2])
+        .setColNames('xPlusOne, yHalf')
+        .setRowNames(community_array.map(row => row.marker))
+    ```
+
+Sometimes you just want to make up a quick matrix straight from an array, and
+aren't so concerned with row or column names.
+
+    ```javascript {log=false}
+    let community = new $$.matrix(community_array);
+    ```
+
+</detail> 
+
+
+## properties
+
+<detail> 
+<summary>cols</summary>
+
+An iterator that allows you to loop the columns of a matrix.  Each iteration
+produces a matrix representing a column in the parent matrix.
+
+    ```javascript {log=true, setup=import}
+    for(let col of plotA.cols)
+        col.log();
     ```
 
     ```javascript {output=true}
-    ┌───────────────────┬────┬────┐
-    │      (index)      │ x  │ y  │
-    ├───────────────────┼────┼────┤
-    │  Applewood Park   │ 0  │ 0  │
-    │ Orangewood School │ 10 │ 0  │
-    │    The Millers    │ -5 │ 0  │
-    │    The Romeros    │ 0  │ -5 │
-    │     The Lees      │ 5  │ 5  │
-    │    The Keitas     │ 5  │ 0  │
-    │   The Lebedevs    │ 15 │ 5  │
-    └───────────────────┴────┴────┘
+    ┌─────────────────┬───────┐
+    │     (index)     │   x   │
+    ├─────────────────┼───────┤
+    │  possible park  │  660  │
+    │ possible school │ -1320 │
+    └─────────────────┴───────┘
+    ┌─────────────────┬──────┐
+    │     (index)     │  y   │
+    ├─────────────────┼──────┤
+    │  possible park  │ -660 │
+    │ possible school │ 1320 │
+    └─────────────────┴──────┘
     ```
 
-## Methods
+</detail>
 
-A `logMany` method exists as a static method on the matrix object.  It is 
-demonstrated here first so that it can serve as the baseline comparison
-against the other methods that modify the objects in the exandable sections 
-below.  
+<detail>
+<summary>colNames</summary>
 
-    ```javascript {log=true,setup=import}
-    let mxPlotA = $$(plotA).matrix('x, y', 'marker');
-    let mxPlotB = $$(plotB).matrix('x, y', 'marker');
-    let mxCommunity = $$(community).matrix('x, y', 'marker');
-    $$.matrix.logMany({mxPlotA, mxPlotB, mxCommunity}, 'Baseline Objects')
+The column names of a matrix.
+
+    ```javascript {log=true, setup=import}
+    console.log(community.colNames);
     ```
 
-    ```javascript {output=true} 
-    ---------- printing Baseline Objects ----------
-     Matrix For: mxPlotA
+    ```javascript {output=true}
+    [ 'x', 'y' ]
+    ```
+
+</detail>
+
+<detail>
+<summary>data</summary>
+
+The underlying nested array representing the core data of the matrix. 
+
+    ```javascript {log=true, setup=import}
+    console.log(community.data);
+    ```
+
+    ```javascript {output=true}
+    [
+      [ 0, 0 ],  [ 10, 0 ],
+      [ 1, 10 ], [ -5, 0 ],
+      [ 0, -5 ], [ 5, 5 ],
+      [ 5, 0 ],  [ 15, 5 ]
+    ]
+    ```
+
+</detail>
+
+<detail>
+<summary>nCell</summary>
+
+Produces the count of cells in a matrix.
+
+    ```javascript {log=true, setup=import}
+    console.log(`commmunity has ${community.nCell} cells.`);
+    ```
+
+    ```javascript {output=true}
+    commmunity has 16 cells.
+    ```
+
+</detail>
+
+<detail>
+<summary>nCol</summary>
+
+Produces the count of columns in a matrix.
+
+    ```javascript {log=true, setup=import}
+    console.log(`commmunity has ${community.nCol} columns.`);
+    ```
+
+    ```javascript {output=true}
+    commmunity has 2 columns.
+    ```
+
+</detail>
+
+<detail>
+<summary>nRow</summary>
+
+Produces the count of rows in a matrix.
+
+    ```javascript {log=true, setup=import}
+    console.log(`commmunity has ${community.nRow} rows.`);
+    ```
+
+    ```javascript {output=true}
+    commmunity has 8 rows.
+    ```
+
+</detail>
+
+<detail> 
+<summary>rows</summary>
+
+An iterator that allows you to loop the rows of a matrix.  Each iteration
+produces a matrix representing a row in the parent matrix.
+
+    ```javascript {log=true, setup=import}
+    for(let row of plotA.rows)
+        row.log();
+    ```
+
+    ```javascript {output=true}
+    ┌───────────────┬─────┬──────┐
+    │    (index)    │  x  │  y   │
+    ├───────────────┼─────┼──────┤
+    │ possible park │ 660 │ -660 │
+    └───────────────┴─────┴──────┘
     ┌─────────────────┬───────┬──────┐
     │     (index)     │   x   │  y   │
     ├─────────────────┼───────┼──────┤
-    │  possible park  │  660  │ -660 │
     │ possible school │ -1320 │ 1320 │
     └─────────────────┴───────┴──────┘
-     Matrix For: mxPlotB
-    ┌─────────────────┬──────────┬─────────┐
-    │     (index)     │    x     │    y    │
-    ├─────────────────┼──────────┼─────────┤
-    │  possible park  │ 112.183  │ 33.5425 │
-    │ possible school │ 112.3693 │ 33.6295 │
-    └─────────────────┴──────────┴─────────┘
-     Matrix For: mxCommunity
-    ┌───────────────────┬────┬────┐
-    │      (index)      │ x  │ y  │
-    ├───────────────────┼────┼────┤
-    │  Applewood Park   │ 0  │ 0  │
-    │ Orangewood School │ 10 │ 0  │
-    │    The Millers    │ -5 │ 0  │
-    │    The Romeros    │ 0  │ -5 │
-    │     The Lees      │ 5  │ 5  │
-    │    The Keitas     │ 5  │ 0  │
-    │   The Lebedevs    │ 15 │ 5  │
-    └───────────────────┴────┴────┘
-     ---------- done printing Baseline Objects ----------
     ```
 
-If you don't care for the 'printing Baseline Objects' lines, set the second
-parameter to `null`.  
+</detail>
 
-### Methods that return a matrix:
+<detail>
+<summary>rowNames</summary>
+
+The row names of a matrix.
+
+    ```javascript {log=true, setup=import}
+    console.log(community.rowNames);
+    ```
+
+    ```javascript {output=true}
+    [
+      'Applewood Park',
+      'Orangewood School',
+      'Kiwitown Market',
+      'The Millers',
+      'The Romeros',
+      'The Lees',
+      'The Keitas',
+      'The Lebedevs'
+    ]
+    ```
+
+</detail>
+
+
+## Methods that return a matrix:
 
 <details>
 <summary>add</summary>
 
 Add two matrices from each other: cell by cell.
 
-    ```javascript {log=true,setup=import}
-    let mxPlotA = $$(plotA).matrix('x, y', 'marker');
-    let mxPlotB = $$(plotB).matrix('x, y', 'marker');
-    
-    mxPlotA.clone().add(mxPlotB).log();
+    ```javascript {log=true,setup=import}    
+    plotA.add(plotB).log();
     ```
 
     ```javascript {output=true}
@@ -184,11 +304,8 @@ Apply a function to each cell in a matrix.  Or, apply a function
 relating each cell in two matrices of the same size.
 
     ```javascript {log=true,setup=import}
-    let mxPlotA = $$(plotA).matrix('x, y', 'marker');
-    let mxPlotB = $$(plotB).matrix('x, y', 'marker');
-    
-    let directions = mxPlotA.clone().apply(cell => Math.sign(cell));
-    let biggers = mxPlotA.clone().apply(mxPlotB, (a,b) => a > b ? 'a' : 'b')
+    let directions = plotA.apply(cell => Math.sign(cell));
+    let biggers = plotA.apply(plotB, (a,b) => a > b ? 'a' : 'b')
 
     $$.matrix.logMany({directions, biggers}, null); 
     ```
@@ -212,51 +329,6 @@ relating each cell in two matrices of the same size.
 </details>
 
 <details>
-<summary>clone</summary>
-
-By default, performing an operation on a matrix will change that matrix, even 
-if the result is assigned to another variable.
-
-    ```javascript {log=true,setup=import}
-    let mxPlotA = $$(plotA).matrix('x, y', 'marker');
-    let modified = mxPlotA.transpose();
-    mxPlotA.log();
-    ```
-    
-So `transposed` is serving as a reference to mxPlotB.  Changes to the former 
-affect the latter.  
-
-    ```javascript {output=true} 
-    ┌─────────┬───────────────┬─────────────────┐
-    │ (index) │ possible park │ possible school │
-    ├─────────┼───────────────┼─────────────────┤
-    │    x    │      660      │      -1320      │
-    │    y    │     -660      │      1320       │
-    └─────────┴───────────────┴─────────────────┘
-    ```
-
-If this is not desired behavior, it an be prevented by using the `clone()` method.
-It can be called at any point to break the reference and produce an independent object.
-
-    ```javascript {log=true,setup=import}
-    let mxPlotA = $$(plotA).matrix('x, y', 'marker');
-    let transposed = mxPlotA.clone().transpose();
-    mxPlotA.log();
-    ```
-
-Notice now that `mxPlotA` remains unchanged.
-
-    ```javascript {output=true}
-    ┌─────────────────┬───────┬──────┐
-    │     (index)     │   x   │  y   │
-    ├─────────────────┼───────┼──────┤
-    │  possible park  │  660  │ -660 │
-    │ possible school │ -1320 │ 1320 │
-    └─────────────────┴───────┴──────┘
-    ```
-</details>
-
-<details>
 <summary>diagonal</summary>
 
 Takes the diagonal entries of a matrix to the exclusion of the rest.
@@ -266,8 +338,8 @@ with the diagonal entries listed in a single column.  The default is
 the former.
 
     ```javascript {log=true,setup=import}
-    $$(plotA).matrix('x, y', 'marker').diagonal().log();
-    $$(plotA).matrix('x, y', 'marker').diagonal(true).log();
+    plotA.diagonal().log();
+    plotA.diagonal(true).log();
     ```
 
     ```javascript {output=true}
@@ -278,10 +350,10 @@ the former.
     │ possible school │  0  │ 1320 │
     └─────────────────┴─────┴──────┘
     ┌─────────┬──────┐
-    │ (index) │  0   │
+    │ (index) │  c0  │
     ├─────────┼──────┤
-    │    0    │ 660  │
-    │    1    │ 1320 │
+    │   r0    │ 660  │
+    │   r1    │ 1320 │
     └─────────┴──────┘
     ```
 
@@ -298,19 +370,18 @@ The example below grabs rows 0, 3, and 5 of the community matrix.  It repeats
 the third row twice and it switches the order of the columns.
 
     ```javascript {log=true,setup=import}
-    let mx = $$(community).matrix('x, y', 'marker');
-    mx.clone().get([0,3,3,5], [1,0]).log(); 
+    community.get([0,3,3,5], [1,0]).log(); 
     ```
 
     ```javascript {output=true}
-    ┌─────────────────┬────┬───┐
-    │     (index)     │ y  │ x │
-    ├─────────────────┼────┼───┤
-    │ Applewood Park  │ 0  │ 0 │
-    │   The Romeros   │ -5 │ 0 │
-    │ The Romeros (2) │ -5 │ 0 │
-    │   The Keitas    │ 0  │ 5 │
-    └─────────────────┴────┴───┘
+    ┌─────────────────┬───┬────┐
+    │     (index)     │ y │ x  │
+    ├─────────────────┼───┼────┤
+    │ Applewood Park  │ 0 │ 0  │
+    │   The Millers   │ 0 │ -5 │
+    │ The Millers (2) │ 0 │ -5 │
+    │    The Lees     │ 5 │ 5  │
+    └─────────────────┴───┴────┘
     ```
 
 If only one row or column is desired, an integer can be passed instead of an
@@ -318,10 +389,9 @@ array.  If all rows or all columns are desired, pass null or undefined to the
 respective parameter.
 
     ```javascript {log=true,setup=import}
-    let mx = $$(community).matrix('x, y', 'marker');
-    let secondCol = mx.clone().get(null, 1); 
-    let sixthRow = mx.clone().get(5); 
-    let all = mx.clone().get();
+    let secondCol = community.get(null, 1); 
+    let sixthRow = community.get(5); 
+    let all = community.get();
     $$.matrix.logMany({secondCol, sixthRow, all}, null) 
     ```
 
@@ -332,6 +402,7 @@ respective parameter.
     ├───────────────────┼────┤
     │  Applewood Park   │ 0  │
     │ Orangewood School │ 0  │
+    │  Kiwitown Market  │ 10 │
     │    The Millers    │ 0  │
     │    The Romeros    │ -5 │
     │     The Lees      │ 5  │
@@ -339,17 +410,18 @@ respective parameter.
     │   The Lebedevs    │ 5  │
     └───────────────────┴────┘
      Matrix For: sixthRow
-    ┌────────────┬───┬───┐
-    │  (index)   │ x │ y │
-    ├────────────┼───┼───┤
-    │ The Keitas │ 5 │ 0 │
-    └────────────┴───┴───┘
+    ┌──────────┬───┬───┐
+    │ (index)  │ x │ y │
+    ├──────────┼───┼───┤
+    │ The Lees │ 5 │ 5 │
+    └──────────┴───┴───┘
      Matrix For: all
     ┌───────────────────┬────┬────┐
     │      (index)      │ x  │ y  │
     ├───────────────────┼────┼────┤
     │  Applewood Park   │ 0  │ 0  │
     │ Orangewood School │ 10 │ 0  │
+    │  Kiwitown Market  │ 1  │ 10 │
     │    The Millers    │ -5 │ 0  │
     │    The Romeros    │ 0  │ -5 │
     │     The Lees      │ 5  │ 5  │
@@ -365,8 +437,7 @@ a thing as a negative 0 in javascript, so it is not equivalent to replacing
 it with positive 0. 
 
     ```javascript {log=true,setup=import}
-    let mx = $$(community).matrix('x, y', 'marker');
-    mx.clone().get(null, [-0]).log(); 
+    community.get(null, [-0]).log(); 
     ```
 
     ```javascript {output=true}
@@ -375,6 +446,7 @@ it with positive 0.
     ├───────────────────┼────┤
     │  Applewood Park   │ 0  │
     │ Orangewood School │ 0  │
+    │  Kiwitown Market  │ 10 │
     │    The Millers    │ 0  │
     │    The Romeros    │ -5 │
     │     The Lees      │ 5  │
@@ -392,9 +464,8 @@ rows). The second example fetches the first column for any row with a value in t
 column that is positive.
 
     ```javascript {log=true,setup=import}
-    let mx = $$(community).matrix('x, y', 'marker');
-    let firstFour = mx.clone().get(ix => ix <= 3, null); 
-    let col1positives = mx.clone().get((ix,row) => row[0] > 0, 0);
+    let firstFour = community.get(ix => ix <= 3, null); 
+    let col1positives = community.get((ix,row) => row[0] > 0, 0);
     $$.matrix.logMany({firstFour, col1positives}, null); 
     ```
 
@@ -405,14 +476,15 @@ column that is positive.
     ├───────────────────┼────┼────┤
     │  Applewood Park   │ 0  │ 0  │
     │ Orangewood School │ 10 │ 0  │
+    │  Kiwitown Market  │ 1  │ 10 │
     │    The Millers    │ -5 │ 0  │
-    │    The Romeros    │ 0  │ -5 │
     └───────────────────┴────┴────┘
      Matrix For: col1positives
     ┌───────────────────┬────┐
     │      (index)      │ x  │
     ├───────────────────┼────┤
     │ Orangewood School │ 10 │
+    │  Kiwitown Market  │ 1  │
     │     The Lees      │ 5  │
     │    The Keitas     │ 5  │
     │   The Lebedevs    │ 15 │
@@ -432,8 +504,7 @@ An optional parameter accepts a positive integer to round
 the results to the given number of digits.
 
     ```javascript {log=true,setup=import}
-    $$(plotB)
-        .matrix('x, y', 'marker')
+    plotB
         .log()
         .apply(cell => cell + 1)
         .log(2);
@@ -462,36 +533,36 @@ the results to the given number of digits.
 Multiply a matrix with a scalar value, a 'vector', or another matrix.
 
     ```javascript {log=true,setup=import}
-    let mxCommunity = $$(community).matrix('x, y', 'marker');
-    let mxPlotA = $$(plotA).matrix('x, y', 'marker'); 
     let vectorTens = new $$.matrix([[10],[10]]);
 
-    let multByMatrix = mxCommunity.clone().multiply(mxPlotA);
-    let multByVector = mxCommunity.clone().multiply(vectorTens);
-    let multByScalar = mxCommunity.clone().multiply(10);
+    let multByMatrix = community.multiply(plotA);
+    let multByVector = community.multiply(vectorTens);
+    let multByScalar = community.multiply(10);
 
     $$.matrix.logMany({multByMatrix, multByVector, multByScalar}, null); 
     ```
 
     ```javascript {output=true}
     Matrix For: multByMatrix
-    ┌───────────────────┬───────┬───────┐
-    │      (index)      │   x   │   y   │
-    ├───────────────────┼───────┼───────┤
-    │  Applewood Park   │   0   │   0   │
-    │ Orangewood School │ 6600  │ -6600 │
-    │    The Millers    │ -3300 │ 3300  │
-    │    The Romeros    │ 6600  │ -6600 │
-    │     The Lees      │ -3300 │ 3300  │
-    │    The Keitas     │ 3300  │ -3300 │
-    │   The Lebedevs    │ 3300  │ -3300 │
-    └───────────────────┴───────┴───────┘
+    ┌───────────────────┬────────┬───────┐
+    │      (index)      │   x    │   y   │
+    ├───────────────────┼────────┼───────┤
+    │  Applewood Park   │   0    │   0   │
+    │ Orangewood School │  6600  │ -6600 │
+    │  Kiwitown Market  │ -12540 │ 12540 │
+    │    The Millers    │ -3300  │ 3300  │
+    │    The Romeros    │  6600  │ -6600 │
+    │     The Lees      │ -3300  │ 3300  │
+    │    The Keitas     │  3300  │ -3300 │
+    │   The Lebedevs    │  3300  │ -3300 │
+    └───────────────────┴────────┴───────┘
      Matrix For: multByVector
     ┌───────────────────┬─────┐
-    │      (index)      │  0  │
+    │      (index)      │ c0  │
     ├───────────────────┼─────┤
     │  Applewood Park   │  0  │
     │ Orangewood School │ 100 │
+    │  Kiwitown Market  │ 110 │
     │    The Millers    │ -50 │
     │    The Romeros    │ -50 │
     │     The Lees      │ 100 │
@@ -504,6 +575,7 @@ Multiply a matrix with a scalar value, a 'vector', or another matrix.
     ├───────────────────┼─────┼─────┤
     │  Applewood Park   │  0  │  0  │
     │ Orangewood School │ 100 │  0  │
+    │  Kiwitown Market  │ 10  │ 100 │
     │    The Millers    │ -50 │  0  │
     │    The Romeros    │  0  │ -50 │
     │     The Lees      │ 50  │ 50  │
@@ -529,36 +601,28 @@ In the example below, `pseudoInverse` is called with possible values for these
 parameters commented out.  
 
     ```javascript {log=true,setup=import}
-    let mxPlotB = $$(plotB).matrix('x, y', 'marker'); 
-    let inverted = mxPlotB.clone().pseudoInverse(/* 1e-16, 1000 */);
-    let multiplied = mxPlotB.clone().multiply(inverted);
-    $$.matrix.logMany({mxPlotB, inverted, multiplied}, null, 8);
+    let inverted = plotB.pseudoInverse(/* 1e-16, 1000 */);
+    let multiplied = plotB.multiply(inverted);
+    $$.matrix.logMany({inverted, multiplied}, null, 8);
     ```
 
-`mxPlotB` multiplied by its inverse in fact produces an identity matrix. 
+`plotB` multiplied by its inverse in fact produces an identity matrix. 
 
     ```javascript {output=true}
-    Matrix For: mxPlotB
-    ┌─────────────────┬──────────┬─────────┐
-    │     (index)     │    x     │    y    │
-    ├─────────────────┼──────────┼─────────┤
-    │  possible park  │ 112.183  │ 33.5425 │
-    │ possible school │ 112.3693 │ 33.6295 │
-    └─────────────────┴──────────┴─────────┘
-     Matrix For: inverted
+    Matrix For: inverted
     ┌─────────┬──────────────┬─────────────┐
-    │ (index) │      0       │      1      │
+    │ (index) │      r0      │     r1      │
     ├─────────┼──────────────┼─────────────┤
-    │    0    │  9.5784528   │ -9.55367321 │
-    │    1    │ -32.00535353 │ 31.95229102 │
+    │   r0    │  9.5784528   │ -9.55367321 │
+    │   r1    │ -32.00535353 │ 31.95229102 │
     └─────────┴──────────────┴─────────────┘
      Matrix For: multiplied
-    ┌─────────────────┬───┬───┐
-    │     (index)     │ 0 │ 1 │
-    ├─────────────────┼───┼───┤
-    │  possible park  │ 1 │ 0 │
-    │ possible school │ 0 │ 1 │
-    └─────────────────┴───┴───┘
+    ┌─────────────────┬────┬────┐
+    │     (index)     │ r0 │ r1 │
+    ├─────────────────┼────┼────┤
+    │  possible park  │ 1  │ 0  │
+    │ possible school │ 0  │ 1  │
+    └─────────────────┴────┴────┘
     ```
 
 Presently, there is an `inverse` method that produces the inverse.  This uses the  
@@ -589,27 +653,27 @@ demonstrates the use of a seed of 100.
 
 
     ```javascript {log=true,setup=import}
-    let mxCommunity = $$(community).matrix('x, y', 'marker');
-    let rowAggs = mxCommunity.clone().reduce('row', (a,b) => a + b); 
-    let colAggs = mxCommunity.clone().reduce('col', (a,b) => a + b); 
-    let fullAgg = mxCommunity.clone().reduce('all', (a,b) => a + b); 
-    let seeded = mxCommunity.clone().reduce('all', (a,b) => a + b, 100);
+    let rowAggs = community.reduce('row', (a,b) => a + b); 
+    let colAggs = community.reduce('col', (a,b) => a + b); 
+    let fullAgg = community.reduce('all', (a,b) => a + b); 
+    let seeded = community.reduce('all', (a,b) => a + b, 100);
     $$.matrix.logMany({colAggs, rowAggs, fullAgg, seeded}, null); 
     ```
 
     ```javascript {output=true}
     Matrix For: colAggs
-    ┌─────────┬────┬───┐
-    │ (index) │ x  │ y │
-    ├─────────┼────┼───┤
-    │    0    │ 30 │ 5 │
-    └─────────┴────┴───┘
+    ┌─────────┬────┬────┐
+    │ (index) │ x  │ y  │
+    ├─────────┼────┼────┤
+    │    0    │ 31 │ 15 │
+    └─────────┴────┴────┘
      Matrix For: rowAggs
     ┌───────────────────┬────┐
     │      (index)      │ 0  │
     ├───────────────────┼────┤
     │  Applewood Park   │ 0  │
     │ Orangewood School │ 10 │
+    │  Kiwitown Market  │ 11 │
     │    The Millers    │ -5 │
     │    The Romeros    │ -5 │
     │     The Lees      │ 10 │
@@ -620,13 +684,13 @@ demonstrates the use of a seed of 100.
     ┌─────────┬────┐
     │ (index) │ 0  │
     ├─────────┼────┤
-    │    0    │ 35 │
+    │    0    │ 46 │
     └─────────┴────┘
      Matrix For: seeded
     ┌─────────┬─────┐
     │ (index) │  0  │
     ├─────────┼─────┤
-    │    0    │ 135 │
+    │    0    │ 146 │
     └─────────┴─────┘
     ```
 </details>
@@ -639,10 +703,7 @@ to logging with a rounding parameter, the `round` method actually changes
 the state of the matrix.
 
     ```javascript {log=true,setup=import}
-    $$(plotB)
-        .matrix('x, y', 'marker')
-        .round(3)
-        .log(); 
+    plotB.round(3).log(); 
     ```
 
     ```javascript {output=true}
@@ -663,33 +724,25 @@ Solves a system of linear equations.  Assume a matrix A and a matrix or vector B
 Given these, solve for x if A * x = B.
 
     ```javascript {log=true,setup=import}
-    let plot = $$(plotB).matrix('x, y', 'marker');
     let repeated = $$.matrix.repeat(2,2);
-    let x = plot.clone().solve(repeated.clone());
-    let test = plot.clone().multiply(x);
+    let x = plotB.solve(repeated);
+    let test = plotB.multiply(x);
 
-    $$.matrix.logMany({plot, repeated, x, test}, null, 8); 
+    $$.matrix.logMany({repeated, x, test}, null, 8); 
     ```
 
-In the example below, we start with `plot` and `repeated`.  We plug these 
-into `solve` and get matrix `x`.  And as can be seen in `test` below, 
-plot * x produces the same values as `repeated`. 
+In the example below, we plug `plotB` and `repeated` into `solve` and get 
+matrix `x`.  And as can be seen in `test` below, plotB * x produces the 
+same values as `repeated`. 
 
     ```javascript {output=true}
-    Matrix For: plot
-    ┌─────────────────┬──────────┬─────────┐
-    │     (index)     │    x     │    y    │
-    ├─────────────────┼──────────┼─────────┤
-    │  possible park  │ 112.183  │ 33.5425 │
-    │ possible school │ 112.3693 │ 33.6295 │
-    └─────────────────┴──────────┴─────────┘
-     Matrix For: repeated
-    ┌─────────┬───┬───┐
-    │ (index) │ 0 │ 1 │
-    ├─────────┼───┼───┤
-    │    0    │ 2 │ 2 │
-    │    1    │ 2 │ 2 │
-    └─────────┴───┴───┘
+    Matrix For: repeated
+    ┌─────────┬────┬────┐
+    │ (index) │ c0 │ c1 │
+    ├─────────┼────┼────┤
+    │   r0    │ 2  │ 2  │
+    │   r1    │ 2  │ 2  │
+    └─────────┴────┴────┘
      Matrix For: x
     ┌─────────────────┬─────────────┬─────────────┐
     │     (index)     │      x      │      y      │
@@ -713,10 +766,7 @@ plot * x produces the same values as `repeated`.
 Subtract two matrices from each other, cell by cell.
 
     ```javascript {log=true,setup=import}
-    let mxPlotA = $$(plotA).matrix('x, y', 'marker');
-    let mxPlotB = $$(plotB).matrix('x, y', 'marker');
-    
-    mxPlotA.subtract(mxPlotB).log();
+    plotA.subtract(plotB).log();
     ```
 
     ```javascript {output=true}
@@ -735,10 +785,7 @@ Subtract two matrices from each other, cell by cell.
 Swaps out rows for columns.
 
     ```javascript {log=true,setup=import}
-    $$(plotA)
-        .matrix('x, y', 'marker')
-        .transpose()
-        .log(); 
+    plotA.transpose().log(); 
     ```
 
     ```javascript {output=true}
@@ -760,11 +807,7 @@ returns the matrix calling it.
     ```javascript {log=true,setup=import}
     let applyAndLog = (func) => {
         try {
-            $$(plotA)
-                .matrix('x, y', 'marker')
-                .apply(func)
-                .validate()
-                .log();
+            plotA.apply(func).validate().log();
         }
         catch (err) {
             console.log(
@@ -791,38 +834,809 @@ returns the matrix calling it.
 
 </details>
 
-### Methods that return multiple matricies
+## Methods that return multiple matricies
 
--- decomposeEigen
--- decomposeLU
--- decomposeQR
--- decomposeSVDcomp
+<details>
+<summary>eigen</summary>
 
-### Methods that describe a matrix
+Calculates eigenvectors and eigenvalues for a matrix.  
 
--- isSquare, isLowerTriangular, isUpperTriangular and isDiagonal
--- equals
--- determinant
--- norm
+The method takes one parameter, but in reality it acts as multiple named parameters:
 
-### Static methods on the matrix class
+Pass an object with one or more of the following properties:
+- *valueThreshold:* Determines when the converging iterations to calculate the 
+  eigenvalues stops (default is 1e-8).
+- *valueLoopMax:* Determines the maximum permitted iterations for the calculation of 
+  eigenvalues (default is 1000),
+- *valueMerge:* Determines the proximity of two eigenvalues required to interperet 
+  them as the same.  If they are deemed the same, they are averaged out into the same 
+  value.  The calcuation of eigenvectors then happens against this merged value 
+  (default is 1e-3).
+- *vectorThreshold:* Determines when the convertiong iterations to calculate each 
+  eigenvector stops (default is 1e-8).
+- *vectorLoopMax:* Determines the maximum permitted iterations for the calculation 
+  of each eigenvector (default is 1000).
+- *testThreshold:* A test is taken to ensure that the matrix multiplied by each 
+  eigenvector equals the eigenvector multiplied by its eigenvalue.  This threshold 
+  determines how close the equality must be in order to succeed (default is 1e-6). 
 
--- logMany
--- repeat, zeroes, ones and identity
--- randomizer
+Alternative parameter structures include: 
+- Pass *threshold* as a property in the object parameter to set value and vector 
+  thresholds simultaneously.  
+- Pass *loopMax* as a property in the object parameter to set value and vector loop 
+  max settings simultaneously.
+- Pass an integer to have the same effect as passing an object with only the 
+  'threshold' parameter set. 
 
+Returns an object with the following properties:
 
+- *A:* The matrix calling the method.
+- *values:* An array of the eigenvalues.
+- *vectors:* A square matrix holding the eigenvectors.
+- *rawValues:* An array of the eigenvectors before special modifications were  
+  applied to it.
+- *iterations:* An object showing the history of the iterations for different
+  calculations.  Properties are 'values', 'vector 1', 'vector 2', ..., 
+  'vector n', with integers indicating numbers of itereations for each. 
 
+*Example:*
 
+The 'transformer' below represents a shear transform that, if applied to the 
+'community', would precicely move Kiwitown market just enough to the right in 
+order to make an equilateral triangle between the park, the school, and the 
+market.
 
+    ```javascript {id=eiTran, log=true}
+    let transformer = $$([
+        { x: 1, y: 0.4 },
+        { x: 0, y: Math.pow(3,0.5) / 2 }
+    ]).matrix('x, y');
+    ```
 
+Using the `eigen` method, we can observe the eigenvectors and the eigenvalues.  
 
+    ```javascript {id=eiEigen, log=true}
+    let eigen = transformer.eigen({loopMax: 10000});
+    ```
 
+    ```javascript {log=true}
+    console.log('eigenvalues:', eigen.values, '\n');
+    console.log('eigenvectors: ')
+    eigen.vectors.log(8);
+    ```
 
+    ```javascript {output=true, setup=import}
+    eigenvalues: [ 1, 0.8660254 ] 
+    
+    eigenvectors: 
+    ┌─────────┬────┬─────────────┐
+    │ (index) │ c0 │     c1      │
+    ├─────────┼────┼─────────────┤
+    │    x    │ 1  │ -0.94822626 │
+    │    y    │ 0  │ 0.31759558  │
+    └─────────┴────┴─────────────┘
+    ```
 
+*Note:* **Stop here if you just needed to see the output for `eigen`.  But if you need**
+**a little more help on what the eigenvectors and values actually do, read on for**
+**an applied example.** 
 
+*Application:*
 
+The more interesting eigen pair is vector (-0.94822626, 0.31759558) of length
+1 (it will always be 1) corresponding to value 0.8660254.  This means that any 
+vector on the same line as this eigenvector will remain on the same line after 
+transformation, but will scale by the eigenvalue.   
 
+Imagine someone desired to build a theatre.  It would start out as a temporary 
+drive-in.  But the community will be moving and will rebuild on a new plot of 
+land with the coordinates produced by the transformation.  In the new 
+community, the thature will be brick-and-mortar.  But the owner wants to build 
+a signpost at the park with arrows pointing to the school and to the theatre.  
+If it is to remain accurate after the transformation, he'd better put his 
+theatre along the one of the eigenvectors.  The owner is not so worried about 
+the distance of the temporary drive-in.  But after transformation it should be 
+5 units away from the park.  
+
+Since the eigenvector of interest is unit length 1, but will scale to become 
+0.8660254 units, the vector (5 / 0.8660254) * (-0.94822626, 0.31759558) should 
+remain on the same line that is mapped out by the eigenvector and should scale 
+out to become 5 units long.  
+
+    ```javascript {id=eiTheatre, log=true}
+    let scaleFactor = 5 / eigen.values[1];
+
+    community_array.push({ 
+        marker: 'theatre', 
+        x: eigen.vectors.getCell(0,1) * scaleFactor, 
+        y: eigen.vectors.getCell(1,1) * scaleFactor
+    });
+
+    community = $$(community_array).matrix('x, y', 'marker');
+    ```
+
+Now let's build the community, transform it, and observe the new position of the theatre.
+
+    ```javascript {id=eiTran2, log=true}
+    let transformed = transformer.multiply(community.transpose()).transpose();
+    ```
+
+    ```javascript {log=true}
+    $$.matrix.logMany({
+        ['theatre Before Transform']: community.get('theatre'),
+        transformed
+    }, null, 8);
+    ```
+
+    ```javascript {output=true, setup=[import,eiTran,eiEigen]}
+    Matrix For: theatre Before Transform
+    ┌─────────┬─────────────┬────────────┐
+    │ (index) │      x      │     y      │
+    ├─────────┼─────────────┼────────────┤
+    │ theatre │ -5.47458692 │ 1.83363893 │
+    └─────────┴─────────────┴────────────┘
+     Matrix For: transformed
+    ┌───────────────────┬─────────────┬─────────────┐
+    │      (index)      │     r0      │     r1      │
+    ├───────────────────┼─────────────┼─────────────┤
+    │  Applewood Park   │      0      │      0      │
+    │ Orangewood School │     10      │      0      │
+    │  Kiwitown Market  │      5      │ 8.66025404  │
+    │    The Millers    │     -5      │      0      │
+    │    The Romeros    │     -2      │ -4.33012702 │
+    │     The Lees      │      7      │ 4.33012702  │
+    │    The Keitas     │      5      │      0      │
+    │   The Lebedevs    │     17      │ 4.33012702  │
+    │      theatre      │ -4.74113134 │ 1.58797789  │
+    └───────────────────┴─────────────┴─────────────┘
+    ```
+
+Eyeballing the theatre distance seems to show that it is close to the expected 
+5 units.  And a quick check in code confirms that:
+
+    ```javascript {log=true}
+    let theatreDist = transformed.get('theatre', null).norm('euclidian');
+    console.log(`theatre distance from park: ${theatreDist}`);
+    ```
+
+    ```javascript {output=true, setup=[import,eiTran,eiEigen,eiTheatre,eiTran2]}
+    theatre distance from park: 5.000000021849468
+    ```
+
+</details>
+
+<details>
+<summary>decomposeLU</summary>
+
+Returns an object with the following properties:
+- *A*: The original matrix before decomposition
+- *L*: A lower triangular matrix
+- *U*: An upper triangular matrix.
+
+A is 'decomposed' into L and U.  So multiplying L * U will produce A.
+
+This can be seen by the decomposition of 'plotB' below:
+
+    ```javascript {log=true, setup=import}
+    let lu = plotB.decomposeLU();
+    $$.matrix.logMany(lu, null, 8);
+
+    let test = lu.L.multiply(lu.U).equals(plotB);
+    console.log(`\nIt is '${test}' that lu.L * lu.U = plotB`);
+    ```
+
+    ```javascript {output=true}
+    Matrix For: A
+    ┌─────────────────┬──────────┬─────────┐
+    │     (index)     │    x     │    y    │
+    ├─────────────────┼──────────┼─────────┤
+    │  possible park  │ 112.183  │ 33.5425 │
+    │ possible school │ 112.3693 │ 33.6295 │
+    └─────────────────┴──────────┴─────────┘
+     Matrix For: L
+    ┌─────────┬────────────┬────┐
+    │ (index) │     c0     │ c1 │
+    ├─────────┼────────────┼────┤
+    │   r0    │     1      │ 0  │
+    │   r1    │ 1.00166068 │ 1  │
+    └─────────┴────────────┴────┘
+     Matrix For: U
+    ┌─────────────────┬─────────┬────────────┐
+    │     (index)     │    x    │     y      │
+    ├─────────────────┼─────────┼────────────┤
+    │  possible park  │ 112.183 │  33.5425   │
+    │ possible school │    0    │ 0.03129666 │
+    └─────────────────┴─────────┴────────────┘
+    
+    It is 'true' that lu.L * lu.U = plotB
+    ```
+
+</details>
+
+<details>
+<summary>decomposeQR</summary>
+
+Returns an object with the following properties:
+- *A*: The original matrix before decomposition
+- *Q*: An orthogonal matrix (e.g. vectors are mutually perpendicular)
+- *R*: An upper triangular matrix.
+
+A is 'decomposed' into L and U.  So multiplying L * U will produce A.
+
+This can be seen by the decomposition of 'plotB' below:
+
+    ```javascript {log=true, setup=import}
+    let qr = plotB.decomposeQR();
+    $$.matrix.logMany(qr, null, 8);
+
+    let testMult = qr.Q.multiply(qr.R).equals(plotB, 1e-8);
+    let testOrth = qr.Q.isOrthonormal();
+    console.log(`\nIt is '${testMult}' that qr.Q * qr.R = plotB`);
+    console.log(`It is '${testOrth}' that qr.Q is orthonormal`);
+    ```
+
+    ```javascript {output=true}
+    Matrix For: A
+    ┌─────────────────┬──────────┬─────────┐
+    │     (index)     │    x     │    y    │
+    ├─────────────────┼──────────┼─────────┤
+    │  possible park  │ 112.183  │ 33.5425 │
+    │ possible school │ 112.3693 │ 33.6295 │
+    └─────────────────┴──────────┴─────────┘
+     Matrix For: R
+    ┌─────────┬──────────────┬─────────────┐
+    │ (index) │      x       │      y      │
+    ├─────────┼──────────────┼─────────────┤
+    │   r0    │ 158.78250871 │ 47.4978114  │
+    │   r1    │      0       │ -0.02211171 │
+    └─────────┴──────────────┴─────────────┘
+     Matrix For: Q
+    ┌─────────┬────────────┬─────────────┐
+    │ (index) │     c0     │     c1      │
+    ├─────────┼────────────┼─────────────┤
+    │   r0    │ 0.70651989 │ 0.70769319  │
+    │   r1    │ 0.70769319 │ -0.70651989 │
+    └─────────┴────────────┴─────────────┘
+    
+    It is 'true' that qr.Q * qr.R = plotB
+    It is 'true' that qr.Q is orthonormal
+    ```
+
+</details>
+
+<details>
+<summary>decomposeSVDcomp</summary>
+
+Computes the compact Singular Value Decomposition of a matrix.  It is 'compact' 
+because it only calculates the values and vectors for non-zero singular values.
+
+The following parameters are available:
+
+- *errorThreshold:* Determines when the converging iterations to calculate the 
+  values stops (default is 1e-8).
+- *maxIterations:* Determines the maximum number of iterations to allow before
+  it is determined that a value will not converge (default is 1000).
+
+Returns an object with the following properties:
+- *A:* The original matrix before decomposition
+- *L:* A matrix with the 'left' singular vectors of A.
+- *D:* A diagonal matrix with the 'singular values' of A on the diagonal.
+- *R:* A matrix with the 'right' singular values of A.
+- *iterations*: The number of iterations required to produce the calculation.
+
+This can be seen by the decomposition of 'community' below:
+
+    ```javascript {log=true, setup=import}
+    let svd = community.decomposeSVDcomp();
+    
+    // for better display
+    let iterations = svd.iterations;
+    svd.iterations = undefined;
+
+    $$.matrix.logMany(svd, null, 8);
+    console.log(`\niterations: ${iterations}`);
+    ```
+
+    ```javascript {output=true}
+    Matrix For: A
+    ┌───────────────────┬────┬────┐
+    │      (index)      │ x  │ y  │
+    ├───────────────────┼────┼────┤
+    │  Applewood Park   │ 0  │ 0  │
+    │ Orangewood School │ 10 │ 0  │
+    │  Kiwitown Market  │ 1  │ 10 │
+    │    The Millers    │ -5 │ 0  │
+    │    The Romeros    │ 0  │ -5 │
+    │     The Lees      │ 5  │ 5  │
+    │    The Keitas     │ 5  │ 0  │
+    │   The Lebedevs    │ 15 │ 5  │
+    └───────────────────┴────┴────┘
+     Matrix For: L
+    ┌─────────┬─────────────┬─────────────┐
+    │ (index) │     c0      │     c1      │
+    ├─────────┼─────────────┼─────────────┤
+    │   r0    │      0      │      0      │
+    │   r1    │  0.4388266  │ 0.32979645  │
+    │   r2    │ 0.22220216  │ -0.77861668 │
+    │   r3    │ -0.2194133  │ -0.16489822 │
+    │   r4    │ -0.08915975 │ 0.40579816  │
+    │   r5    │ 0.30857305  │ -0.24089994 │
+    │   r6    │  0.2194133  │ 0.16489822  │
+    │   r7    │ 0.74739965  │ 0.08889651  │
+    └─────────┴─────────────┴─────────────┘
+     Matrix For: D
+    ┌─────────┬────────────┬─────────────┐
+    │ (index) │     c0     │     c1      │
+    ├─────────┼────────────┼─────────────┤
+    │   c0    │ 21.1115864 │      0      │
+    │   c1    │     0      │ 11.41494282 │
+    └─────────┴────────────┴─────────────┘
+     Matrix For: R
+    ┌─────────┬────────────┬─────────────┐
+    │ (index) │     c0     │     c1      │
+    ├─────────┼────────────┼─────────────┤
+    │   r0    │ 0.92643256 │ 0.37646076  │
+    │   r1    │ 0.37646076 │ -0.92643256 │
+    └─────────┴────────────┴─────────────┘
+    
+    iterations: 20
+    ```
+
+</summary>
+
+## Methods that describe a matrix
+
+<detail>
+<summary>determinant</summary>
+
+Returns the determinant of a matrix.
+
+    ```javascript {log=true, setup=import}
+    let d = plotB.determinant();
+    console.log(d);
+    ```
+
+    ```javascript {output=true}
+    3.5109532500009664
+    ```
+
+Note that the procedure technically has a parameter, 'data'.  But this
+is used in a recursive calculation.  It is not advised that it be used
+under circumstances outside it's internal usage.
+
+</detail>
+
+<detail>
+<summary>equals</summary>
+
+Determines whether the given matrix is equal to another matrix: cell-by-cell.
+
+The following parameters are available:
+
+- *other:* Another matrix to compare to.
+- *errorThreshold:* How close in value should each cell be to determine equality (default is 0).
+- *dataOnly:* If false, row and column names, and potentially other properties will be included  
+  in the comparison.  If true, only the data is compared (default is true).
+
+Returns true or false.
+
+    ```javascript {log=true, setup=import}
+    let shifted = plotA.apply(cell => cell + 0.01).setColNames(['run','amok']);
+    console.log({
+        strictEquality: plotA.equals(shifted),
+        looseEquality: plotA.equals(shifted, 1e-2),
+        nameEquality: plotA.equals(shifted, 1e-2, false)
+    });
+    ```
+
+    ```javascript {output=true}
+    { strictEquality: false, looseEquality: true, nameEquality: false }
+    ```
+
+</detail>
+
+<detail>
+<summary>isDiagonal</summary>
+
+Indicates whether the matrix is a diagonal or not.
+
+The optional *zeroThreshold* parameter is available to allow tiny values off of the 
+diagonal to be treated as zero in determining the result.
+
+Returns true or false.
+
+    ```javascript {log=true, setup=import}
+    let d = new $$.matrix([
+        [ 1, 0, 0.01  ],
+        [ 0, 2, 0.001 ],
+        [ 0, 0, 3     ]
+    ])
+    console.log({
+        dIsExactlyDiag: d.isDiagonal(),  
+        dIsCloseToDiag: d.isDiagonal(1e-2)
+    })
+    ```
+
+    ```javascript {output=true}
+    { dIsExactlyDiag: false, dIsCloseToDiag: true }
+    ```
+
+</detail>
+
+<detail>
+<summary>isLowerTriangular</summary>
+
+Indicates whether the matrix is lower triangular or not.  If so, it means that non-zero
+values are only found on the diagonal line or below it.
+
+The optional *zeroThreshold* parameter is available to allow tiny values above the 
+diagonal to be treated as zero in determining the result.
+
+Returns true or false.
+
+    ```javascript {log=true, setup=import}
+    let mx = new $$.matrix([
+        [ 1, 0, 0.01 ],
+        [ 2, 3, 0    ],
+        [ 3, 4, 5    ]
+    ]);
+
+    console.log({
+        mxIsLowerTriExactly: mx.isLowerTriangular(),   
+        mxIsLowerTriApprox: mx.isLowerTriangular(1e-2)
+    })
+    ```
+
+    ```javascript {output=true}
+    { mxIsLowerTriExactly: false, mxIsLowerTriApprox: true }
+    ```
+
+</detail>
+
+<detail>
+<summary>isOrthonormal</summary>
+
+Indicates whether the matrix is orthonormal or not.  If so, it means that the
+row and column vectors are all perpendicular to each other (ortho) and are of 
+length one (normal).
+
+The optional *errorThreshold* parameter allows some give in the calculations 
+to test whether the matrix is orthonormal or not.  The default is 1e-8.
+
+Returns true or false.
+
+    ```javascript {log=true, setup=import}
+    let mx = new $$.matrix([
+        [ 0.70651989,  0.70769319 + 0.01 ],
+        [ 0.70769319, -0.70651989          ]
+    ]);
+
+    console.log({
+        mxIsVeryCloseToOrthonormal: mx.isOrthonormal(),
+        mxIsSomewhatCloseToOrthonormal: mx.isOrthonormal(0.1)
+    });
+    ```
+
+    ```javascript {output=true}
+    {
+      mxIsVeryCloseToOrthonormal: false,
+      mxIsSomewhatCloseToOrthonormal: true
+    }
+    ```
+
+</detail>
+
+<detail>
+<summary>isSquare</summary>
+
+Indicates whether the matrix is square or not.
+
+Returns true or false.
+
+    ```javascript {log=true, setup=import}
+    console.log({
+        communityIsSquare: community.isSquare(),
+        plotAisSquare: plotA.isSquare() 
+    })
+    ```
+
+    ```javascript {output=true}
+    { communityIsSquare: false, plotAisSquare: true }
+    ```
+
+</detail>
+
+<detail>
+<summary>isUpperTriangular</summary>
+
+Indicates whether the matrix is upper triangular or not.  If so, it means that non-zero
+values are only found on the diagonal line or above it.
+
+The optional *zeroThreshold* parameter is available to allow tiny values below the 
+diagonal to be treated as zero in determining the result.
+
+Returns true or false.
+
+    ```javascript {log=true, setup=import}
+    let mx = new $$.matrix([
+        [     1, 2, 3 ],
+        [     0, 4, 5 ],
+        [ 0.001, 0, 6 ]
+    ]);
+
+    console.log({
+        mxIsUpperTriExactly: mx.isUpperTriangular(),   
+        mxIsUpperTriApprox: mx.isUpperTriangular(1e-2)
+    })
+    ```
+
+    ```javascript {output=true}
+    { mxIsUpperTriExactly: false, mxIsUpperTriApprox: true }
+    ```
+
+</detail>
+
+<detail>
+<summary>norm</summary>
+
+Produces the norm of a matrix.
+
+The *type* parameter determines what kind of norm is produced.  The default is 
+'frobenious', which can be aliased using 'eulcidian', 'f', or 'e'.  Also 
+available is '1' for a p-1 norm, and 'infinity' or 'i' for a 'p-infinity' norm.
+
+    ```javascript {log=true, setup=import}
+    console.log({
+        euclidianNorm: community.norm(),
+        oneNorm: community.norm(1),
+        infinityNorm: community.norm('i')
+    })
+    ```
+
+    ```javascript {output=true}
+    { euclidianNorm: 24, oneNorm: 41, infinityNorm: 20 }
+    ```
+
+</detail>
+
+## Static methods on the matrix class
+
+<detail>
+<summary>identity</summary>
+
+Creates an identity matrix.
+
+The following parameters are available:
+- *numRows:* The number of rows to put in the matrix.
+- *numCols:* Optional.  The number of columns to put in the matrix.  If omitted,
+  then numCols = numRows.   
+
+    ```javascript {log=true, setup=import}
+    $$.matrix.logMany({
+        iSquare: $$.matrix.identity(3),
+        iRect: $$.matrix.identity(3,4) 
+    }, null, 8)
+    ```
+
+    ```javascript {output=true}
+    Matrix For: iSquare
+    ┌─────────┬────┬────┬────┐
+    │ (index) │ c0 │ c1 │ c2 │
+    ├─────────┼────┼────┼────┤
+    │   r0    │ 1  │ 0  │ 0  │
+    │   r1    │ 0  │ 1  │ 0  │
+    │   r2    │ 0  │ 0  │ 1  │
+    └─────────┴────┴────┴────┘
+     Matrix For: iRect
+    ┌─────────┬────┬────┬────┬────┐
+    │ (index) │ c0 │ c1 │ c2 │ c3 │
+    ├─────────┼────┼────┼────┼────┤
+    │   r0    │ 1  │ 0  │ 0  │ 0  │
+    │   r1    │ 0  │ 1  │ 0  │ 0  │
+    │   r2    │ 0  │ 0  │ 1  │ 0  │
+    └─────────┴────┴────┴────┴────┘
+    ```
+
+</detail>
+
+<detail>
+<summary>logMany</summary>
+
+Run `matrix.log` on multiple matrices at once, and handle primitive objects
+as well.
+
+The following parameters are available:
+- *object:* The object of matrices and other items as properties.
+- *objectTitle:* Optional.  An title to produce for the batch of objects to separate
+  the output from other console logs.  Default is 'object'.  If set to null, then
+  the title begin and end lines are omitted.
+- *roundDigits:* Optional.  The number of digits to round the matrix cell outputs.
+
+Returns nothing.
+
+    ```javascript {log=true, setup=import}
+    $$.matrix.logMany({ plotA, plotB }, 'Plots', 1);
+    ```
+
+As can be seen in the output below, begin and end lines titled 'printing Plots' and 
+'done printing Plots' are produced, and plotB has it's cells outputting as a single 
+decimal even though its contends in reality have mltiple decimals.
+
+    ```javascript {output=true}
+    ---------- printing Plots ----------
+     Matrix For: plotA
+    ┌─────────────────┬───────┬──────┐
+    │     (index)     │   x   │  y   │
+    ├─────────────────┼───────┼──────┤
+    │  possible park  │  660  │ -660 │
+    │ possible school │ -1320 │ 1320 │
+    └─────────────────┴───────┴──────┘
+     Matrix For: plotB
+    ┌─────────────────┬───────┬──────┐
+    │     (index)     │   x   │  y   │
+    ├─────────────────┼───────┼──────┤
+    │  possible park  │ 112.2 │ 33.5 │
+    │ possible school │ 112.4 │ 33.6 │
+    └─────────────────┴───────┴──────┘
+     ---------- done printing Plots ----------
+    ```
+
+Set the 'objectTitle' parameter to null to omit the title lines.  
+
+    ```javascript {log=true, setup=import}
+    $$.matrix.logMany({ plotA, plotB }, null, 1);
+    ```
+
+    ```javascript {output=true}
+    Matrix For: plotA
+    ┌─────────────────┬───────┬──────┐
+    │     (index)     │   x   │  y   │
+    ├─────────────────┼───────┼──────┤
+    │  possible park  │  660  │ -660 │
+    │ possible school │ -1320 │ 1320 │
+    └─────────────────┴───────┴──────┘
+     Matrix For: plotB
+    ┌─────────────────┬───────┬──────┐
+    │     (index)     │   x   │  y   │
+    ├─────────────────┼───────┼──────┤
+    │  possible park  │ 112.2 │ 33.5 │
+    │ possible school │ 112.4 │ 33.6 │
+    └─────────────────┴───────┴──────┘
+    ```
+
+</detail>
+
+<detail>
+<summary>ones</summary>
+
+Creates a matrix with all ones as cell values.
+
+The following parameters are available:
+- *numRows:* The number of rows to put in the matrix.
+- *numCols:* Optional.  The number of columns to put in the matrix.  If omitted,
+  then numCols = numRows.   
+
+    ```javascript {log=true, setup=import}
+    $$.matrix.ones(3,4).log(); 
+    ```
+
+    ```javascript {output=true}
+    ┌─────────┬────┬────┬────┬────┐
+    │ (index) │ c0 │ c1 │ c2 │ c3 │
+    ├─────────┼────┼────┼────┼────┤
+    │   r0    │ 1  │ 1  │ 1  │ 1  │
+    │   r1    │ 1  │ 1  │ 1  │ 1  │
+    │   r2    │ 1  │ 1  │ 1  │ 1  │
+    └─────────┴────┴────┴────┴────┘
+    ```
+
+</detail>
+
+<detail>
+<summary>randomizer</summary>
+
+A class that can craete a matrix with random values in it's entries.
+
+Call the method *setSize()* and set the parameters *numRows* and *numCols*
+in order to set up the matrix to be a certain size.
+
+Call the method *setValues()* and set the parameters *lowVal* and *highVal*
+to set bounds on the range randomized values can take when creating the
+matrix.  Optionally set *integers* to ensure those values are only integers.
+
+Call the method *get()* to create the matrix based on previous settings.
+
+    ```javascript {log=true, setup=import}
+    new $$.matrix.randomizer().setSize(2,3).setValues(-5,5).get().log();
+    new $$.matrix.randomizer().setSize(2,3).setValues(-5,5).get().log();
+    ```
+
+As can be seen below, the two identical lines above produce different
+matricies of random values. 
+
+    ```javascript {output=true}
+    ┌─────────┬────────────────────┬────────────────────┬─────────────────────┐
+    │ (index) │         c0         │         c1         │         c2          │
+    ├─────────┼────────────────────┼────────────────────┼─────────────────────┤
+    │   r0    │ 1.4004674300677555 │ -3.725811252116298 │  3.46026582559578   │
+    │   r1    │ 0.3603213336223803 │ 3.707080554645879  │ -1.8509280343603396 │
+    └─────────┴────────────────────┴────────────────────┴─────────────────────┘
+    ┌─────────┬─────────────────────┬──────────────────────┬────────────────────┐
+    │ (index) │         c0          │          c1          │         c2         │
+    ├─────────┼─────────────────────┼──────────────────────┼────────────────────┤
+    │   r0    │ -1.9585457274065932 │  1.1918300565493372  │ 4.016071807444446  │
+    │   r1    │ 2.4478087150183807  │ -0.11055332933937567 │ 3.7901558099432258 │
+    └─────────┴─────────────────────┴──────────────────────┴────────────────────┘
+    ```
+
+Below produces one with similar bounds, but will only output integers:
+
+    ```javascript {log=true, setup=import}
+    new $$.matrix.randomizer().setSize(2,3).setValues(-5,5,true).get().log();
+    ```
+
+    ```javascript {output=true}
+    ┌─────────┬────┬────┬────┐
+    │ (index) │ c0 │ c1 │ c2 │
+    ├─────────┼────┼────┼────┤
+    │   r0    │ 0  │ -3 │ 5  │
+    │   r1    │ -1 │ -5 │ -1 │
+    └─────────┴────┴────┴────┘
+    ```
+
+</detail>
+
+<detail>
+<summary>repeat</summary>
+
+Creates a matrix with all cell having the same value.
+
+The following parameters are available:
+- *repeater:* The value to be repeated accross all cells.
+- *numRows:* The number of rows to put in the matrix.
+- *numCols:* Optional.  The number of columns to put in the matrix.  If omitted,
+  then numCols = numRows.   
+- *diagOnly:* Optional, boolean.  If true, creates a diagonal matrix with the 
+  entries on the diagonal repeated.
+
+    ```javascript {log=true, setup=import}
+    $$.matrix.repeat(9,2,4).log(); 
+    ```
+
+    ```javascript {output=true}
+    ┌─────────┬────┬────┬────┬────┐
+    │ (index) │ c0 │ c1 │ c2 │ c3 │
+    ├─────────┼────┼────┼────┼────┤
+    │   r0    │ 9  │ 9  │ 9  │ 9  │
+    │   r1    │ 9  │ 9  │ 9  │ 9  │
+    └─────────┴────┴────┴────┴────┘
+    ```
+</detail>
+
+<detail>
+<summary>zeroes</summary>
+
+Creates a matrix with all zeroes as cell values.
+
+The following parameters are available:
+- *numRows:* The number of rows to put in the matrix.
+- *numCols:* Optional.  The number of columns to put in the matrix.  If omitted,
+  then numCols = numRows.   
+
+    ```javascript {log=true, setup=import}
+    $$.matrix.zeroes(3,4).log(); 
+    ```
+
+    ```javascript {output=true}
+    ┌─────────┬────┬────┬────┬────┐
+    │ (index) │ c0 │ c1 │ c2 │ c3 │
+    ├─────────┼────┼────┼────┼────┤
+    │   r0    │ 0  │ 0  │ 0  │ 0  │
+    │   r1    │ 0  │ 0  │ 0  │ 0  │
+    │   r2    │ 0  │ 0  │ 0  │ 0  │
+    └─────────┴────┴────┴────┴────┘
+    ```
+</detail>
 
 
 
