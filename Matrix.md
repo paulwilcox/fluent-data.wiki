@@ -1006,54 +1006,6 @@ Eyeballing the theatre distance seems to show that it is close to the expected
 </details>
 
 <details>
-<summary>decomposeLU</summary>
-
-Returns an object with the following properties:
-- *A*: The original matrix before decomposition
-- *L*: A lower triangular matrix
-- *U*: An upper triangular matrix.
-
-A is 'decomposed' into L and U.  So multiplying L * U will produce A.
-
-This can be seen by the decomposition of 'plotB' below:
-
-    ```javascript {log=true, setup=import}
-    let lu = plotB.decomposeLU();
-    $$.matrix.logMany(lu, null, 8);
-
-    let test = lu.L.multiply(lu.U).equals(plotB);
-    console.log(`\nIt is '${test}' that lu.L * lu.U = plotB`);
-    ```
-
-    ```javascript {output=true}
-    Matrix For: A
-    ┌─────────────────┬──────────┬─────────┐
-    │     (index)     │    x     │    y    │
-    ├─────────────────┼──────────┼─────────┤
-    │  possible park  │ 112.183  │ 33.5425 │
-    │ possible school │ 112.3693 │ 33.6295 │
-    └─────────────────┴──────────┴─────────┘
-     Matrix For: L
-    ┌─────────┬────────────┬────┐
-    │ (index) │     c0     │ c1 │
-    ├─────────┼────────────┼────┤
-    │   r0    │     1      │ 0  │
-    │   r1    │ 1.00166068 │ 1  │
-    └─────────┴────────────┴────┘
-     Matrix For: U
-    ┌─────────────────┬─────────┬────────────┐
-    │     (index)     │    x    │     y      │
-    ├─────────────────┼─────────┼────────────┤
-    │  possible park  │ 112.183 │  33.5425   │
-    │ possible school │    0    │ 0.03129666 │
-    └─────────────────┴─────────┴────────────┘
-    
-    It is 'true' that lu.L * lu.U = plotB
-    ```
-
-</details>
-
-<details>
 <summary>decomposeQR</summary>
 
 Returns an object with the following properties:
