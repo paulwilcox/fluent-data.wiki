@@ -1,5 +1,3 @@
-**The testing structure is not yet complete for Matrix.  That is presently in progress.**
-
 A `matrix` is a structure of numbers in tabular format for which mathematical operations
 that are analagous to arithmetic or that are geometrical in nature are available. 
 
@@ -1335,7 +1333,7 @@ Produces the norm of a matrix.
 
 The *type* parameter determines what kind of norm is produced.  The default is 
 'frobenious', which can be aliased using 'eulcidian', 'f', or 'e'.  Also 
-available is '1' for a p-1 norm, and 'infinity' or 'i' for a 'p-infinity' norm.
+available is '1' for a 1-norm, and 'infinity' or 'i' for an infinity-norm.
 
     ```javascript {log=true, setup=import}
     console.log({
