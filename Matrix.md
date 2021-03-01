@@ -73,7 +73,7 @@ follows:
     └─────────────────┴──────────┴─────────┘
     ```
 
-<detail> 
+<details> 
 <summary>Constructing a Matrix</summary>
 
 Perhaps the quickest method to constructing a matrix is to use the csv
@@ -110,12 +110,12 @@ aren't so concerned with row or column names.
     let community = new $$.matrix(community_array);
     ```
 
-</detail> 
+</details> 
 
 
 ## properties
 
-<detail> 
+<details> 
 <summary>cols</summary>
 
 An iterator that allows you to loop the columns of a matrix.  Each iteration
@@ -141,9 +141,9 @@ produces a matrix representing a column in the parent matrix.
     └─────────────────┴──────┘
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>colNames</summary>
 
 The column names of a matrix.
@@ -156,9 +156,9 @@ The column names of a matrix.
     [ 'x', 'y' ]
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>data</summary>
 
 The underlying nested array representing the core data of the matrix. 
@@ -176,9 +176,9 @@ The underlying nested array representing the core data of the matrix.
     ]
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>nCell</summary>
 
 Produces the count of cells in a matrix.
@@ -191,9 +191,9 @@ Produces the count of cells in a matrix.
     commmunity has 16 cells.
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>nCol</summary>
 
 Produces the count of columns in a matrix.
@@ -206,9 +206,9 @@ Produces the count of columns in a matrix.
     commmunity has 2 columns.
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>nRow</summary>
 
 Produces the count of rows in a matrix.
@@ -221,9 +221,9 @@ Produces the count of rows in a matrix.
     commmunity has 8 rows.
     ```
 
-</detail>
+</details>
 
-<detail> 
+<details> 
 <summary>rows</summary>
 
 An iterator that allows you to loop the rows of a matrix.  Each iteration
@@ -247,9 +247,9 @@ produces a matrix representing a row in the parent matrix.
     └─────────────────┴───────┴──────┘
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>rowNames</summary>
 
 The row names of a matrix.
@@ -271,7 +271,7 @@ The row names of a matrix.
     ]
     ```
 
-</detail>
+</details>
 
 
 ## Methods that return a matrix:
@@ -1136,7 +1136,7 @@ This can be seen by the decomposition of 'community' below:
 
 ## Methods that describe a matrix
 
-<detail>
+<details>
 <summary>determinant</summary>
 
 Returns the determinant of a matrix.
@@ -1154,9 +1154,9 @@ Note that the procedure technically has a parameter, 'data'.  But this
 is used in a recursive calculation.  It is not advised that it be used
 under circumstances outside it's internal usage.
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>equals</summary>
 
 Determines whether the given matrix is equal to another matrix: cell-by-cell.
@@ -1183,9 +1183,9 @@ Returns true or false.
     { strictEquality: false, looseEquality: true, nameEquality: false }
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>isDiagonal</summary>
 
 Indicates whether the matrix is a diagonal or not.
@@ -1211,9 +1211,9 @@ Returns true or false.
     { dIsExactlyDiag: false, dIsCloseToDiag: true }
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>isLowerTriangular</summary>
 
 Indicates whether the matrix is lower triangular or not.  If so, it means that non-zero
@@ -1241,9 +1241,9 @@ Returns true or false.
     { mxIsLowerTriExactly: false, mxIsLowerTriApprox: true }
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>isOrthonormal</summary>
 
 Indicates whether the matrix is orthonormal or not.  If so, it means that the
@@ -1274,9 +1274,9 @@ Returns true or false.
     }
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>isSquare</summary>
 
 Indicates whether the matrix is square or not.
@@ -1294,9 +1294,9 @@ Returns true or false.
     { communityIsSquare: false, plotAisSquare: true }
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>isUpperTriangular</summary>
 
 Indicates whether the matrix is upper triangular or not.  If so, it means that non-zero
@@ -1324,9 +1324,9 @@ Returns true or false.
     { mxIsUpperTriExactly: false, mxIsUpperTriApprox: true }
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>norm</summary>
 
 Produces the norm of a matrix.
@@ -1347,11 +1347,11 @@ available is '1' for a 1-norm, and 'infinity' or 'i' for an infinity-norm.
     { euclidianNorm: 24, oneNorm: 41, infinityNorm: 20 }
     ```
 
-</detail>
+</details>
 
 ## Static methods on the matrix class
 
-<detail>
+<details>
 <summary>identity</summary>
 
 Creates an identity matrix.
@@ -1387,9 +1387,9 @@ The following parameters are available:
     └─────────┴────┴────┴────┴────┘
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>logMany</summary>
 
 Run `matrix.log` on multiple matrices at once, and handle primitive objects
@@ -1454,9 +1454,9 @@ Set the 'objectTitle' parameter to null to omit the title lines.
     └─────────────────┴───────┴──────┘
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>ones</summary>
 
 Creates a matrix with all ones as cell values.
@@ -1480,9 +1480,9 @@ The following parameters are available:
     └─────────┴────┴────┴────┴────┘
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>randomizer</summary>
 
 A class that can craete a matrix with random values in it's entries.
@@ -1534,9 +1534,9 @@ Below produces one with similar bounds, but will only output integers:
     └─────────┴────┴────┴────┘
     ```
 
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>repeat</summary>
 
 Creates a matrix with all cell having the same value.
@@ -1561,9 +1561,9 @@ The following parameters are available:
     │   r1    │ 9  │ 9  │ 9  │ 9  │
     └─────────┴────┴────┴────┴────┘
     ```
-</detail>
+</details>
 
-<detail>
+<details>
 <summary>zeroes</summary>
 
 Creates a matrix with all zeroes as cell values.
@@ -1586,7 +1586,7 @@ The following parameters are available:
     │   r2    │ 0  │ 0  │ 0  │ 0  │
     └─────────┴────┴────┴────┴────┘
     ```
-</detail>
+</details>
 
 
 
