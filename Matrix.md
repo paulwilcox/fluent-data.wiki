@@ -346,6 +346,56 @@ Add two matrices from each other: cell by cell.
 </details>
 
 <details>
+<summary>appendCols</summary>
+
+Append columns to a matrix.
+
+[javascript]: # (log=true,setup=import)
+
+    plotA.appendCols(plotB).log();
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    ┌─────────────────┬───────┬──────┬──────────┬─────────┐
+    │     (index)     │   x   │  y   │  x (2)   │  y (2)  │
+    ├─────────────────┼───────┼──────┼──────────┼─────────┤
+    │  possible park  │  660  │ -660 │ 112.183  │ 33.5425 │
+    │ possible school │ -1320 │ 1320 │ 112.3693 │ 33.6295 │
+    └─────────────────┴───────┴──────┴──────────┴─────────┘
+
+[--]: # ()
+
+</details>
+
+<details>
+<summary>appendRows</summary>
+
+Append rows to a matrix.
+
+[javascript]: # (log=true,setup=import)
+
+    plotA.appendRows(plotB).log();
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    ┌─────────────────────┬──────────┬─────────┐
+    │       (index)       │    x     │    y    │
+    ├─────────────────────┼──────────┼─────────┤
+    │    possible park    │   660    │  -660   │
+    │   possible school   │  -1320   │  1320   │
+    │  possible park (2)  │ 112.183  │ 33.5425 │
+    │ possible school (2) │ 112.3693 │ 33.6295 │
+    └─────────────────────┴──────────┴─────────┘
+
+[--]: # ()
+
+</details>
+
+<details>
 <summary>apply</summary>
 
 Apply a function to each cell in a matrix.  Or, apply a function 
@@ -880,6 +930,144 @@ Subtract two matrices from each other, cell by cell.
 </details>
 
 <details>
+<summary>transform</summary>
+
+Applies a transformation to a matrix.  
+
+It's usually more convenient than multiplication to achieve the same task 
+because it takes care of any transpositions for you, by default it easily 
+works with a matrix where points are represented as rows as opposed to 
+columns (more common in business concerns), it takes care of adding and 
+later removing the extra dimension from the target matrix for affine 
+transforms, and it preserves the row/column names after the transformation.   
+
+The following parameters are available:
+
+- **transformer:** Required.  The matrix defining the transformation.  Must 
+  be a square matrix.  For 'standard' transformations with pointsAreRows = 
+  true, it must have the same number of columns as the calling matrix (if 
+  pointsAreRows = false then transformation column length must equal calling 
+  matrix row length).  For 'affine' transforations, add an extra dimension to 
+  the transformation matrix on both the rows and columns.  Do not add a 
+  dimension to the calling matrix.  That will be done for you.
+- **pointsAreRows:** Optional.  If true, then each row of the calling matrix
+  is taken to be a point (a pair of 2D points is [{x0,y0}{x1,y1}]).  If false,
+  then each column of the calling matrix is taken to be a point (a pair of 2D
+  points is [{x0,x1},{y0,y1}]).  The default is true.  
+
+The 'transformer' below represents a shear transform that, if applied to the 
+'community', would precicely move Kiwitown market just enough to the right in 
+order to make an equilateral triangle between the park, the school, and the 
+market.
+
+[javascript]: # (id=trans)
+
+    let transformer = new $$.matrix([
+        [1, 0.4],
+        [0, Math.pow(3,0.5) / 2 ]
+    ]);
+
+[--]: # ()
+
+[javascript]: # (log=true)
+
+    community.transform(transformer).log();
+
+[--]: # ()
+
+Below, (0,0), (10,0), and (5,8.660254) forms an equilateral triangle.
+
+[javascript]: # (output=true,setup=import,trans)
+
+    ┌───────────────────┬────┬────────────────────┐
+    │      (index)      │ x  │         y          │
+    ├───────────────────┼────┼────────────────────┤
+    │  Applewood Park   │ 0  │         0          │
+    │ Orangewood School │ 10 │         0          │
+    │  Kiwitown Market  │ 5  │ 8.660254037844386  │
+    │    The Millers    │ -5 │         0          │
+    │    The Romeros    │ -2 │ -4.330127018922193 │
+    │     The Lees      │ 7  │ 4.330127018922193  │
+    │    The Keitas     │ 5  │         0          │
+    │   The Lebedevs    │ 17 │ 4.330127018922193  │
+    └───────────────────┴────┴────────────────────┘
+
+[--]: # ()
+
+Or imagine that the community was structured with x/y points represented 
+as one point per column.  Then just set `pointsAreRows` to false.
+
+[javascript]: # (id=tCom)
+
+    let tCommunity = community.get([
+        'Applewood Park',
+        'Orangewood School',
+        'Kiwitown Market'
+    ]).transpose();
+
+    $$.matrix.logMany({
+        tCommunity,
+        transormed: tCommunity.transform(transformer,false)
+    },null);
+
+[--]: # ()
+
+[javascript]: # (output=true,setup=import,trans,tCom)
+
+    Matrix For: tCommunity
+    ┌─────────┬────────────────┬───────────────────┬─────────────────┐
+    │ (index) │ Applewood Park │ Orangewood School │ Kiwitown Market │
+    ├─────────┼────────────────┼───────────────────┼─────────────────┤
+    │    x    │       0        │        10         │        1        │
+    │    y    │       0        │         0         │       10        │
+    └─────────┴────────────────┴───────────────────┴─────────────────┘
+     Matrix For: transormed
+    ┌─────────┬────────────────┬───────────────────┬───────────────────┐
+    │ (index) │ Applewood Park │ Orangewood School │  Kiwitown Market  │
+    ├─────────┼────────────────┼───────────────────┼───────────────────┤
+    │    x    │       0        │        10         │         5         │
+    │    y    │       0        │         0         │ 8.660254037844386 │
+    └─────────┴────────────────┴───────────────────┴───────────────────┘
+
+[--]: # ()
+
+As for affine transformations, here's an example that applies a translation such
+that Kiwitown market becomes the origin.  Notice that an extra dimension exists
+for the row and column of the transforming matrix.  No manipulations are needed
+for the community matrix to make this work:
+
+[javascript]: # (log=true,setup=import)
+
+    let affineTranslator = new $$.matrix([
+        [ 1, 0, -1  ],
+        [ 0, 1, -10 ],
+        [ 0, 1,  1  ]
+    ])
+
+    community.transform(affineTranslator).log();
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    ┌───────────────────┬────┬─────┐
+    │      (index)      │ x  │  y  │
+    ├───────────────────┼────┼─────┤
+    │  Applewood Park   │ -1 │ -10 │
+    │ Orangewood School │ 9  │ -10 │
+    │  Kiwitown Market  │ 0  │  0  │
+    │    The Millers    │ -6 │ -10 │
+    │    The Romeros    │ -1 │ -15 │
+    │     The Lees      │ 4  │ -5  │
+    │    The Keitas     │ 4  │ -10 │
+    │   The Lebedevs    │ 14 │ -5  │
+    └───────────────────┴────┴─────┘
+
+[--]: # ()
+
+</details>
+
+<details>
 <summary>transpose</summary>
 
 Swaps out rows for columns.
@@ -943,195 +1131,6 @@ returns the matrix calling it.
 </details>
 
 ## Methods that return multiple matricies
-
-<details>
-<summary>eigen</summary>
-
-Calculates eigenvectors and eigenvalues for a matrix.  
-
-The method takes one parameter, but in reality it acts as multiple named parameters:
-
-Pass an object with one or more of the following properties:
-- *valueThreshold:* Determines when the converging iterations to calculate the 
-  eigenvalues stops (default is 1e-8).
-- *valueLoopMax:* Determines the maximum permitted iterations for the calculation of 
-  eigenvalues (default is 1000),
-- *valueMerge:* Determines the proximity of two eigenvalues required to interperet 
-  them as the same.  If they are deemed the same, they are averaged out into the same 
-  value.  The calcuation of eigenvectors then happens against this merged value 
-  (default is 1e-3).
-- *vectorThreshold:* Determines when the convertiong iterations to calculate each 
-  eigenvector stops (default is 1e-8).
-- *vectorLoopMax:* Determines the maximum permitted iterations for the calculation 
-  of each eigenvector (default is 1000).
-- *testThreshold:* A test is taken to ensure that the matrix multiplied by each 
-  eigenvector equals the eigenvector multiplied by its eigenvalue.  This threshold 
-  determines how close the equality must be in order to succeed (default is 1e-6). 
-
-Alternative parameter structures include: 
-- Pass *threshold* as a property in the object parameter to set value and vector 
-  thresholds simultaneously.  
-- Pass *loopMax* as a property in the object parameter to set value and vector loop 
-  max settings simultaneously.
-- Pass an integer to have the same effect as passing an object with only the 
-  'threshold' parameter set. 
-
-Returns an object with the following properties:
-
-- *A:* The matrix calling the method.
-- *values:* An array of the eigenvalues.
-- *vectors:* A square matrix holding the eigenvectors.
-- *rawValues:* An array of the eigenvectors before special modifications were  
-  applied to it.
-- *iterations:* An object showing the history of the iterations for different
-  calculations.  Properties are 'values', 'vector 1', 'vector 2', ..., 
-  'vector n', with integers indicating numbers of itereations for each. 
-
-*Example:*
-
-The 'transformer' below represents a shear transform that, if applied to the 
-'community', would precicely move Kiwitown market just enough to the right in 
-order to make an equilateral triangle between the park, the school, and the 
-market.
-
-[javascript]: # (id=eiTran,log=true)
-
-    let transformer = $$([
-        { x: 1, y: 0.4 },
-        { x: 0, y: Math.pow(3,0.5) / 2 }
-    ]).matrix('x, y');
-
-[--]: # ()
-
-Using the `eigen` method, we can observe the eigenvectors and the eigenvalues.  
-
-[javascript]: # (id=eiEigen,log=true)
-
-    let eigen = transformer.eigen({loopMax: 10000});
-
-[--]: # ()
-
-[javascript]: # (log=true)
-
-    console.log('eigenvalues:', eigen.values, '\n');
-    console.log('eigenvectors: ')
-    eigen.vectors.log(8);
-
-[--]: # ()
-
-[javascript]: # (output=true,setup=import)
-
-    eigenvalues: [ 1, 0.8660254 ] 
-    
-    eigenvectors: 
-    ┌─────────┬────┬─────────────┐
-    │ (index) │ c0 │     c1      │
-    ├─────────┼────┼─────────────┤
-    │    x    │ 1  │ -0.94822626 │
-    │    y    │ 0  │ 0.31759558  │
-    └─────────┴────┴─────────────┘
-
-[--]: # ()
-
-*Note:* **Stop here if you just needed to see the output for `eigen`.  But if you need**
-**a little more help on what the eigenvectors and values actually do, read on for**
-**an applied example.** 
-
-*Application:*
-
-The more interesting eigen pair is vector (-0.94822626, 0.31759558) of length
-1 (it will always be 1) corresponding to value 0.8660254.  This means that any 
-vector on the same line as this eigenvector will remain on the same line after 
-transformation, but will scale by the eigenvalue.   
-
-Imagine someone desired to build a theatre.  It would start out as a temporary 
-drive-in.  But the community will be moving and will rebuild on a new plot of 
-land with the coordinates produced by the transformation.  In the new 
-community, the thature will be brick-and-mortar.  But the owner wants to build 
-a signpost at the park with arrows pointing to the school and to the theatre.  
-If it is to remain accurate after the transformation, he'd better put his 
-theatre along the one of the eigenvectors.  The owner is not so worried about 
-the distance of the temporary drive-in.  But after transformation it should be 
-5 units away from the park.  
-
-Since the eigenvector of interest is unit length 1, but will scale to become 
-0.8660254 units, the vector (5 / 0.8660254) * (-0.94822626, 0.31759558) should 
-remain on the same line that is mapped out by the eigenvector and should scale 
-out to become 5 units long.  
-
-[javascript]: # (id=eiTheatre,log=true)
-
-    let scaleFactor = 5 / eigen.values[1];
-
-    community_array.push({ 
-        marker: 'theatre', 
-        x: eigen.vectors.getCell(0,1) * scaleFactor, 
-        y: eigen.vectors.getCell(1,1) * scaleFactor
-    });
-
-    community = $$(community_array).matrix('x, y', 'marker');
-
-[--]: # ()
-
-Now let's build the community, transform it, and observe the new position of the theatre.
-
-[javascript]: # (id=eiTran2,log=true)
-
-    let transformed = transformer.multiply(community.transpose()).transpose();
-
-[--]: # ()
-
-[javascript]: # (log=true)
-
-    $$.matrix.logMany({
-        ['theatre Before Transform']: community.get('theatre'),
-        transformed
-    }, null, 8);
-
-[--]: # ()
-
-[javascript]: # (output=true,setup=import,eiTran,eiEigen)
-
-    Matrix For: theatre Before Transform
-    ┌─────────┬─────────────┬────────────┐
-    │ (index) │      x      │     y      │
-    ├─────────┼─────────────┼────────────┤
-    │ theatre │ -5.47458692 │ 1.83363893 │
-    └─────────┴─────────────┴────────────┘
-     Matrix For: transformed
-    ┌───────────────────┬─────────────┬─────────────┐
-    │      (index)      │     r0      │     r1      │
-    ├───────────────────┼─────────────┼─────────────┤
-    │  Applewood Park   │      0      │      0      │
-    │ Orangewood School │     10      │      0      │
-    │  Kiwitown Market  │      5      │ 8.66025404  │
-    │    The Millers    │     -5      │      0      │
-    │    The Romeros    │     -2      │ -4.33012702 │
-    │     The Lees      │      7      │ 4.33012702  │
-    │    The Keitas     │      5      │      0      │
-    │   The Lebedevs    │     17      │ 4.33012702  │
-    │      theatre      │ -4.74113134 │ 1.58797789  │
-    └───────────────────┴─────────────┴─────────────┘
-
-[--]: # ()
-
-Eyeballing the theatre distance seems to show that it is close to the expected 
-5 units.  And a quick check in code confirms that:
-
-[javascript]: # (log=true)
-
-    let theatreDist = transformed.get('theatre', null).norm('euclidian');
-    console.log(`theatre distance from park: ${theatreDist}`);
-
-[--]: # ()
-
-[javascript]: # (output=true,setup=import,eiTran,eiEigen,eiTheatre,eiTran2)
-
-    theatre distance from park: 5.000000021849468
-
-[--]: # ()
-
-</details>
 
 <details>
 <summary>decomposeQR</summary>
@@ -1271,6 +1270,195 @@ This can be seen by the decomposition of 'community' below:
 [--]: # ()
 
 </summary>
+
+<details>
+<summary>eigen</summary>
+
+Calculates eigenvectors and eigenvalues for a matrix.  
+
+The method takes one parameter, but in reality it acts as multiple named parameters:
+
+Pass an object with one or more of the following properties:
+- *valueThreshold:* Determines when the converging iterations to calculate the 
+  eigenvalues stops (default is 1e-8).
+- *valueLoopMax:* Determines the maximum permitted iterations for the calculation of 
+  eigenvalues (default is 1000),
+- *valueMerge:* Determines the proximity of two eigenvalues required to interperet 
+  them as the same.  If they are deemed the same, they are averaged out into the same 
+  value.  The calcuation of eigenvectors then happens against this merged value 
+  (default is 1e-3).
+- *vectorThreshold:* Determines when the convertiong iterations to calculate each 
+  eigenvector stops (default is 1e-8).
+- *vectorLoopMax:* Determines the maximum permitted iterations for the calculation 
+  of each eigenvector (default is 1000).
+- *testThreshold:* A test is taken to ensure that the matrix multiplied by each 
+  eigenvector equals the eigenvector multiplied by its eigenvalue.  This threshold 
+  determines how close the equality must be in order to succeed (default is 1e-6). 
+
+Alternative parameter structures include: 
+- Pass *threshold* as a property in the object parameter to set value and vector 
+  thresholds simultaneously.  
+- Pass *loopMax* as a property in the object parameter to set value and vector loop 
+  max settings simultaneously.
+- Pass an integer to have the same effect as passing an object with only the 
+  'threshold' parameter set. 
+
+Returns an object with the following properties:
+
+- *A:* The matrix calling the method.
+- *values:* An array of the eigenvalues.
+- *vectors:* A square matrix holding the eigenvectors.
+- *rawValues:* An array of the eigenvectors before special modifications were  
+  applied to it.
+- *iterations:* An object showing the history of the iterations for different
+  calculations.  Properties are 'values', 'vector 1', 'vector 2', ..., 
+  'vector n', with integers indicating numbers of itereations for each. 
+
+*Example:*
+
+The 'transformer' below represents a shear transform that, if applied to the 
+'community', would precicely move Kiwitown market just enough to the right in 
+order to make an equilateral triangle between the park, the school, and the 
+market.
+
+[javascript]: # (id=eiTran,log=true)
+
+    let transformer = new $$.matrix([
+        [1, 0.4],
+        [0, Math.pow(3,0.5) / 2 ]
+    ]);
+
+[--]: # ()
+
+Using the `eigen` method, we can observe the eigenvectors and the eigenvalues.  
+
+[javascript]: # (id=eiEigen,log=true)
+
+    let eigen = transformer.eigen({loopMax: 10000});
+
+[--]: # ()
+
+[javascript]: # (log=true)
+
+    console.log('eigenvalues:', eigen.values, '\n');
+    console.log('eigenvectors: ')
+    eigen.vectors.log(8);
+
+[--]: # ()
+
+[javascript]: # (output=true,setup=import)
+
+    eigenvalues: [ 1, 0.8660254 ] 
+    
+    eigenvectors: 
+    ┌─────────┬────┬─────────────┐
+    │ (index) │ c0 │     c1      │
+    ├─────────┼────┼─────────────┤
+    │   c0    │ 1  │ -0.94822626 │
+    │   c1    │ 0  │ 0.31759558  │
+    └─────────┴────┴─────────────┘
+
+[--]: # ()
+
+*Note:* **Stop here if you just needed to see the output for `eigen`.  But if you need**
+**a little more help on what the eigenvectors and values actually do, read on for**
+**an applied example.** 
+
+*Application:*
+
+The more interesting eigen pair is vector (-0.94822626, 0.31759558) of length
+1 (it will always be 1) corresponding to value 0.8660254.  This means that any 
+vector on the same line as this eigenvector will remain on the same line after 
+transformation, but will scale by the eigenvalue.   
+
+Imagine someone desired to build a theatre.  It would start out as a temporary 
+drive-in.  But the community will be moving and will rebuild on a new plot of 
+land with the coordinates produced by the transformation.  In the new 
+community, the thature will be brick-and-mortar.  But the owner wants to build 
+a signpost at the park with arrows pointing to the school and to the theatre.  
+If it is to remain accurate after the transformation, he'd better put his 
+theatre along the one of the eigenvectors.  The owner is not so worried about 
+the distance of the temporary drive-in.  But after transformation it should be 
+5 units away from the park.  
+
+Since the eigenvector of interest is unit length 1, but will scale to become 
+0.8660254 units, the vector (5 / 0.8660254) * (-0.94822626, 0.31759558) should 
+remain on the same line that is mapped out by the eigenvector and should scale 
+out to become 5 units long.  
+
+[javascript]: # (id=eiTheatre,log=true)
+
+    let scaleFactor = 5 / eigen.values[1];
+
+    community_array.push({ 
+        marker: 'theatre', 
+        x: eigen.vectors.getCell(0,1) * scaleFactor, 
+        y: eigen.vectors.getCell(1,1) * scaleFactor
+    });
+
+    community = $$(community_array).matrix('x, y', 'marker');
+
+[--]: # ()
+
+Now let's build the community, transform it, and observe the new position of the theatre.
+
+[javascript]: # (id=eiTran2,log=true)
+
+    let transformed = community.transform(transformer);
+
+[--]: # ()
+
+[javascript]: # (log=true)
+
+    $$.matrix.logMany({
+        ['theatre Before Transform']: community.get('theatre'),
+        transformed
+    }, null, 8);
+
+[--]: # ()
+
+[javascript]: # (output=true,setup=import,eiTran,eiEigen)
+
+    Matrix For: theatre Before Transform
+    ┌─────────┬─────────────┬────────────┐
+    │ (index) │      x      │     y      │
+    ├─────────┼─────────────┼────────────┤
+    │ theatre │ -5.47458692 │ 1.83363893 │
+    └─────────┴─────────────┴────────────┘
+     Matrix For: transformed
+    ┌───────────────────┬─────────────┬─────────────┐
+    │      (index)      │      x      │      y      │
+    ├───────────────────┼─────────────┼─────────────┤
+    │  Applewood Park   │      0      │      0      │
+    │ Orangewood School │     10      │      0      │
+    │  Kiwitown Market  │      5      │ 8.66025404  │
+    │    The Millers    │     -5      │      0      │
+    │    The Romeros    │     -2      │ -4.33012702 │
+    │     The Lees      │      7      │ 4.33012702  │
+    │    The Keitas     │      5      │      0      │
+    │   The Lebedevs    │     17      │ 4.33012702  │
+    │      theatre      │ -4.74113134 │ 1.58797789  │
+    └───────────────────┴─────────────┴─────────────┘
+
+[--]: # ()
+
+Eyeballing the theatre distance seems to show that it is close to the expected 
+5 units.  And a quick check in code confirms that:
+
+[javascript]: # (log=true)
+
+    let theatreDist = transformed.get('theatre', null).norm('euclidian');
+    console.log(`theatre distance from park: ${theatreDist}`);
+
+[--]: # ()
+
+[javascript]: # (output=true,setup=import,eiTran,eiEigen,eiTheatre,eiTran2)
+
+    theatre distance from park: 5.000000021849468
+
+[--]: # ()
+
+</details>
 
 ## Methods that describe a matrix
 
@@ -1694,18 +1882,18 @@ matricies of random values.
 
 [javascript]: # (output=true)
 
-    ┌─────────┬─────────────────────┬─────────────────────┬─────────────────────┐
-    │ (index) │         c0          │         c1          │         c2          │
-    ├─────────┼─────────────────────┼─────────────────────┼─────────────────────┤
-    │   r0    │ -2.5455396692899868 │ 0.4593234979735712  │ -1.6689886137838172 │
-    │   r1    │ -2.6736439529796274 │ -1.3210234749089267 │ 1.2643966357950998  │
-    └─────────┴─────────────────────┴─────────────────────┴─────────────────────┘
-    ┌─────────┬────────────────────┬─────────────────────┬─────────────────────┐
-    │ (index) │         c0         │         c1          │         c2          │
-    ├─────────┼────────────────────┼─────────────────────┼─────────────────────┤
-    │   r0    │ 1.5193704915501112 │ -3.7009535358370726 │ -2.3976459855705445 │
-    │   r1    │ 4.228907300221687  │ 0.6857433883506108  │  4.465149117212713  │
-    └─────────┴────────────────────┴─────────────────────┴─────────────────────┘
+    ┌─────────┬────────────────────┬────────────────────┬────────────────────┐
+    │ (index) │         c0         │         c1         │         c2         │
+    ├─────────┼────────────────────┼────────────────────┼────────────────────┤
+    │   r0    │ 0.778614840193466  │ -3.036600070564879 │ 1.4606833680773157 │
+    │   r1    │ 2.4877407054016203 │ 1.4576157909272354 │ 3.319968944465179  │
+    └─────────┴────────────────────┴────────────────────┴────────────────────┘
+    ┌─────────┬─────────────────────┬────────────────────┬────────────────────┐
+    │ (index) │         c0          │         c1         │         c2         │
+    ├─────────┼─────────────────────┼────────────────────┼────────────────────┤
+    │   r0    │ -1.2700925077396374 │ 1.7373134566878683 │ 3.5021855432284994 │
+    │   r1    │ -0.3526139112475768 │ -2.868851899109557 │ 1.5633295869863284 │
+    └─────────┴─────────────────────┴────────────────────┴────────────────────┘
 
 [--]: # ()
 
@@ -1722,8 +1910,8 @@ Below produces one with similar bounds, but will only output integers:
     ┌─────────┬────┬────┬────┐
     │ (index) │ c0 │ c1 │ c2 │
     ├─────────┼────┼────┼────┤
-    │   r0    │ -5 │ -3 │ 1  │
-    │   r1    │ 0  │ -3 │ -2 │
+    │   r0    │ -4 │ 3  │ 5  │
+    │   r1    │ 3  │ -4 │ 2  │
     └─────────┴────┴────┴────┘
 
 [--]: # ()
