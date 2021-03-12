@@ -1136,9 +1136,9 @@ returns the matrix calling it.
 <summary>decomposeQR</summary>
 
 Returns an object with the following properties:
-- *A*: The original matrix before decomposition
-- *Q*: An orthogonal matrix (e.g. vectors are mutually perpendicular)
-- *R*: An upper triangular matrix.
+- **A**: The original matrix before decomposition
+- **Q**: An orthogonal matrix (e.g. vectors are mutually perpendicular)
+- **R**: An upper triangular matrix.
 
 A is 'decomposed' into L and U.  So multiplying L * U will produce A.
 
@@ -1195,16 +1195,16 @@ because it only calculates the values and vectors for non-zero singular values.
 
 The following parameters are available:
 
-- *errorThreshold:* Determines when the converging iterations to calculate the 
+- **errorThreshold:** Determines when the converging iterations to calculate the 
   values stops (default is 1e-8).
-- *maxIterations:* Determines the maximum number of iterations to allow before
+- **maxIterations:** Determines the maximum number of iterations to allow before
   it is determined that a value will not converge (default is 1000).
 
 Returns an object with the following properties:
-- *A:* The original matrix before decomposition
-- *L:* A matrix with the 'left' singular vectors of A.
-- *D:* A diagonal matrix with the 'singular values' of A on the diagonal.
-- *R:* A matrix with the 'right' singular values of A.
+- **A:** The original matrix before decomposition
+- **L:** A matrix with the 'left' singular vectors of A.
+- **D:** A diagonal matrix with the 'singular values' of A on the diagonal.
+- **R:** A matrix with the 'right' singular values of A.
 - *iterations*: The number of iterations required to produce the calculation.
 
 This can be seen by the decomposition of 'community' below:
@@ -1279,42 +1279,42 @@ Calculates eigenvectors and eigenvalues for a matrix.
 The method takes one parameter, but in reality it acts as multiple named parameters:
 
 Pass an object with one or more of the following properties:
-- *valueThreshold:* Determines when the converging iterations to calculate the 
+- **valueThreshold:** Determines when the converging iterations to calculate the 
   eigenvalues stops (default is 1e-8).
-- *valueLoopMax:* Determines the maximum permitted iterations for the calculation of 
+- **valueLoopMax:** Determines the maximum permitted iterations for the calculation of 
   eigenvalues (default is 1000),
-- *valueMerge:* Determines the proximity of two eigenvalues required to interperet 
+- **valueMerge:** Determines the proximity of two eigenvalues required to interperet 
   them as the same.  If they are deemed the same, they are averaged out into the same 
   value.  The calcuation of eigenvectors then happens against this merged value 
   (default is 1e-3).
-- *vectorThreshold:* Determines when the convertiong iterations to calculate each 
+- **vectorThreshold:** Determines when the convertiong iterations to calculate each 
   eigenvector stops (default is 1e-8).
-- *vectorLoopMax:* Determines the maximum permitted iterations for the calculation 
+- **vectorLoopMax:** Determines the maximum permitted iterations for the calculation 
   of each eigenvector (default is 1000).
-- *testThreshold:* A test is taken to ensure that the matrix multiplied by each 
+- **testThreshold:** A test is taken to ensure that the matrix multiplied by each 
   eigenvector equals the eigenvector multiplied by its eigenvalue.  This threshold 
   determines how close the equality must be in order to succeed (default is 1e-6). 
 
 Alternative parameter structures include: 
-- Pass *threshold* as a property in the object parameter to set value and vector 
+- Pass **threshold** as a property in the object parameter to set value and vector 
   thresholds simultaneously.  
-- Pass *loopMax* as a property in the object parameter to set value and vector loop 
+- Pass **loopMax** as a property in the object parameter to set value and vector loop 
   max settings simultaneously.
 - Pass an integer to have the same effect as passing an object with only the 
   'threshold' parameter set. 
 
 Returns an object with the following properties:
 
-- *A:* The matrix calling the method.
-- *values:* An array of the eigenvalues.
-- *vectors:* A square matrix holding the eigenvectors.
-- *rawValues:* An array of the eigenvectors before special modifications were  
+- **A:** The matrix calling the method.
+- **values:** An array of the eigenvalues.
+- **vectors:** A square matrix holding the eigenvectors.
+- **rawValues:** An array of the eigenvectors before special modifications were  
   applied to it.
-- *iterations:* An object showing the history of the iterations for different
+- **iterations:** An object showing the history of the iterations for different
   calculations.  Properties are 'values', 'vector 1', 'vector 2', ..., 
   'vector n', with integers indicating numbers of itereations for each. 
 
-*Example:*
+**Example:**
 
 The 'transformer' below represents a shear transform that, if applied to the 
 'community', would precicely move Kiwitown market just enough to the right in 
@@ -1364,7 +1364,7 @@ Using the `eigen` method, we can observe the eigenvectors and the eigenvalues.
 **a little more help on what the eigenvectors and values actually do, read on for**
 **an applied example.** 
 
-*Application:*
+**Application:**
 
 The more interesting eigen pair is vector (-0.94822626, 0.31759558) of length
 1 (it will always be 1) corresponding to value 0.8660254.  This means that any 
