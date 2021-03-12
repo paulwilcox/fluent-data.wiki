@@ -1269,7 +1269,7 @@ This can be seen by the decomposition of 'community' below:
 
 [--]: # ()
 
-</summary>
+</details>
 
 <details>
 <summary>eigen</summary>
