@@ -1,8 +1,4 @@
-# ChangeMap: ChangeLog / RoadMap
-
-The dates indicate dates of publish, as opposed to exact dates of change.
-
-## 2021-05-02
+## Version 4 (2021-05-02)
 
 - Introduced this changemap
 - Serious changes and additions in the wiki.
