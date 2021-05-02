@@ -6,7 +6,8 @@ of javascript objects for which querying (SQL-like) operations are available.
 Below, the fluent-data library is loaded into the variable `$$` and three datasets are 
 constructed with array arguments.  These datasets are used by the examples in this page.  
 
-    ```javascript {id=import}
+[javascript]: # (id=import)
+
     let $$ = require('./dist/fluent-data.server.js');
     
     let students = $$([
@@ -29,7 +30,8 @@ constructed with array arguments.  These datasets are used by the examples in th
         { customerId: 'a', books: 5, time: 21.09, price: 401, rating: 54 },
         { customerId: 'b', books: 5, time: 23.77, price: 589, rating: 31 }
     ]);
-    ```
+
+[--]: # ()
 
 
 ## General Methods
@@ -51,7 +53,8 @@ The following parameters are available:
 Below is an example of `distinct` used without a parameter.  The number of
 records in the dataset are fewer because duplicates are removed.
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .map(p => ({
             customerId: p.customerId,
@@ -59,9 +62,11 @@ records in the dataset are fewer because duplicates are removed.
         }))
         .distinct()
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬───────┐
     │ customerId │ books │
     ├────────────┼───────┤
@@ -72,7 +77,8 @@ records in the dataset are fewer because duplicates are removed.
     │ a          │ 5     │
     │ b          │ 5     │
     └────────────┴───────┘
-    ```
+
+[--]: # ()
 
 And this is an example of distinct used with both the optional 
 `func` and `sorter` parameters.  Just as before, the number of 
@@ -85,23 +91,27 @@ survive.
 The sorter helps control which row is selected to represent 
 each distinct group. 
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .distinct(
             p => p.customerId, 
             p => [p.customerId, -p.rating]
         )
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬───────┬───────┬───────┬────────┐
     │ customerId │ books │ time  │ price │ rating │
     ├────────────┼───────┼───────┼───────┼────────┤
     │ b          │ 2     │ 14.88 │ 220   │ 88     │
     │ a          │ 1     │ 11.5  │ 80    │ 95     │
     └────────────┴───────┴───────┴───────┴────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -117,13 +127,16 @@ final result set, a false value will exclude the row.
 The example below filters the purchases dataset to only include purchases
 from customer 'a'.
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .filter(p => p.customerId == 'a')
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬───────┬───────┬───────┬────────┐
     │ customerId │ books │ time  │ price │ rating │
     ├────────────┼───────┼───────┼───────┼────────┤
@@ -132,7 +145,8 @@ from customer 'a'.
     │ a          │ 3     │ 13.75 │ 340   │ 90     │
     │ a          │ 5     │ 21.09 │ 401   │ 54     │
     └────────────┴───────┴───────┴───────┴────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -147,7 +161,8 @@ reshaped row as output.
 The example below shows a complex use of the `map` function that demonstrates many of its
 flexible features.   
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .map(p => ({
             ...p,                       // return all properties of 'p'
@@ -160,14 +175,16 @@ flexible features.
             )   
         }))
         .log(); 
-    ```
+
+[--]: # ()
 
 The use of the spread operator, the fact that repeated properties will return the value
 listed last, and the fact that `get()` will not output undefined properties; all combine to 
 result in a mapping that outputs all properties, but with 'time' renamed to 'speed', and 
 with 'rating' deleted, and with 'perBook' added.
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     ┌────────────┬───────┬───────┬───────┬─────────┐
     │ customerId │ books │ price │ speed │ perBook │
     ├────────────┼───────┼───────┼───────┼─────────┤
@@ -180,7 +197,8 @@ with 'rating' deleted, and with 'perBook' added.
     │ a          │ 5     │ 401   │ 21.09 │ 80.2    │
     │ b          │ 5     │ 589   │ 23.77 │ 117.8   │
     └────────────┴───────┴───────┴───────┴─────────┘
-    ```
+
+[--]: # ()
 
 These tactics aren't always warranted for small numbers of properties, but for more 
 complex rows, they can result in a syntax more pleasing than SQL. 
@@ -201,7 +219,8 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     let froCsv = 
         purchases
         .matrix('books, price, time', 'customerId')
@@ -211,9 +230,11 @@ Example:
         purchases
         .matrix(p => [p.books, p.price, p.time], p => p.customerId)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌───┬───────┬───────┬───────┐
     │   │ books │ price │ time  │
     ├───┼───────┼───────┼───────┤
@@ -238,7 +259,8 @@ Example:
     │ a │ 5  │ 401 │ 21.09 │
     │ b │ 5  │ 589 │ 23.77 │
     └───┴────┴─────┴───────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -262,7 +284,8 @@ Related resources:
 The example below groups purchaces by customer and then applies the `first`, `avg`, and 
 `cor` reducers.
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .group(p => p.customerId) 
         .reduce(({
@@ -272,25 +295,29 @@ The example below groups purchaces by customer and then applies the `first`, `av
             correlation: $$.cor(p => [p.time, p.rating])
         }))
         .log();
-    ```
+
+[--]: # ()
 
 This results in an ungrouped array with one row of aggregated results per customer.
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     ┌──────────┬────────────────────┬────────┬─────────────────────┐
     │ customer │ time               │ rating │ correlation         │
     ├──────────┼────────────────────┼────────┼─────────────────────┤
     │ a        │ 14.592500000000001 │ 82.75  │ -0.9918775896314932 │
     │ b        │ 18.36              │ 64.5   │ -0.9979566360005377 │
     └──────────┴────────────────────┴────────┴─────────────────────┘
-    ```
+
+[--]: # ()
 
 **Reducing ungrouped data:**
 
 The following example aggregates purchases.  This time, it does not first group by
 customer.  
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .reduce({
             time: $$.avg(p => p.time),
@@ -298,17 +325,20 @@ customer.
             correlation: $$.cor(p => [p.time, p.rating])
         })
         .log(); 
-    ```
+
+[--]: # ()
 
 The result becomes an object, as opposed to an array:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     {
       time: 16.47625,
       rating: 73.625,
       correlation: -0.9821574166144001
     }
-    ```
+
+[--]: # ()
 
 **Keeping the Group Level the Same:**
 
@@ -317,7 +347,8 @@ In general, one level of grouping is lost on each use of `reduce`.  If this is n
 
 The example below is the same as the last, except that it prevents ungrouping:
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .reduce({
             time: $$.avg(p => p.time),
@@ -325,17 +356,20 @@ The example below is the same as the last, except that it prevents ungrouping:
             correlation: $$.cor(p => [p.time, p.rating])
         }, false)
         .log(); 
-    ```
+
+[--]: # ()
 
 This time, the result is still a one-item array:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     ┌──────────┬────────┬─────────────────────┐
     │ time     │ rating │ correlation         │
     ├──────────┼────────┼─────────────────────┤
     │ 16.47625 │ 73.625 │ -0.9821574166144001 │
     └──────────┴────────┴─────────────────────┘
-    ```
+
+[--]: # ()
 
 **Reducing to Primitive Values:**
 
@@ -345,24 +379,29 @@ To do this, return a single reducer not wrapped in an object.
 
 The example below averages the speed property for all purchases.
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .reduce($$.avg(p => p.time))
         .log();
-    ```
+
+[--]: # ()
 
 The result is an integer:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     16.47625
-    ```
+
+[--]: # ()
 **Reduce Syntax Limitation:**
 
 Reduce will fail if the input function returns an object that does not have a reducer 
 as one of it's properties.  In the example below, either of the properties would cause 
 a failure.
 
-    ```javascript{log=false}
+[--]: # (log=false)
+
     purchases
         .reduce({
             speed: $$.avg(p => p.speed) + 10,
@@ -370,7 +409,8 @@ a failure.
         })
         .get(); 
     // This would fail
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -389,7 +429,8 @@ of ordering.  IF it returns a positive number, then 'b comes before a'.
 The example below sorts purchases the 'hard way'.  In other words, it uses the two-parameter
 syntax that returns an integer.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases.sort((p,p2) => 
         p.customerId > p2.customerId ? 1
         : p.customerId < p2.customerId ? -1  
@@ -398,9 +439,11 @@ syntax that returns an integer.
         : 0
     )
     .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬───────┬───────┬───────┬────────┐
     │ customerId │ books │ time  │ price │ rating │
     ├────────────┼───────┼───────┼───────┼────────┤
@@ -413,19 +456,23 @@ syntax that returns an integer.
     │ b          │ 4     │ 18.11 │ 330   │ 66     │
     │ b          │ 5     │ 23.77 │ 589   │ 31     │
     └────────────┴───────┴───────┴───────┴────────┘
-    ```
+
+[--]: # ()
 
 But because sort works with arrays, sorting in tiers based on the element positions, the
 is done.  The elements are first sorted by customer in ascending order, and secondarily 
 ordered by rating in descending order.  It is equivalent to the snippet above.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .sort(p => [p.customerId, -p.rating])
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬───────┬───────┬───────┬────────┐
     │ customerId │ books │ time  │ price │ rating │
     ├────────────┼───────┼───────┼───────┼────────┤
@@ -438,7 +485,8 @@ ordered by rating in descending order.  It is equivalent to the snippet above.
     │ b          │ 4     │ 18.11 │ 330   │ 66     │
     │ b          │ 5     │ 23.77 │ 589   │ 31     │
     └────────────┴───────┴───────┴───────┴────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -465,7 +513,8 @@ order to extend `dataset` and write your own method that can operate on grouped 
 This example extends `dataset` and uses `apply` in order to create a custom method
 that converts every row's value to it's type description.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     class myDataset extends $$.dataset {
 
         typeOfs () {
@@ -486,9 +535,11 @@ that converts every row's value to it's type description.
         .group(p => p.customerId)
         .typeOfs()
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────────────────────────────────────────────┐
     │ key: "b"                                           │
     │ ┌────────────┬────────┬────────┬────────┬────────┐ │
@@ -509,7 +560,8 @@ that converts every row's value to it's type description.
     │ │ string     │ number │ number │ number │ number │ │
     │ └────────────┴────────┴────────┴────────┴────────┘ │
     └────────────────────────────────────────────────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -530,7 +582,8 @@ stemming from 'rating'.  The mapped rows are then grouped by customerId and
 by the flag.  Finally, the rows in each group are filtered to output only rows
 with a rating greater than 50.
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .map(p => ({
             ...p,
@@ -539,9 +592,11 @@ with a rating greater than 50.
         .group(p => [p.customerId, p.flag])
         .filter(p => p.rating > 50)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────────────────────────────────────────────────┐
     │ key: ["b","okay"]                                      │
     │ ┌────────────┬───────┬───────┬───────┬────────┬──────┐ │
@@ -570,7 +625,8 @@ with a rating greater than 50.
     │ │  │                                                   │
     │ └──┘                                                   │
     └────────────────────────────────────────────────────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -588,15 +644,18 @@ output a naked object, provided that the original dataset only had one row.
 
 In the code below, purchases are grouped, then filtered, then ungrouped.  
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .group(p => p.customerId)
         .filter(p => p.rating >= 55)
         .ungroup()
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬───────┬───────┬───────┬────────┐
     │ customerId │ books │ time  │ price │ rating │
     ├────────────┼───────┼───────┼───────┼────────┤
@@ -607,7 +666,8 @@ In the code below, purchases are grouped, then filtered, then ungrouped.
     │ b          │ 2     │ 14.88 │ 220   │ 88     │
     │ b          │ 4     │ 18.11 │ 330   │ 66     │
     └────────────┴───────┴───────┴───────┴────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -634,19 +694,23 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students
         .exists(teachers, (s,t) => s.id == t.id)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬─────────┬─────────┬──────────┐
     │ id │ name    │ topic   │ bias     │
     ├────┼─────────┼─────────┼──────────┤
     │ b  │ Brielle │ Bentham │ buddhist │
     └────┴─────────┴─────────┴──────────┘
-    ```
+
+[--]: # ()
 </details>
 
 <details>
@@ -668,19 +732,23 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students
         .join(teachers, (s,t) => s.id == t.id)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬─────────┬───────────┬──────────┬─────────┐
     │ id │ name    │ topic     │ bias     │ school  │
     ├────┼─────────┼───────────┼──────────┼─────────┤
     │ b  │ Brielle │ bijection │ buddhist │ Berkley │
     └────┴─────────┴───────────┴──────────┴─────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -704,20 +772,24 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students
         .joinLeft(teachers, (s,t) => s.id == t.id)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬─────────┬───────────┬──────────┬─────────────┐
     │ id │ name    │ topic     │ bias     │ school      │
     ├────┼─────────┼───────────┼──────────┼─────────────┤
     │ a  │ Andrea  │ Abelard   │ analytic │ <undefined> │
     │ b  │ Brielle │ bijection │ buddhist │ Berkley     │
     └────┴─────────┴───────────┴──────────┴─────────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -741,20 +813,24 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students
         .joinRight(teachers, (s,t) => s.id == t.id)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬─────────┬───────────┬─────────────┬───────────┐
     │ id │ name    │ topic     │ bias        │ school    │
     ├────┼─────────┼───────────┼─────────────┼───────────┤
     │ b  │ Brielle │ bijection │ buddhist    │ Berkley   │
     │ c  │ Chloe   │ change    │ <undefined> │ Cambridge │
     └────┴─────────┴───────────┴─────────────┴───────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -777,13 +853,16 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students
         .joinFull(teachers, (s,t) => s.id == t.id)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬─────────┬───────────┬─────────────┬─────────────┐
     │ id │ name    │ topic     │ bias        │ school      │
     ├────┼─────────┼───────────┼─────────────┼─────────────┤
@@ -791,7 +870,8 @@ Example:
     │ b  │ Brielle │ bijection │ buddhist    │ Berkley     │
     │ c  │ Chloe   │ change    │ <undefined> │ Cambridge   │
     └────┴─────────┴───────────┴─────────────┴─────────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -841,7 +921,8 @@ the other, it will output the record regardless.  The purpose of the second merg
 effectively 'left join' people to purchases.  The final output is mapped in order to select a 
 subset of columns, simply for cleaner visualisation.  
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students  
         .merge(
             teachers,               
@@ -871,9 +952,11 @@ subset of columns, simply for cleaner visualisation.
             price: stp.price 
         }))
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌─────────┬─────────┬─────────────┬─────────────┬─────────────┐
     │ name    │ topic   │ books       │ price       │ school      │
     ├─────────┼─────────┼─────────────┼─────────────┼─────────────┤
@@ -887,7 +970,8 @@ subset of columns, simply for cleaner visualisation.
     │ Brielle │ Bentham │ 5           │ 589         │ <undefined> │
     │ Chloe   │ change  │ <undefined> │ <undefined> │ Cambridge   │
     └─────────┴─────────┴─────────────┴─────────────┴─────────────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -908,19 +992,23 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students
         .notExists(teachers, (s,t) => s.id == t.id)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬────────┬─────────┬──────────┐
     │ id │ name   │ topic   │ bias     │
     ├────┼────────┼─────────┼──────────┤
     │ a  │ Andrea │ Abelard │ analytic │
     └────┴────────┴─────────┴──────────┘
-    ```
+
+[--]: # ()
 </details>
 
 <details>
@@ -941,20 +1029,24 @@ Parameters:
 
 Example:
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     students
         .notExistsFull(teachers, (s,t) => s.id == t.id)
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬────────┬─────────┬─────────────┬─────────────┐
     │ id │ name   │ topic   │ bias        │ school      │
     ├────┼────────┼─────────┼─────────────┼─────────────┤
     │ a  │ Andrea │ Abelard │ analytic    │ <undefined> │
     │ c  │ Chloe  │ change  │ <undefined> │ Cambridge   │
     └────┴────────┴─────────┴─────────────┴─────────────┘
-    ```
+
+[--]: # ()
 </details>
 
 
@@ -976,7 +1068,8 @@ If omitted, the full results of the dataset will be returned.
 The example below converts numeric rating values to descriptive labels, then outputs the 
 state of data as an array.
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     let result = 
         purchases
         .get(p => ({
@@ -986,9 +1079,11 @@ state of data as an array.
         }));
 
     console.log(result);
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     [
       { customerId: 'b', rating: 73, flag: 'okay' },
       { customerId: 'a', rating: 95, flag: 'good' },
@@ -1000,7 +1095,8 @@ state of data as an array.
       { customerId: 'b', rating: 31, flag: 'bad' },
       key: 'null'
     ]
-    ```
+
+[--]: # ()
 </details>
 
 <details>
@@ -1022,7 +1118,8 @@ Parameters:
   all numbers in it).
 - **limit:** An integer (default = 50).  The maximum number of rows to be printed.   
 
-    ```javascript {log=true, setup=import}
+[javascript]: # (log=true,setup=import)
+
     purchases
         .log(null, 'pre-mapped')
         .map(p => ({
@@ -1032,9 +1129,11 @@ Parameters:
             flag: p.rating < 60 ? 'bad' : p.rating < 90 ? 'okay' : 'good'
         }))
         .log(null, 'post-mapped', row => $$.round(row, 0));
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     pre-mapped
     ┌────────────┬───────┬───────┬───────┬────────┐
     │ customerId │ books │ time  │ price │ rating │
@@ -1061,7 +1160,8 @@ Parameters:
     │ a          │ 21   │ 54     │ bad  │
     │ b          │ 24   │ 31     │ bad  │
     └────────────┴──────┴────────┴──────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -1083,16 +1183,19 @@ your code more stable.
 The example below manipulates customers and then converts it to JSON, with some 
 prettification. 
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     let json = 
         $$(students)
         .map(c => ({...c, initial: c.name.substring(0,1)}))
         .toJsonString(null, 4);
 
     console.log(json);
-    ```
 
-    ```javascript{output=true}
+[--]: # ()
+
+[--]: # (output=true)
+
     [
         {
             "id": "a",
@@ -1109,7 +1212,8 @@ prettification.
             "initial": "B"
         }
     ]
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -1123,7 +1227,8 @@ This method is designed to be used in tandem with `toJson`.
 This example takes a json string, instantiates a dataset with it, then manipulates 
 the data a bit.  
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     let json = `[
         {
             "id": "a",
@@ -1144,16 +1249,19 @@ the data a bit.
     $$.dataset.fromJson(json)
         .map(s => ({ ...s, initial: s.initial.toLowerCase() }))
         .log();
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────┬─────────┬─────────┬──────────┬─────────┐
     │ id │ name    │ topic   │ bias     │ initial │
     ├────┼─────────┼─────────┼──────────┼─────────┤
     │ a  │ Andrea  │ Abelard │ analytic │ a       │
     │ b  │ Brielle │ Bentham │ buddhist │ b       │
     └────┴─────────┴─────────┴──────────┴─────────┘
-    ```
+
+[--]: # ()
 
 However, keep in mind that you'll never really want to instantiate from a JSON 
 string directly.  Rather, you'll want to work with a string created from 
@@ -1215,5 +1323,7 @@ It can be posted to quite easily:
         });
 
 </details>
+
+
 
 

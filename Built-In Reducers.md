@@ -9,7 +9,8 @@ Below, the fluent-data library is loaded into the variable `$$` and a dataset is
 constructed with an array argument.  This datasets is used by the examples in 
 this page.  
 
-    ```javascript {id=import}
+[javascript]: # (id=import)
+
     let $$ = require('./dist/fluent-data.server.js');
 
     let purchases = $$([
@@ -22,7 +23,9 @@ this page.
         { customerId: 'a', books: 5, time: 21.09, price: 401, rating: 54 },
         { customerId: 'b', books: 5, time: 23.77, price: 589, rating: 31 }
     ]);
-    ```
+
+
+[--]: # ()
 
 ## Simple Reducers
 
@@ -31,7 +34,8 @@ this page.
 
 Gets an average of values.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .group(p => p.customerId)
         .reduce({
@@ -39,16 +43,20 @@ Gets an average of values.
             avg: $$.avg(p => p.price)
         })
         .log();
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬────────┐
     │ customerId │ avg    │
     ├────────────┼────────┤
     │ a          │ 242.75 │
     │ b          │ 424.75 │
     └────────────┴────────┘
-    ```
+
+[--]: # ()
 
 
 </details>
@@ -58,7 +66,8 @@ Gets an average of values.
 
 Gets the number of non-null instances of a set of values.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .group(p => p.customerId)
         .reduce({
@@ -66,16 +75,20 @@ Gets the number of non-null instances of a set of values.
             purchases: $$.count(p => p)
         })
         .log();
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬───────────┐
     │ customerId │ purchases │
     ├────────────┼───────────┤
     │ a          │ 4         │
     │ b          │ 4         │
     └────────────┴───────────┘
-    ```
+
+[--]: # ()
 
 <details>
 
@@ -84,20 +97,25 @@ Gets the number of non-null instances of a set of values.
 
 Gets the first occurring non-null value.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .sort(p => p.rating)
         .reduce({ 
             first: $$.first(p => p.customerId) 
         })
         .log();
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     {
       first: "b"
     }
-    ```
+
+[--]: # ()
 
 <details>
 
@@ -106,20 +124,25 @@ Gets the first occurring non-null value.
 
 Gets the last occurring non-null value.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .sort(p => p.rating)
         .reduce({ 
             last: $$.last(p => p.customerId) 
         })
         .log();
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     {
       last: "a"
     }
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -128,19 +151,24 @@ Gets the last occurring non-null value.
 
 Gets the Mean Absolute Deviation of a set of values.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .reduce({
             mad: $$.mad(p => p.time)
         })
         .log();
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     {
       mad: 3.43625
     }
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -149,7 +177,8 @@ Gets the Mean Absolute Deviation of a set of values.
 
 Gets a total of values.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .group(p => p.customerId)
         .reduce({
@@ -157,16 +186,20 @@ Gets a total of values.
             sum: $$.sum(p => p.books)
         })
         .log();
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     ┌────────────┬─────┐
     │ customerId │ sum │
     ├────────────┼─────┤
     │ a          │ 10  │
     │ b          │ 15  │
     └────────────┴─────┘
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -179,21 +212,26 @@ This reducer has a second boolean parameter `isSample`.  If set to 'true', then
 the sample standard deviation is returned.  If set to 'false', then the population
 standard deviation is returned.  The default is 'false'.  
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .reduce({
             popSTD: $$.std(p => p.time),
             sampleSTD: $$.std(p => p.time, true)
         })
         .log();
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     {
       popSTD: 4.057536005693604,
       sampleSTD: 4.337688447944201
     }
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -212,16 +250,20 @@ If no options are passed, `cor()` returns a scalar value representing the
 correlation.  If the tail option is set, then `cor()` returns a complex object
 giving not only the correlation but other information relating to it.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     purchases
         .reduce({
             cor: $$.cor(p => [p.books, p.time]),
             corDetails: $$.cor(p => [p.books, p.time], { tails: 2 })
         })
         .log();    
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     {
       cor: 0.9244665165964683,
       corDetails: {
@@ -232,7 +274,8 @@ giving not only the correlation but other information relating to it.
         t: 5.939390427820604
       }
     }
-    ```
+
+[--]: # ()
 
 </details>
 
@@ -245,7 +288,8 @@ names or a function expecting a dataset row and returning an array.
 Unlike `covMatrix()`, there is no `isSample` parameter becuase for a correlation the 
 population and sample calculations are equivalent. 
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     let results = 
         purchases
         .reduce({
@@ -254,27 +298,33 @@ population and sample calculations are equivalent.
         })
         .get();
         
-    $$.matrix.logMany(results, null, 8);
-    ```
+    let round8 = (row) => $$.round(row,8);
+    results.corMatrix.log(null, 'corMatrix', round8)
+    results.corMatrix2.log(null, 'corMatrix2', round8);
 
-    ```javascript {output=true}
-    Matrix For: corMatrix
-    ┌─────────┬────────────┬────────────┬────────────┐
-    │ (index) │   books    │   price    │    time    │
-    ├─────────┼────────────┼────────────┼────────────┤
-    │  books  │     1      │ 0.88703366 │ 0.92446652 │
-    │  price  │ 0.88703366 │     1      │ 0.80613464 │
-    │  time   │ 0.92446652 │ 0.80613464 │     1      │
-    └─────────┴────────────┴────────────┴────────────┘
-     Matrix For: corMatrix2
-    ┌─────────┬────────────┬────────────┬────────────┐
-    │ (index) │     c0     │     c1     │     c2     │
-    ├─────────┼────────────┼────────────┼────────────┤
-    │   c0    │     1      │ 0.88703366 │ 0.92446652 │
-    │   c1    │ 0.88703366 │     1      │ 0.80613464 │
-    │   c2    │ 0.92446652 │ 0.80613464 │     1      │
-    └─────────┴────────────┴────────────┴────────────┘
-    ```
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    corMatrix
+    ┌───────┬────────────┬────────────┬────────────┐
+    │       │ books      │ price      │ time       │
+    ├───────┼────────────┼────────────┼────────────┤
+    │ books │ 1          │ 0.88703366 │ 0.92446652 │
+    │ price │ 0.88703366 │ 1          │ 0.80613464 │
+    │ time  │ 0.92446652 │ 0.80613464 │ 1          │
+    └───────┴────────────┴────────────┴────────────┘
+    corMatrix2
+    ┌────┬────────────┬────────────┬────────────┐
+    │    │ c0         │ c1         │ c2         │
+    ├────┼────────────┼────────────┼────────────┤
+    │ c0 │ 1          │ 0.88703366 │ 0.92446652 │
+    │ c1 │ 0.88703366 │ 1          │ 0.80613464 │
+    │ c2 │ 0.92446652 │ 0.80613464 │ 1          │
+    └────┴────────────┴────────────┴────────────┘
+
+[--]: # ()
 
 </details>
 
@@ -287,36 +337,43 @@ names or a function expecting a dataset row and returning an array.
 The second optional boolean parameter, `isSample`, produces a sample covariance 
 matrix if set to true, and if false (default) produces a population matrix.
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     let results = 
         purchases
         .reduce({
             covMatrixPop: $$.covMatrix('books, price, time'),
-            corMatrixSam: $$.covMatrix(p => [p.books, p.price, p.time], true)
+            covMatrixSam: $$.covMatrix(p => [p.books, p.price, p.time], true)
         })
         .get();
         
-    $$.matrix.logMany(results, null, 8);
-    ```
+    let round8 = (row) => $$.round(row,8);
+    results.covMatrixPop.log(null, 'covMatrixPop', round8)
+    results.covMatrixSam.log(null, 'covMatrixSam', round8);
 
-    ```javascript {output=true}
-    Matrix For: covMatrixPop
-    ┌─────────┬────────────┬─────────────┬─────────────┐
-    │ (index) │   books    │    price    │    time     │
-    ├─────────┼────────────┼─────────────┼─────────────┤
-    │  books  │  2.359375  │  232.03125  │ 5.76171875  │
-    │  price  │ 232.03125  │ 29001.1875  │ 557.0290625 │
-    │  time   │ 5.76171875 │ 557.0290625 │ 16.46359844 │
-    └─────────┴────────────┴─────────────┴─────────────┘
-     Matrix For: corMatrixSam
-    ┌─────────┬──────────────┬────────────────┬──────────────┐
-    │ (index) │      c0      │       c1       │      c2      │
-    ├─────────┼──────────────┼────────────────┼──────────────┤
-    │   c0    │  2.69642857  │  265.17857143  │  6.58482143  │
-    │   c1    │ 265.17857143 │ 33144.21428571 │ 636.60464286 │
-    │   c2    │  6.58482143  │  636.60464286  │ 18.81554107  │
-    └─────────┴──────────────┴────────────────┴──────────────┘
-    ```
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    covMatrixPop
+    ┌───────┬────────────┬─────────────┬─────────────┐
+    │       │ books      │ price       │ time        │
+    ├───────┼────────────┼─────────────┼─────────────┤
+    │ books │ 2.359375   │ 232.03125   │ 5.76171875  │
+    │ price │ 232.03125  │ 29001.1875  │ 557.0290625 │
+    │ time  │ 5.76171875 │ 557.0290625 │ 16.46359844 │
+    └───────┴────────────┴─────────────┴─────────────┘
+    covMatrixSam
+    ┌────┬──────────────┬────────────────┬──────────────┐
+    │    │ c0           │ c1             │ c2           │
+    ├────┼──────────────┼────────────────┼──────────────┤
+    │ c0 │ 2.69642857   │ 265.17857143   │ 6.58482143   │
+    │ c1 │ 265.17857143 │ 33144.21428571 │ 636.60464286 │
+    │ c2 │ 6.58482143   │ 636.60464286   │ 18.81554107  │
+    └────┴──────────────┴────────────────┴──────────────┘
+
+[--]: # ()
 
 </details>
 
@@ -348,7 +405,8 @@ The options parameter recognizes the following properties:
 - **maxDigits:** integer, default = undefined.  If set, will ensure that any numbers
   in the result set are rounded to the specified number of digits. 
 
-    ```javascript {setup=import,log=true}
+[javascript]: # (setup=import,log=true)
+
     let regressions = 
         purchases
         .reduce({
@@ -363,9 +421,12 @@ The options parameter recognizes the following properties:
     console.log('model\r\n', regressions.main.model); 
     $$(regressions.main.coefficients).log(null, '\r\ncoefficients');
     regressions.main.data.log(null, '\r\ndata');
-    ```
 
-    ```javascript {output=true}
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
     model
      {
       rSquared: 0.9708,
@@ -398,9 +459,12 @@ The options parameter recognizes the following properties:
     │ a          │ 5     │ 21.09 │ 401   │ 54     │ 50.90066582113333 │ 54     │ 3.0993341788666697  │
     │ b          │ 5     │ 23.77 │ 589   │ 31     │ 34.62769513731175 │ 31     │ -3.627695137311747  │
     └────────────┴───────┴───────┴───────┴────────┴───────────────────┴────────┴─────────────────────┘
-    ```
+
+[--]: # ()
 
 *The breuchPagan properties represent tests of uniformity of variance.*
+
+
 
 
 

@@ -43,7 +43,8 @@ Click on the links below to see more information in each area:
 
 Consider the following arrays:
 
-    ```javascript {id=import}
+[javascript]: # (id=import)
+
     let customers = [
         { id: 1, name: 'Alice' },
         { id: 2, name: 'Benny' } 
@@ -61,11 +62,13 @@ Consider the following arrays:
         { customer: 1, speed: 2, rating: 94, storeId: 2 },
         { customer: 1, speed: 1, rating: 94, storeId: 2 }
     ];
-    ```
+
+[--]: # ()
 
 The following example converts the to dataset and uses many of the methods available.
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     let $$ = require('./dist/fluent-data.server.js');
 
     $$(purchases)
@@ -87,11 +90,13 @@ The following example converts the to dataset and uses many of the methods avail
         );
 
     // use 'get' as opposed to 'log' to assign to a variable
-    ```
+
+[--]: # ()
 
 This results in three rows for analysis:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     purchases:
     ┌──────────┬───────┬────────┬────────┬─────────────┐
     │ customer │ store │ speed  │ rating │ correlation │
@@ -100,13 +105,15 @@ This results in three rows for analysis:
     │ Alice    │ 1     │ 12.333 │ 60     │ -0.832      │
     │ Benny    │ 1     │ 8.333  │ 75.333 │ -0.985      │
     └──────────┴───────┴────────┴────────┴─────────────┘
-    ```
+
+[--]: # ()
 
 ## Matrix Example:
 
 Consider the following arrays, converted to matricies:
 
-    ```javascript {id=mxImport}
+[javascript]: # (id=mxImport)
+
     let $$ = require('./dist/fluent-data.server.js');
 
     let community = $$([
@@ -124,13 +131,15 @@ Consider the following arrays, converted to matricies:
         [ 1, 0.4 ],
         [ 0, Math.pow(3,0.5) / 2 ]
     ]);
-    ```
+
+[--]: # ()
 
 The following exmaple transforms the community data so that the new 
 positions of the park, school, and market form an equilateral triangle. 
 Then it analyzes the eigen properties of the transformer matrix.
 
-    ```javascript {log=true,setup=mxImport}
+[javascript]: # (log=true,setup=mxImport)
+
     let eigen = transformer.eigen();
     
     community
@@ -140,9 +149,11 @@ Then it analyzes the eigen properties of the transformer matrix.
     console.log('\nTransformer Eigenvalues:', eigen.values);
         
     eigen.vectors.log(null, '\nTransformer Eigenvectors:', row => $$.round(row,8)); 
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     Equilateralized Community:
     ┌───────────────────┬────┬─────────────┐
     │                   │ x  │ y           │
@@ -166,7 +177,8 @@ Then it analyzes the eigen properties of the transformer matrix.
     │ r0 │ 1  │ -0.94822626 │
     │ r1 │ 0  │ 0.31759558  │
     └────┴────┴─────────────┘
-    ```
+
+[--]: # ()
 
 <!--
 
@@ -201,6 +213,8 @@ in each group.  Fluent-data doses this automatically, with any level of grouping
 </details>
 
 -->
+
+
 
 
 

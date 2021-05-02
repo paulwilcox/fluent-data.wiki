@@ -14,7 +14,8 @@ structure to work with regardless of the original row structure.
 
 Syntactically, it will look something like this:
 
-    ```javascript {log=false}
+[javascript]: # (log=false)
+
     let customReducer = rowShaper => 
         data => {  
             let aggregation = someInitialValue; // probably a scalar but not always
@@ -24,7 +25,8 @@ Syntactically, it will look something like this:
             }
             return aggregation;
         }  
-    ```
+
+[--]: # ()
 
 <i>See the code for `cor` for an example of a reducer that can accept a second 
 parameter from the user.  In that case it permits the user to pass options.</i>
@@ -35,7 +37,8 @@ Below, the fluent-data library is loaded into the variable `$$` and a dataset is
 constructed with an array argument.  This datasets is used by the examples in 
 this page.  
 
-    ```javascript {id=import}
+[javascript]: # (id=import)
+
     let $$ = require('./dist/fluent-data.server.js');
 
     let purchases = $$([
@@ -48,13 +51,15 @@ this page.
         { customerId: 'a', books: 5, time: 21.09, price: 401, rating: 54 },
         { customerId: 'b', books: 5, time: 23.77, price: 589, rating: 31 }
     ]);
-    ```
+
+[--]: # ()
 
 ## Simple Custom Reducers
 
 The following is an example of a reducer that produces the sum of two columns:
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     let multiColSum = rowShaper => 
         data => {
             let s = 0;
@@ -70,20 +75,24 @@ The following is an example of a reducer that produces the sum of two columns:
             mcs: multiColSum(p => [p.time, p.rating])
         })
         .log(); 
-    ```
 
-    ```javascript {output=true}
+[--]: # ()
+
+[javascript]: # (output=true)
+
     {
       mcs: 720.8100000000001
     }
-    ```
+
+[--]: # ()
 
 
 ## Complex Custom Reducers (runEmulators)
 
 Often, the logic of a desired aggregation calls for use of existing aggregations.  For instance, an average requires the use of a sum and a count.  Below is an example of a more complex reducer that makes use of existing reducers.  
 
-    ```javascript {log=true,setup=import}
+[javascript]: # (log=true,setup=import)
+
     let multiColAvg = rowFunc =>
         data => {
 
@@ -101,15 +110,19 @@ Often, the logic of a desired aggregation calls for use of existing aggregations
             mca: multiColAvg(p => [p.time, p.rating])
         })
         .log(); 
-    ```
+
+[--]: # ()
 
 This produces:
 
-    ```javascript {output=true}
+[javascript]: # (output=true)
+
     {
       mca: 45.050625
     }
-    ```
+
+[--]: # ()
+
 
 
 
