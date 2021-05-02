@@ -206,7 +206,7 @@ complex rows, they can result in a syntax more pleasing than SQL.
 </details>
 
 <details>
-<summary>matrix<summary>
+<summary>matrix</summary>
 
 Converts a dataset to a matrix
 
