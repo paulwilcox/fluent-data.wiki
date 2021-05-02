@@ -631,7 +631,7 @@ with a rating greater than 50.
 </details>
 
 <details>
-<summary>ungroup</details>
+<summary>ungroup</summary>
 
 Rolls back the lowest level of grouping and flattens rows in sibling groups
 into one set of data.  
