@@ -1,7 +1,3 @@
-<style>
-    code, .code { font-family: ui-monospace, Consolas, monospace; }
-</style>
-
 ## Summary 
 
 This library allows you to work with data structured as a table or as a matrix and provides 
