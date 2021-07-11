@@ -1,3 +1,6 @@
+[Home](Home)
+<hr/>
+
 ## The future
 
 - fluent-data.dimReduce presently accepts default eigenvalue <= 1 rule.  I would
