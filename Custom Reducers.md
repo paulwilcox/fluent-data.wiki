@@ -1,3 +1,7 @@
+[Home](Home)<br/>
+[Dataset](Dataset)
+<hr/>
+
 To build a custom reducer, create a function that, accepts a 'rowShaper' 
 function as its first or only parameter, and returns an 'aggregating' 
 function as it's output.  

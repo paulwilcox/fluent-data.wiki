@@ -1,4 +1,6 @@
-To learn about reducers in general, visit the reduce section of [Dataset](Dataset);
+[Home](Home)<br/>
+[Dataset](Dataset)
+<hr/>
 
 Every reducer has a 'rowShaper' function as it's first parameter.  Some reducers
 have this as the only parameter, others have additional parameters.
@@ -24,7 +26,6 @@ this page.
         { customerId: 'b', books: 5, time: 23.77, price: 589, rating: 31 }
     ]);
 
-
 [--]: # ()
 
 ## Simple Reducers
@@ -43,7 +44,6 @@ Gets an average of values.
             avg: $$.avg(p => p.price)
         })
         .log();
-
 
 [--]: # ()
 
@@ -76,7 +76,6 @@ Gets the number of non-null instances of a set of values.
         })
         .log();
 
-
 [--]: # ()
 
 [javascript]: # (output=true)
@@ -90,7 +89,7 @@ Gets the number of non-null instances of a set of values.
 
 [--]: # ()
 
-<details>
+</details>
 
 <details>
 <summary>first</summary>
@@ -106,7 +105,6 @@ Gets the first occurring non-null value.
         })
         .log();
 
-
 [--]: # ()
 
 [javascript]: # (output=true)
@@ -117,7 +115,7 @@ Gets the first occurring non-null value.
 
 [--]: # ()
 
-<details>
+</details>
 
 <details>
 <summary>last</summary>
@@ -132,7 +130,6 @@ Gets the last occurring non-null value.
             last: $$.last(p => p.customerId) 
         })
         .log();
-
 
 [--]: # ()
 
@@ -158,7 +155,6 @@ Gets the Mean Absolute Deviation of a set of values.
             mad: $$.mad(p => p.time)
         })
         .log();
-
 
 [--]: # ()
 
@@ -186,7 +182,6 @@ Gets a total of values.
             sum: $$.sum(p => p.books)
         })
         .log();
-
 
 [--]: # ()
 
@@ -220,7 +215,6 @@ standard deviation is returned.  The default is 'false'.
             sampleSTD: $$.std(p => p.time, true)
         })
         .log();
-
 
 [--]: # ()
 
@@ -258,7 +252,6 @@ giving not only the correlation but other information relating to it.
             corDetails: $$.cor(p => [p.books, p.time], { tails: 2 })
         })
         .log();    
-
 
 [--]: # ()
 
@@ -298,10 +291,8 @@ population and sample calculations are equivalent.
         })
         .get();
         
-    let round8 = (row) => $$.round(row,8);
-    results.corMatrix.log(null, 'corMatrix', round8)
-    results.corMatrix2.log(null, 'corMatrix2', round8);
-
+    results.corMatrix.log(null, 'corMatrix', 1e-8)
+    results.corMatrix2.log(null, 'corMatrix2', 1e-8);
 
 [--]: # ()
 
@@ -347,10 +338,8 @@ matrix if set to true, and if false (default) produces a population matrix.
         })
         .get();
         
-    let round8 = (row) => $$.round(row,8);
-    results.covMatrixPop.log(null, 'covMatrixPop', round8)
-    results.covMatrixSam.log(null, 'covMatrixSam', round8);
-
+    results.covMatrixPop.log(null, 'covMatrixPop', 1e-8)
+    results.covMatrixSam.log(null, 'covMatrixSam', 1e-8);
 
 [--]: # ()
 
@@ -378,91 +367,123 @@ matrix if set to true, and if false (default) produces a population matrix.
 </details>
 
 <details>
-<summary>regress</summary>
+<summary>dimReduce</summary>
 
-Returns an analysis of multivariate regression between variables.
+This method uses the same logic as `dataset.dimReduce`, except that it operates as a 
+reducer inside of the `reduce` method.  This allows `dimReduce` to operate 
+simultaneously alongside other reducers.
 
-`regress()` has the following parameters:
+This is the example provided in the wiki for `dataset.dimReduce`:
 
-- **ivSelector:** Determines which columns are the independent variables.  Can be a 
-  comma-separated string of property names, or a function that returns an object with 
-  properties having numeric values.
-- **dvSelector:** Determines which column is the dependent variable.  Can be the name
-  of the column or a function that returns and object with exactly one property having
-  a numeric value. 
-- **options:** An object with properties that configure the analysis and output.
+[javascript]: # (log=false)
 
-The options parameter recognizes the following properties:
-
-- **estimates:** boolean, default = true.  If true, the 'data' property returned in 
-  the output will include actual, estimated, and residual values when applying the 
-  regression model to each row.
-- **ci:** number, default = undefined.  This parameter, if set, should be the quantile
-  desired for the confidence interval around each regression coefficient.  It will return
-  a two-item array representing the lower and upper bounds, respectively.  If not set,
-  then the `ci` property for each coefficient will instead be a function that expects
-  a quantile as input and will output such an array.
-- **maxDigits:** integer, default = undefined.  If set, will ensure that any numbers
-  in the result set are rounded to the specified number of digits. 
-
-[javascript]: # (setup=import,log=true)
-
-    let regressions = 
-        purchases
-        .reduce({
-            main: $$.regress('books, time', 'rating', {ci: 0.95, maxDigits: 4}),
-            alt: $$.regress(
-                p => ({ b: p.books, t: p.time }), 
-                p => ({ r: p.rating })
-            )
-        })
-        .get();
-
-    console.log('model\r\n', regressions.main.model); 
-    $$(regressions.main.coefficients).log(null, '\r\ncoefficients');
-    regressions.main.data.log(null, '\r\ndata');
-
+    purchases.dimReduce(
+        'books, time, price, rating', 
+        { minEigenVal: 0.25 } // just for the sake of presenting more than one
+    )
+    .log(null, null, 1e-4);
 
 [--]: # ()
 
-[javascript]: # (output=true)
+This is how to get the same result from `fluentData.dimReduce`:
 
-    model
-     {
-      rSquared: 0.9708,
-      rSquaredAdj: 0.9591,
-      F: 83.1785,
-      pVal: 0.0001,
-      breuchPagan: 2.1264,
-      breuchPaganPval: 0.3454
-    }
-    
-    coefficients
-    ┌───────────┬──────────┬────────┬─────────┬────┬────────┬───────────────────┐
-    │ name      │ value    │ stdErr │ t       │ df │ pVal   │ ci                │
-    ├───────────┼──────────┼────────┼─────────┼────┼────────┼───────────────────┤
-    │ intercept │ 164.8516 │ 9.8694 │ 16.7032 │ 5  │ 0.001  │ 139.4814,190.2217 │
-    │ books     │ 2.8215   │ 2.7401 │ 1.0297  │ 5  │ 0.4834 │ -4.222,9.8651     │
-    │ time      │ -6.072   │ 1.0373 │ -5.8538 │ 5  │ 0.0201 │ -8.7384,-3.4056   │
-    └───────────┴──────────┴────────┴─────────┴────┴────────┴───────────────────┘
-    
-    data
-    ┌────────────┬───────┬───────┬───────┬────────┬───────────────────┬────────┬─────────────────────┐
-    │ customerId │ books │ time  │ price │ rating │ estimate          │ actual │ residual            │
-    ├────────────┼───────┼───────┼───────┼────────┼───────────────────┼────────┼─────────────────────┤
-    │ b          │ 4     │ 16.68 │ 560   │ 73     │ 74.8566704875474  │ 73     │ -1.8566704875474045 │
-    │ a          │ 1     │ 11.5  │ 80    │ 95     │ 97.84505239545994 │ 95     │ -2.8450523954599447 │
-    │ a          │ 1     │ 12.03 │ 150   │ 92     │ 94.62689028261464 │ 92     │ -2.6268902826146387 │
-    │ b          │ 2     │ 14.88 │ 220   │ 88     │ 80.14321183514146 │ 88     │ 7.856788164858543   │
-    │ a          │ 3     │ 13.75 │ 340   │ 90     │ 89.82610925394063 │ 90     │ 0.17389074605937083 │
-    │ b          │ 4     │ 18.11 │ 330   │ 66     │ 66.17370478685157 │ 66     │ -0.1737047868515731 │
-    │ a          │ 5     │ 21.09 │ 401   │ 54     │ 50.90066582113333 │ 54     │ 3.0993341788666697  │
-    │ b          │ 5     │ 23.77 │ 589   │ 31     │ 34.62769513731175 │ 31     │ -3.627695137311747  │
-    └────────────┴───────┴───────┴───────┴────────┴───────────────────┴────────┴─────────────────────┘
+[javascript]: # (log=false)
+
+    purchases.reduce({
+        dimReduced: $$.dimReduce(
+            'books, time, price, rating', 
+            { minEigenVal: 0.25 } // just for the sake of presenting more than one
+        ),
+        otherLogic: $$.first(p => p.price)
+    })
+    .get()
+    .dimReduced
+    .log(null, null, 1e-4);
+
+[--]: # ()
+
+</details>
+
+<details>
+<summary>regress</summary>
+
+This method uses the same logic as `dataset.regress`, except that it operates as a 
+reducer inside of the `reduce` method.  This allows `regress` to operate 
+simultaneously alongside other reducers.
+
+This is the example provided in the wiki for `dataset.regress` (except that the 
+output is logged right away, instead of passed to a variable):
+
+[javascript]: # (log=false)
+
+    purchases.regress(
+        'books, time', 
+        'rating', 
+        {ci: 0.95, maxDigits: 4, attachData: true }
+    )
+    .log(null, null, 1e-6);
+
+[--]: # ()
+
+This is how to get the same result from `fluentData.regress`:
+
+[javascript]: # (log=false)
+
+    purchases.reduce({
+        regressed: $$.regress(
+            'books, time', 
+            'rating', 
+            {ci: 0.95, maxDigits: 4, attachData: true }
+        ),
+        otherLogic: $$.first(p => p.time)
+    })
+    .get()
+    .regressed
+    .log(null, null, 1e-6);
 
 [--]: # ()
 
 *The breuchPagan properties represent tests of uniformity of variance.*
+
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

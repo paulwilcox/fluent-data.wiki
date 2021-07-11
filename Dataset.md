@@ -1,3 +1,6 @@
+[Home](Home)
+<hr/>
+
 A `dataset` is a structure of values in tabular format ultimately represented by an array of 
 of javascript objects for which querying (SQL-like) operations are available.
 
@@ -32,6 +35,88 @@ constructed with array arguments.  These datasets are used by the examples in th
     ]);
 
 [--]: # ()
+
+## Construction
+
+<details>
+<summary>using fluent-data</summary>
+
+A dataset will be produced by executing fluent-data as a function.  
+
+Parameters:
+
+- data: An iterable object (such as an array) having complex objects as properties.
+
+Example:
+
+The example below creates a dataset by executing the `fluent-data` function.  It 
+utilizes the `log` method defined on datasets.
+
+[javascript]: # (log=true,setup=import)
+
+    $$(purchases).log(null, '$$(purchases):');
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    $$(purchases):
+    ┌────────────┬───────┬───────┬───────┬────────┐
+    │ customerId │ books │ time  │ price │ rating │
+    ├────────────┼───────┼───────┼───────┼────────┤
+    │ b          │ 4     │ 16.68 │ 560   │ 73     │
+    │ a          │ 1     │ 11.5  │ 80    │ 95     │
+    │ a          │ 1     │ 12.03 │ 150   │ 92     │
+    │ b          │ 2     │ 14.88 │ 220   │ 88     │
+    │ a          │ 3     │ 13.75 │ 340   │ 90     │
+    │ b          │ 4     │ 18.11 │ 330   │ 66     │
+    │ a          │ 5     │ 21.09 │ 401   │ 54     │
+    │ b          │ 5     │ 23.77 │ 589   │ 31     │
+    └────────────┴───────┴───────┴───────┴────────┘
+
+[--]: # ()
+
+</details>
+
+<details>
+<summary>using fluent-data.dataset</summary>
+
+A dataset will be produced by referencing `fluent-data.dataset`.  
+
+Parameters:
+
+- data: An iterable object (such as an array) having complex objects as properties.
+
+Example:
+
+The example below creates a dataset by referencing `fluent-data.dataset`.  It 
+utilizes the `log` method defined on datasets.
+
+[javascript]: # (log=true,setup=import)
+
+    new $$.dataset(purchases).log(null, '$$.dataset(purchases):');
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    $$.dataset(purchases):
+    ┌────────────┬───────┬───────┬───────┬────────┐
+    │ customerId │ books │ time  │ price │ rating │
+    ├────────────┼───────┼───────┼───────┼────────┤
+    │ b          │ 4     │ 16.68 │ 560   │ 73     │
+    │ a          │ 1     │ 11.5  │ 80    │ 95     │
+    │ a          │ 1     │ 12.03 │ 150   │ 92     │
+    │ b          │ 2     │ 14.88 │ 220   │ 88     │
+    │ a          │ 3     │ 13.75 │ 340   │ 90     │
+    │ b          │ 4     │ 18.11 │ 330   │ 66     │
+    │ a          │ 5     │ 21.09 │ 401   │ 54     │
+    │ b          │ 5     │ 23.77 │ 589   │ 31     │
+    └────────────┴───────┴───────┴───────┴────────┘
+
+[--]: # ()
+
+</details>
 
 
 ## General Methods
@@ -165,13 +250,13 @@ flexible features.
 
     purchases
         .map(p => ({
-            ...p,                       // return all properties of 'p'
-            speed: p.time,              // but also add a 'speed' property that copies 'time'
-            time: undefined,            // and then delete 'time' [.get() will omit undefined props] 
-            rating: undefined,          // and delete 'rating',
-            perBook: $$.round(          // and create a new property
+            ...p,                  // return all properties of 'p'
+            speed: p.time,         // but also add a 'speed' property that copies 'time'
+            time: undefined,       // then delete 'time' [.get() will omit undefined props] 
+            rating: undefined,     // and delete 'rating',
+            perBook: $$.round(     // and create a new property
                 p.price / p.books, 
-                2
+                1e-2
             )   
         }))
         .log(); 
@@ -259,156 +344,6 @@ Example:
     │ a │ 5  │ 401 │ 21.09 │
     │ b │ 5  │ 589 │ 23.77 │
     └───┴────┴─────┴───────┘
-
-[--]: # ()
-
-</details>
-
-<details>
-<summary>reduce</summary>
-
-`reduce` accumulates dataset rows to return an aggregated result. It expects an object
-as a parameter.  This object should have properties with reducers as values.
-
-A `reducer` is an aggregating function.  Examples are `first()`, `avg()`, and `cor()`.
-All reducers expect a one-parameter lambda function.  The parameter represents a
-dataset row.  The output depends on the particular reducer, but for the simplest it is
-just a scalar value. 
-
-Related resources: 
-- For a list of built-in reducers, see [Built-In Reducers](Built-In-Reducers).
-- For a guide on how to build custom reducers, see [Custom Reducers](Custom-Reducers).
-
-**Reducing grouped data:**
-
-The example below groups purchaces by customer and then applies the `first`, `avg`, and 
-`cor` reducers.
-
-[javascript]: # (log=true,setup=import)
-
-    purchases
-        .group(p => p.customerId) 
-        .reduce(({
-            customer: $$.first(p => p.customerId), 
-            time: $$.avg(p => p.time),
-            rating: $$.avg(p => p.rating),
-            correlation: $$.cor(p => [p.time, p.rating])
-        }))
-        .log();
-
-[--]: # ()
-
-This results in an ungrouped array with one row of aggregated results per customer.
-
-[javascript]: # (output=true)
-
-    ┌──────────┬────────────────────┬────────┬─────────────────────┐
-    │ customer │ time               │ rating │ correlation         │
-    ├──────────┼────────────────────┼────────┼─────────────────────┤
-    │ a        │ 14.592500000000001 │ 82.75  │ -0.9918775896314932 │
-    │ b        │ 18.36              │ 64.5   │ -0.9979566360005377 │
-    └──────────┴────────────────────┴────────┴─────────────────────┘
-
-[--]: # ()
-
-**Reducing ungrouped data:**
-
-The following example aggregates purchases.  This time, it does not first group by
-customer.  
-
-[javascript]: # (log=true,setup=import)
-
-    purchases
-        .reduce({
-            time: $$.avg(p => p.time),
-            rating: $$.avg(p => p.rating),
-            correlation: $$.cor(p => [p.time, p.rating])
-        })
-        .log(); 
-
-[--]: # ()
-
-The result becomes an object, as opposed to an array:
-
-[javascript]: # (output=true)
-
-    {
-      time: 16.47625,
-      rating: 73.625,
-      correlation: -0.9821574166144001
-    }
-
-[--]: # ()
-
-**Keeping the Group Level the Same:**
-
-In general, one level of grouping is lost on each use of `reduce`.  If this is not desired, 
-`reduce` has a second parameter: `ungroup`.  This defaults to true, but can be set to false.
-
-The example below is the same as the last, except that it prevents ungrouping:
-
-[javascript]: # (log=true,setup=import)
-
-    purchases
-        .reduce({
-            time: $$.avg(p => p.time),
-            rating: $$.avg(p => p.rating),
-            correlation: $$.cor(p => [p.time, p.rating])
-        }, false)
-        .log(); 
-
-[--]: # ()
-
-This time, the result is still a one-item array:
-
-[javascript]: # (output=true)
-
-    ┌──────────┬────────┬─────────────────────┐
-    │ time     │ rating │ correlation         │
-    ├──────────┼────────┼─────────────────────┤
-    │ 16.47625 │ 73.625 │ -0.9821574166144001 │
-    └──────────┴────────┴─────────────────────┘
-
-[--]: # ()
-
-**Reducing to Primitive Values:**
-
-The return value of a reduction need not be a dataset of objects having properties.  
-It can instead return a dataset of primitive values, or a single primitive value.  
-To do this, return a single reducer not wrapped in an object.
-
-The example below averages the speed property for all purchases.
-
-[javascript]: # (log=true,setup=import)
-
-    purchases
-        .reduce($$.avg(p => p.time))
-        .log();
-
-[--]: # ()
-
-The result is an integer:
-
-[javascript]: # (output=true)
-
-    16.47625
-
-[--]: # ()
-**Reduce Syntax Limitation:**
-
-Reduce will fail if the input function returns an object that does not have a reducer 
-as one of it's properties.  In the example below, either of the properties would cause 
-a failure.
-
-[--]: # (log=false)
-
-    purchases
-        .reduce({
-            speed: $$.avg(p => p.speed) + 10,
-            rating: $$.sum(p => p.rating) / $$.count(p.rating)
-        })
-        .get(); 
-    // This would fail
 
 [--]: # ()
 
@@ -782,12 +717,12 @@ Example:
 
 [javascript]: # (output=true)
 
-    ┌────┬─────────┬───────────┬──────────┬─────────────┐
-    │ id │ name    │ topic     │ bias     │ school      │
-    ├────┼─────────┼───────────┼──────────┼─────────────┤
-    │ a  │ Andrea  │ Abelard   │ analytic │ <undefined> │
-    │ b  │ Brielle │ bijection │ buddhist │ Berkley     │
-    └────┴─────────┴───────────┴──────────┴─────────────┘
+    ┌────┬─────────┬───────────┬──────────┬─────────┐
+    │ id │ name    │ topic     │ bias     │ school  │
+    ├────┼─────────┼───────────┼──────────┼─────────┤
+    │ a  │ Andrea  │ Abelard   │ analytic │         │
+    │ b  │ Brielle │ bijection │ buddhist │ Berkley │
+    └────┴─────────┴───────────┴──────────┴─────────┘
 
 [--]: # ()
 
@@ -823,12 +758,12 @@ Example:
 
 [javascript]: # (output=true)
 
-    ┌────┬─────────┬───────────┬─────────────┬───────────┐
-    │ id │ name    │ topic     │ bias        │ school    │
-    ├────┼─────────┼───────────┼─────────────┼───────────┤
-    │ b  │ Brielle │ bijection │ buddhist    │ Berkley   │
-    │ c  │ Chloe   │ change    │ <undefined> │ Cambridge │
-    └────┴─────────┴───────────┴─────────────┴───────────┘
+    ┌────┬─────────┬───────────┬──────────┬───────────┐
+    │ id │ name    │ topic     │ bias     │ school    │
+    ├────┼─────────┼───────────┼──────────┼───────────┤
+    │ b  │ Brielle │ bijection │ buddhist │ Berkley   │
+    │ c  │ Chloe   │ change    │          │ Cambridge │
+    └────┴─────────┴───────────┴──────────┴───────────┘
 
 [--]: # ()
 
@@ -863,13 +798,13 @@ Example:
 
 [javascript]: # (output=true)
 
-    ┌────┬─────────┬───────────┬─────────────┬─────────────┐
-    │ id │ name    │ topic     │ bias        │ school      │
-    ├────┼─────────┼───────────┼─────────────┼─────────────┤
-    │ a  │ Andrea  │ Abelard   │ analytic    │ <undefined> │
-    │ b  │ Brielle │ bijection │ buddhist    │ Berkley     │
-    │ c  │ Chloe   │ change    │ <undefined> │ Cambridge   │
-    └────┴─────────┴───────────┴─────────────┴─────────────┘
+    ┌────┬─────────┬───────────┬──────────┬───────────┐
+    │ id │ name    │ topic     │ bias     │ school    │
+    ├────┼─────────┼───────────┼──────────┼───────────┤
+    │ a  │ Andrea  │ Abelard   │ analytic │           │
+    │ b  │ Brielle │ bijection │ buddhist │ Berkley   │
+    │ c  │ Chloe   │ change    │          │ Cambridge │
+    └────┴─────────┴───────────┴──────────┴───────────┘
 
 [--]: # ()
 
@@ -957,19 +892,19 @@ subset of columns, simply for cleaner visualisation.
 
 [javascript]: # (output=true)
 
-    ┌─────────┬─────────┬─────────────┬─────────────┬─────────────┐
-    │ name    │ topic   │ books       │ price       │ school      │
-    ├─────────┼─────────┼─────────────┼─────────────┼─────────────┤
-    │ Andrea  │ Abelard │ 1           │ 80          │ <undefined> │
-    │ Andrea  │ Abelard │ 1           │ 150         │ <undefined> │
-    │ Andrea  │ Abelard │ 3           │ 340         │ <undefined> │
-    │ Andrea  │ Abelard │ 5           │ 401         │ <undefined> │
-    │ Brielle │ Bentham │ 4           │ 560         │ <undefined> │
-    │ Brielle │ Bentham │ 2           │ 220         │ <undefined> │
-    │ Brielle │ Bentham │ 4           │ 330         │ <undefined> │
-    │ Brielle │ Bentham │ 5           │ 589         │ <undefined> │
-    │ Chloe   │ change  │ <undefined> │ <undefined> │ Cambridge   │
-    └─────────┴─────────┴─────────────┴─────────────┴─────────────┘
+    ┌─────────┬─────────┬───────┬───────┬───────────┐
+    │ name    │ topic   │ books │ price │ school    │
+    ├─────────┼─────────┼───────┼───────┼───────────┤
+    │ Andrea  │ Abelard │ 1     │ 80    │           │
+    │ Andrea  │ Abelard │ 1     │ 150   │           │
+    │ Andrea  │ Abelard │ 3     │ 340   │           │
+    │ Andrea  │ Abelard │ 5     │ 401   │           │
+    │ Brielle │ Bentham │ 4     │ 560   │           │
+    │ Brielle │ Bentham │ 2     │ 220   │           │
+    │ Brielle │ Bentham │ 4     │ 330   │           │
+    │ Brielle │ Bentham │ 5     │ 589   │           │
+    │ Chloe   │ change  │       │       │ Cambridge │
+    └─────────┴─────────┴───────┴───────┴───────────┘
 
 [--]: # ()
 
@@ -1039,14 +974,537 @@ Example:
 
 [javascript]: # (output=true)
 
-    ┌────┬────────┬─────────┬─────────────┬─────────────┐
-    │ id │ name   │ topic   │ bias        │ school      │
-    ├────┼────────┼─────────┼─────────────┼─────────────┤
-    │ a  │ Andrea │ Abelard │ analytic    │ <undefined> │
-    │ c  │ Chloe  │ change  │ <undefined> │ Cambridge   │
-    └────┴────────┴─────────┴─────────────┴─────────────┘
+    ┌────┬────────┬─────────┬──────────┬───────────┐
+    │ id │ name   │ topic   │ bias     │ school    │
+    ├────┼────────┼─────────┼──────────┼───────────┤
+    │ a  │ Andrea │ Abelard │ analytic │           │
+    │ c  │ Chloe  │ change  │          │ Cambridge │
+    └────┴────────┴─────────┴──────────┴───────────┘
 
 [--]: # ()
+</details>
+
+
+## Reduce Based Methods
+
+<details>
+<summary>reduce</summary>
+
+`reduce` accumulates dataset rows to return an aggregated result. It expects an object
+as a parameter.  This object should have properties with reducers as values.
+
+A `reducer` is an aggregating function.  If a reducer only has one parameter, then when
+aggregating treat the parameter as an array of objects (iterate it, for instance).  If
+a reducer has two parameters, then it works similarly to `Array.reduce` in that the 
+first parameter is the accumulator and the second parameter is a row.  If the 
+two-parameter function passed has a 'seed' property defined, then its value is used as
+the seed (otherwise the seed is 0).  Conveniently, you can set the seed by defining
+a string property of the same name but with '.seed' suffixed. 
+
+Examples of built-in reducers are `first()`, `avg()`, and `cor()`.  See the resources
+and examples below for their usage.
+
+Related resources: 
+- For a list of built-in reducers, see [Built-In Reducers](Built-In-Reducers).
+- For a guide on how to build custom reducers, see [Custom Reducers](Custom-Reducers).
+
+**Reducing grouped data:**
+
+The example below groups purchaces by customer and then applies the `first`, `avg`, and 
+`cor` reducers.  It also demonstrates the use of a seeded two-parameter reducer with the
+logic in-line, as well as a one-parameter in-line reducer.
+
+[javascript]: # (log=true,setup=import)
+
+    purchases
+        .group(p => p.customerId) 
+        .reduce(({
+            customer: $$.first(p => p.customerId), 
+            time: $$.avg(p => p.time),
+            rating: $$.avg(p => p.rating),
+            correlation: $$.cor(p => [p.time, p.rating]),
+            timeSum: (acc,next) => acc + next.time,
+            ['timeSum.seed']: -10, // eliminate some common time 
+            timeMin: (data) => Math.min(...data.map(row => row.time))
+        }))
+        .log(null,null,1e-8);
+
+[--]: # ()
+
+This results in an ungrouped array with one row of aggregated results per customer.
+
+[javascript]: # (output=true)
+
+    ┌──────────┬─────────┬────────┬─────────────┬─────────┬─────────┐
+    │ customer │ time    │ rating │ correlation │ timeSum │ timeMin │
+    ├──────────┼─────────┼────────┼─────────────┼─────────┼─────────┤
+    │ a        │ 14.5925 │ 82.75  │ -0.99187759 │ 48.37   │ 11.5    │
+    │ b        │ 18.36   │ 64.5   │ -0.99795664 │ 63.44   │ 14.88   │
+    └──────────┴─────────┴────────┴─────────────┴─────────┴─────────┘
+
+[--]: # ()
+
+**Reducing ungrouped data:**
+
+The following example aggregates purchases.  This time, it does not first group by
+customer.  
+
+[javascript]: # (log=true,setup=import)
+
+    purchases
+        .reduce({
+            time: $$.avg(p => p.time),
+            rating: $$.avg(p => p.rating),
+            correlation: $$.cor(p => [p.time, p.rating])
+        })
+        .log(); 
+
+[--]: # ()
+
+The result becomes an object, as opposed to an array:
+
+[javascript]: # (output=true)
+
+    {
+      time: 16.47625,
+      rating: 73.625,
+      correlation: -0.9821574166144001
+    }
+
+[--]: # ()
+
+**Keeping the Group Level the Same:**
+
+In general, one level of grouping is lost on each use of `reduce`.  If this is not desired, 
+`reduce` has a second parameter: `ungroup`.  This defaults to true, but can be set to false.
+
+The example below is the same as the last, except that it prevents ungrouping:
+
+[javascript]: # (log=true,setup=import)
+
+    purchases
+        .reduce({
+            time: $$.avg(p => p.time),
+            rating: $$.avg(p => p.rating),
+            correlation: $$.cor(p => [p.time, p.rating])
+        }, false)
+        .log(); 
+
+[--]: # ()
+
+This time, the result is still a one-item array:
+
+[javascript]: # (output=true)
+
+    ┌──────────┬────────┬─────────────────────┐
+    │ time     │ rating │ correlation         │
+    ├──────────┼────────┼─────────────────────┤
+    │ 16.47625 │ 73.625 │ -0.9821574166144001 │
+    └──────────┴────────┴─────────────────────┘
+
+[--]: # ()
+
+**Reducing to Primitive Values:**
+
+The return value of a reduction need not be a dataset of objects having properties.  
+It can instead return a dataset of primitive values, or a single primitive value.  
+To do this, return a single reducer not wrapped in an object.
+
+The example below averages the speed property for all purchases.
+
+[javascript]: # (log=true,setup=import)
+
+    purchases
+        .reduce($$.avg(p => p.time))
+        .log();
+
+[--]: # ()
+
+The result is an integer:
+
+[javascript]: # (output=true)
+
+    16.47625
+
+[--]: # ()
+**Reduce Syntax Limitation:**
+
+Reduce will fail if the input function returns an object that does not have a reducer 
+as one of it's properties.  In the example below, either of the properties would cause 
+a failure.
+
+[javascript]: # (log=false)
+
+    purchases
+        .reduce({
+            speed: $$.avg(p => p.speed) + 10,
+            rating: $$.sum(p => p.rating) / $$.count(p.rating)
+        })
+        .get(); 
+    // This would fail
+
+[--]: # ()
+
+</details>
+
+<details>
+<summary>window</summary>
+
+For each row of a dataset, identifies a subdataset of relative rows, and appends columns
+representing the subdataset aggregations.
+
+The parameters are an objet with one or more of the following properties:
+
+- **reduce:** An object with reducers as properties (see 'reduce').  This is the only
+  required property.
+- **group:** A function expecting a dataset row as a parameter.  The output determines
+  how rows are to be grouped to identify subdataset boundaries.  
+- **sort:** A function expecting a dataset row as a parameter.  The output determines
+  how subdataset rows are sorted.  
+- **filter:** A function expecting a dataset row as its first parameter, and returning a 
+  boolean value.
+- **scroll:** A function expecting two integer parameters, and returning a 
+  boolean value.  The first input paramter (currentIx) is the index of the current 
+  row processed in a loop.  The second input paramter (compareIx) is the index of
+  a comparison row processed in a nested loop of the subdataset.  Using this 
+  parameter will impact performance due to the nested looping.
+
+Note that use of `window` does not preserve the ordering of the resultset.  
+
+The example below appends the various columns to the dataset which represent
+a running row count (n), a time summation (timeSum), a leading rating (rating0), 
+a running row count (nRun), and a running time summation (tRun).  The totals 
+are grouped by customerId, meaning they pertain to that given customer and no 
+other.  They are based on a sorting by time, and their analysis excludes any 
+price below '100'.  The `scroll` property in the second calling ensures that, 
+for each row, a subdataset of rows preceding the current row (inclusive) are 
+considered for aggregation.  This is what produces the 'run' in the 'running' 
+totals.
+
+[javascript]: # (setup=import,log=true)
+
+    purchases
+        .window({ // the 'standard' windowed totals
+            group: p => p.customerId,
+            sort: p => p.time,
+            filter: p => p.price >= 100,
+            reduce: {   
+                n: $$.count(p => p),
+                timeSum: (accum,p) => accum + p.time,
+                rating0: $$.first(p => p.rating)
+            }
+        })
+        .window({ // the 'running' totals
+            group: p => p.customerId,
+            sort: p => p.time,
+            filter: p => p.price >= 100,
+            scroll: (currentIx,compareIx) => currentIx >= compareIx,
+            reduce: {   
+                nRun: $$.count(p => p),
+                tRun: (accum,p) => accum + p.time
+            }
+        })
+        .log(null, null, 1e-8);
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    ┌────────────┬───────┬───────┬───────┬────────┬───┬─────────┬─────────┬──────┬───────┐
+    │ customerId │ books │ time  │ price │ rating │ n │ timeSum │ rating0 │ nRun │ tRun  │
+    ├────────────┼───────┼───────┼───────┼────────┼───┼─────────┼─────────┼──────┼───────┤
+    │ b          │ 2     │ 14.88 │ 220   │ 88     │ 4 │ 73.44   │ 88      │ 1    │ 14.88 │
+    │ b          │ 4     │ 16.68 │ 560   │ 73     │ 4 │ 73.44   │ 88      │ 2    │ 31.56 │
+    │ b          │ 4     │ 18.11 │ 330   │ 66     │ 4 │ 73.44   │ 88      │ 3    │ 49.67 │
+    │ b          │ 5     │ 23.77 │ 589   │ 31     │ 4 │ 73.44   │ 88      │ 4    │ 73.44 │
+    │ a          │ 1     │ 12.03 │ 150   │ 92     │ 3 │ 46.87   │ 92      │ 1    │ 12.03 │
+    │ a          │ 3     │ 13.75 │ 340   │ 90     │ 3 │ 46.87   │ 92      │ 2    │ 25.78 │
+    │ a          │ 5     │ 21.09 │ 401   │ 54     │ 3 │ 46.87   │ 92      │ 3    │ 46.87 │
+    │ a          │ 1     │ 11.5  │ 80    │ 95     │   │         │         │      │       │
+    └────────────┴───────┴───────┴───────┴────────┴───┴─────────┴─────────┴──────┴───────┘
+
+[--]: # ()
+
+</details>
+
+
+## Statistical Methods
+
+<details>
+<summary>dimReduce</summary>
+
+Takes a number of numeric fields and reduces them to a smaller number of dimensions.
+
+At a future date, this method can toggle between various implementations of principal 
+components or factor analysis.  The term 'dimReduce' was chosen as an abstract term
+that can encompass either of these areas.  Also please not that the testing related
+to this method is different than tests in other methods.  It tests broader properties
+in the result, as opposed to exact figures.  This is because the algorighms involved
+are sensitive and can easily change with changes to the algorithm.  This is true not
+just for this method in particular but for this area of mathematics in general.  That's
+not to say there isn't room for improvement here, of course.  That will come with time.
+
+Parameters:
+
+- **csvSelector**: A string of the field names that the user desires to reduce in 
+  dimension, separated by commas.  Note that the goal for the future is that the user 
+  can alternatively pass in a function returning an object.
+- **options**: Optional.  An object with properties that aid in the configuration of the
+  analysis.
+
+'Options' has the following properties available:
+
+- **eigenArgs:** Arguments passed to the `eigen` method when producing the eigenvalues.
+  Default is { valueThreshold 1e-12, vectorThreshold: 1e-4, testThreshold: 1e-3 }.
+- **maxDims:** The maximum mumber of dimensions to extract.  Default is null.
+- **minEigenVal:** = The minimum level an eigenvalue must be to be extracted.  Default
+  is 1.
+- **rotationMaxIterations:** The maximum number of times to iterate when rotating.  
+  Default is 1000.
+- **rotationAngleThreshold:** The change in angle below which rotation is considered
+  complete.  Defaut is 1e-8.
+- **attachData:** A boolean indicating whether to return data and append factor scores
+  to that data.  Default is false.  If true, a new property, 'data' is included in the
+  output.
+
+Return object:
+
+- **correlations:** The correlation matrix of the original dimensions.
+- **eigenValues:** An array of the eigenvalues prouced from the correlation matrix.
+- **unrotated:** An object with properties of the unrotated dimensions.
+- **rotated:** An object with properties of the rotated dimensions.
+- **data:** If attachData = true, then the original data, with the new dimension 
+  scores appended.  Dimension scores are named 'dim#' where # is the dimension number
+  of the score.  Existing columns of the same name will be overwritten.  If attachData 
+  = false, then this is undefined.
+- **log:** A method that outputs the analysis details in friendly format.  There are
+  three parameters that work the same way as `dataset.log()` and `matrix.log()`
+
+'Unrotated' and 'Rotated' outputs have the following structure:
+
+- **loadings:** A matrix of the extracted dimension loadings on each original dimension
+- **communalities:** A matrix of the extracted dimension communalities for each 
+  original dimension
+- **:sums:**: A matrix of any relevant sums.  Presently has the sum of the communalities.
+- **sumSqs:**: A matrix of the sum of squared loadings for each extracted dimension
+- **props:** A matrix of the proportion of explained variance for each extracted dimension
+- **log:** A method that outputs the loading details in friendly format
+
+The example below demonstrates a dimension reduction of the numeric properties of the 
+`purchases` dataset.  The 'minEigenVal' was set to a low value simply to produce two 
+dimensions in the output.  Likely you will not choose such a low value in real life.  
+
+[javascript]: # (setup=import,log=true)
+
+    purchases.dimReduce(
+        'books, time, price, rating', 
+        { minEigenVal: 0.25 } // just for the sake of presenting more than one
+    )
+    .log(null, null, 1e-4);
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    For guidance on how to query dimResults, call "dimResults.help" on the fluent-data object, or see the github wiki for this project
+    
+    rotated:
+    ╔══════════╤═════════╤═════════╦═════════════╤═════════════╗
+    ║          ┊ dim0    ┊ dim1    ║ communality ┊ specificVar ║
+    ╠══════════╪═════════╪═════════╬═════════════╪═════════════╣
+    ║ books    ┊ 0.9716  ┊ 0.0243  ║ 0.9445      ┊ 0.0555      ║
+    ║ time     ┊ 0.9584  ┊ -0.2758 ║ 0.9946      ┊ 0.0054      ║
+    ║ price    ┊ 0.9359  ┊ 0.3281  ║ 0.9835      ┊ 0.0165      ║
+    ║ rating   ┊ -0.9396 ┊ 0.3146  ║ 0.9818      ┊ 0.0182      ║
+    ╠══════════╪═════════╪═════════╬═════════════╪═════════════╣
+    ║ sums     ┊         ┊         ║ 3.9044      ┊ 0.0956      ║
+    ║ sumSqs   ┊ 3.6212  ┊ 0.2832  ║             ┊             ║
+    ║ propVars ┊ 0.9275  ┊ 0.0725  ║             ┊             ║
+    ╚══════════╧═════════╧═════════╩═════════════╧═════════════╝
+    
+    unrotated:
+    ╔══════════╤═════════╤═════════╦═════════════╤═════════════╗
+    ║          ┊ dim0    ┊ dim1    ║ communality ┊ specificVar ║
+    ╠══════════╪═════════╪═════════╬═════════════╪═════════════╣
+    ║ books    ┊ 0.9677  ┊ 0.0905  ║ 0.9445      ┊ 0.0555      ║
+    ║ time     ┊ 0.975   ┊ -0.2098 ║ 0.9946      ┊ 0.0054      ║
+    ║ price    ┊ 0.9113  ┊ 0.3911  ║ 0.9835      ┊ 0.0165      ║
+    ║ rating   ┊ -0.9588 ┊ 0.2498  ║ 0.9818      ┊ 0.0182      ║
+    ╠══════════╪═════════╪═════════╬═════════════╪═════════════╣
+    ║ sums     ┊         ┊         ║ 3.9044      ┊ 0.0956      ║
+    ║ sumSqs   ┊ 3.6369  ┊ 0.2676  ║             ┊             ║
+    ║ propVars ┊ 0.9315  ┊ 0.0685  ║             ┊             ║
+    ╚══════════╧═════════╧═════════╩═════════════╧═════════════╝
+    
+    eigenValues: [ 3.63687607982, 0.26756319121, 0.08629955021, 0.00926117876 ]
+    
+    correlations:
+    ┌────────┬────────┬─────────┬─────────┬─────────┐
+    │        │ books  │ time    │ price   │ rating  │
+    ├────────┼────────┼─────────┼─────────┼─────────┤
+    │ books  │ 1      │ 0.9245  │ 0.887   │ -0.878  │
+    │ time   │ 0.9245 │ 1       │ 0.8061  │ -0.9822 │
+    │ price  │ 0.887  │ 0.8061  │ 1       │ -0.7913 │
+    │ rating │ -0.878 │ -0.9822 │ -0.7913 │ 1       │
+    └────────┴────────┴─────────┴─────────┴─────────┘
+
+[--]: # ()
+
+</details>
+
+<details>
+<summary>regress</summary>
+
+Returns an analysis of multivariate regression between variables.
+
+Parameters:
+
+- **ivSelector:** Determines which columns are the independent variables.  Use a 
+  comma-separated string of property names.
+- **dvSelector:** Determines which column is the dependent variable.  Can be the name
+  of the column. 
+- **options:** An object with properties that configure the analysis and output.
+
+The options parameter recognizes the following properties:
+
+- **attachData:** boolean, default = false.  If true, the 'data' property returned in 
+  the output will include actual, estimated, and residual values when applying the 
+  regression model to each row.
+- **ci:** number, default = undefined.  This parameter, if set, should be the quantile
+  desired for the confidence interval around each regression coefficient.  It will return
+  a two-item array representing the lower and upper bounds, respectively.  If not set,
+  then the `ci` property for each coefficient will instead be a function that expects
+  a quantile as input and will output such an array.
+
+Return Object:
+
+`regress` returns an object with the following properties:
+
+- **coefficients:** A dataset containing properties of the regression coefficients.
+  There is one row for each coefficient.  Each row is an object with the following
+  properties: name, value, stdErr, t, df, pVal, ci.  
+- **model:** an object with the following properties: rSquared, rSquaredAdj, F, pVal.  
+  If attachData = true, then also breuchPagan and breuchPaganPval.
+- **data:** if attachData = true, then this is the original data with estimates appended.
+  The estimate properties are 'estimate', 'actual', and 'residual'.  Fields in the 
+  original data with these names will be overwritten.  If attachData = false, this 
+  is undefined.  
+- **log:** a method to display the output described above in friendly form.  There are
+  three parameters that work the same way as `dataset.log()` and `matrix.log()` 
+
+Example:
+
+This example runs a regression on the 'purchases' database.  
+
+[javascript]: # (setup=import,log=true)
+
+    let regression = 
+        purchases.regress(
+            'books, time', 
+            'rating', 
+            {ci: 0.95, maxDigits: 4, attachData: true }
+        );
+
+    regression.log(null, 'Regression Objects:', 1e-6);
+    regression.data.log(null, '\r\nRegression data:', 1e-6);
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    -----------------------------------
+    Regression Objects:
+    
+    
+    For guidance on how to query regress, call "regress.help" on the fluent-data object, or see the github wiki for this project
+    
+    coefficients:
+    ┌───────────┬────────────┬──────────┬───────────┬────┬──────────┬───────────────────────┐
+    │ name      │ value      │ stdErr   │ t         │ df │ pVal     │ ci                    │
+    ├───────────┼────────────┼──────────┼───────────┼────┼──────────┼───────────────────────┤
+    │ intercept │ 164.851565 │ 9.869433 │ 16.703246 │ 5  │ 0.000997 │ 139.481381,190.221749 │
+    │ books     │ 2.821533   │ 2.740061 │ 1.029733  │ 5  │ 0.483385 │ -4.222019,9.865085    │
+    │ time      │ -6.072004  │ 1.037281 │ -5.85377  │ 5  │ 0.020076 │ -8.73842,-3.405588    │
+    └───────────┴────────────┴──────────┴───────────┴────┴──────────┴───────────────────────┘
+    
+    model: {
+      rSquared: 0.970821,
+      rSquaredAdj: 0.95915,
+      F: 83.17851,
+      pVal: 0.000145,
+      breuchPagan: 2.12636,
+      breuchPaganPval: 0.345356
+    }
+    
+    
+    Note: Data has been output with estimates attached.  Query "data" on the return object to get it.  
+    -----------------------------------
+    
+    Regression data:
+    ┌────────────┬───────┬───────┬───────┬────────┬───────────┬────────┬───────────┐
+    │ customerId │ books │ time  │ price │ rating │ estimate  │ actual │ residual  │
+    ├────────────┼───────┼───────┼───────┼────────┼───────────┼────────┼───────────┤
+    │ b          │ 4     │ 16.68 │ 560   │ 73     │ 74.85667  │ 73     │ -1.85667  │
+    │ a          │ 1     │ 11.5  │ 80    │ 95     │ 97.845052 │ 95     │ -2.845052 │
+    │ a          │ 1     │ 12.03 │ 150   │ 92     │ 94.62689  │ 92     │ -2.62689  │
+    │ b          │ 2     │ 14.88 │ 220   │ 88     │ 80.143212 │ 88     │ 7.856788  │
+    │ a          │ 3     │ 13.75 │ 340   │ 90     │ 89.826109 │ 90     │ 0.173891  │
+    │ b          │ 4     │ 18.11 │ 330   │ 66     │ 66.173705 │ 66     │ -0.173705 │
+    │ a          │ 5     │ 21.09 │ 401   │ 54     │ 50.900666 │ 54     │ 3.099334  │
+    │ b          │ 5     │ 23.77 │ 589   │ 31     │ 34.627695 │ 31     │ -3.627695 │
+    └────────────┴───────┴───────┴───────┴────────┴───────────┴────────┴───────────┘
+
+[--]: # ()
+
+*The breuchPagan properties represent tests of uniformity of variance.*
+
+</details>
+
+<details>
+<summary>standardize</summary>
+
+Converts values into standard (z) scores.
+
+Parameters:
+
+- **obj:**: An object of functions that accept a dataset row as a parameter and 
+  output a number.  This parameter is required.
+- **isSample:**: A boolean indicating whether the sample or population standard
+  deviation should be used to calculate the z-scores.  This parameter is optional,
+  the default is 'false'.
+
+The example below takes the purchases dataset, removes some fields, and calcuates 
+standard scores for the time and ratings fields.
+
+[javascript]: # (setup=import,log=true)
+
+    purchases
+        .map(p => ({ ...p, books: undefined, price: undefined}))
+        .standardize({
+            zTime: p => p.time,
+            zRating: p => p.rating
+        })
+        .log();
+
+[--]: # ()
+
+[javascript]: # (output=true)
+
+    ┌────────────┬───────┬────────┬──────────────────────┬───────────────────────┐
+    │ customerId │ time  │ rating │ zTime                │ zRating               │
+    ├────────────┼───────┼────────┼──────────────────────┼───────────────────────┤
+    │ b          │ 16.68 │ 73     │ 0.050215204428030694 │ -0.029753999243460543 │
+    │ a          │ 11.5  │ 95     │ -1.2264216492514772  │ 1.0175867741263505    │
+    │ a          │ 12.03 │ 92     │ -1.0958005039908327  │ 0.87476757775774      │
+    │ b          │ 14.88 │ 88     │ -0.39340377947604516 │ 0.6843419825995924    │
+    │ a          │ 13.75 │ 90     │ -0.671897919371382   │ 0.7795547801786662    │
+    │ b          │ 18.11 │ 66     │ 0.4026458416407133   │ -0.3629987907702186   │
+    │ a          │ 21.09 │ 54     │ 1.1370817149930172   │ -0.9342755762446611   │
+    │ b          │ 23.77 │ 31     │ 1.7975810910279748   │ -2.029222748404009    │
+    └────────────┴───────┴────────┴──────────────────────┴───────────────────────┘
+
+[--]: # ()
+
 </details>
 
 
@@ -1113,9 +1571,8 @@ Parameters:
 - **caption:** A string representing a title for the output.  If null (default), does not print
   out a caption.
 - **mapper:** A function giving a final mapping of the rows before output.  If null
-  (default), `x => x` is ultimately passed.  If rounding of numbers is desired, then this is
-  a good place to use `row => $$.round(row, digits)` (an object passed to `round` will round
-  all numbers in it).
+  (default), `x => x` is ultimately passed.  Alternatively, a number representing the multiple
+  to which output should round numbers.
 - **limit:** An integer (default = 50).  The maximum number of rows to be printed.   
 
 [javascript]: # (log=true,setup=import)
@@ -1128,7 +1585,7 @@ Parameters:
             rating: p.rating,
             flag: p.rating < 60 ? 'bad' : p.rating < 90 ? 'okay' : 'good'
         }))
-        .log(null, 'post-mapped', row => $$.round(row, 0));
+        .log(null, 'post-mapped', 1); // '1' indicates rounding to multiple of 1 (integer)
 
 [--]: # ()
 
@@ -1194,7 +1651,7 @@ prettification.
 
 [--]: # ()
 
-[--]: # (output=true)
+[javascript]: # (output=true)
 
     [
         {
@@ -1323,6 +1780,56 @@ It can be posted to quite easily:
         });
 
 </details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

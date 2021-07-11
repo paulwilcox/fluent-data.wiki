@@ -1,3 +1,6 @@
+[Home](Home)
+<hr/>
+
 A `matrix` is a structure of numbers in tabular format for which mathematical operations
 that are analagous to arithmetic or that are geometrical in nature are available. 
 
@@ -43,9 +46,9 @@ follows:
 
 [javascript]: # (log=true,setup=import)
 
-    community.log(null, 'community', row => $$.round(row, 8));
-    community.log(null, 'plotA', row => $$.round(row, 8));
-    community.log(null, 'plotB', row => $$.round(row, 8));
+    community.log(null, 'community');
+    community.log(null, 'plotA');
+    community.log(null, 'plotB');
 
 [--]: # ()
 
@@ -657,9 +660,8 @@ Parameters:
 - **caption:** A string representing a title for the output.  If null (default), does not print
   out a caption.
 - **mapper:** A function giving a final mapping of the rows before output.  If null
-  (default), `x => x` is ultimately passed.  If rounding of numbers is desired, then this is
-  a good place to use `row => $$.round(row, digits)` (an object passed to `round` will round
-  all numbers in it).
+  (default), `x => x` is ultimately passed.  Alternatively, a number representing the multiple
+  to which output should round numbers.
 - **limit:** An integer (default = 50).  The maximum number of rows to be printed.   
 
 [javascript]: # (log=true,setup=import)
@@ -667,7 +669,7 @@ Parameters:
     plotB
         .log(null, 'PlotB, unrounded, before apply')
         .apply(cell => cell + 1)
-        .log(null, 'PlotB + 1', row => $$.round(row, 2));
+        .log(null, 'PlotB + 1', 1e-2);
 
 [--]: # ()
 
@@ -780,8 +782,8 @@ parameters commented out.
     let inverted = plotB.pseudoInverse(/* 1e-16, 1000 */);
     let multiplied = plotB.multiply(inverted);
 
-    inverted.log(null, 'inverted', row => $$.round(row, 8));
-    multiplied.log(null, 'multiplied', row => $$.round(row, 8));
+    inverted.log(null, 'inverted', 1e-8);
+    multiplied.log(null, 'multiplied', 1e-8);
 
 [--]: # ()
 
@@ -790,19 +792,19 @@ parameters commented out.
 [javascript]: # (output=true)
 
     inverted
-    ┌────┬──────────────┬─────────────┐
-    │    │ r0           │ r1          │
-    ├────┼──────────────┼─────────────┤
-    │ r0 │ 9.5784528    │ -9.55367321 │
-    │ r1 │ -32.00535353 │ 31.95229102 │
-    └────┴──────────────┴─────────────┘
+    ┌───┬───────────────┬─────────────────┐
+    │   │ possible park │ possible school │
+    ├───┼───────────────┼─────────────────┤
+    │ x │ 9.5784528     │ -9.55367321     │
+    │ y │ -32.00535353  │ 31.95229102     │
+    └───┴───────────────┴─────────────────┘
     multiplied
-    ┌─────────────────┬────┬────┐
-    │                 │ r0 │ r1 │
-    ├─────────────────┼────┼────┤
-    │ possible park   │ 1  │ 0  │
-    │ possible school │ 0  │ 1  │
-    └─────────────────┴────┴────┘
+    ┌─────────────────┬───────────────┬─────────────────┐
+    │                 │ possible park │ possible school │
+    ├─────────────────┼───────────────┼─────────────────┤
+    │ possible park   │ 1             │ 0               │
+    │ possible school │ 0             │ 1               │
+    └─────────────────┴───────────────┴─────────────────┘
 
 [--]: # ()
 
@@ -899,7 +901,7 @@ the state of the matrix.
 
 [javascript]: # (log=true,setup=import)
 
-    plotB.round(3).log(); 
+    plotB.round(1e-3).log(); 
 
 [--]: # ()
 
@@ -928,10 +930,9 @@ Given these, solve for x if A * x = B.
     let x = plotB.solve(repeated);
     let test = plotB.multiply(x);
 
-    let round8 = (row) => $$.round(row, 8);
-    repeated.log(null, 'repeated', round8);
-    x.log(null, 'x', round8);
-    test.log(null, 'test', round8); 
+    repeated.log(null, 'repeated', 1e-8);
+    x.log(null, 'x', 1e-8);
+    test.log(null, 'test', 1e-8); 
 
 [--]: # ()
 
@@ -1208,10 +1209,9 @@ This can be seen by the decomposition of 'plotB' below:
 
     let qr = plotB.decomposeQR();
     
-    let round8 = (row) => $$.round(row, 8);
-    qr.A.log(null, 'A', round8);
-    qr.R.log(null, 'R', round8);
-    qr.Q.log(null, 'Q', round8)
+    qr.A.log(null, 'A', 1e-8);
+    qr.R.log(null, 'R', 1e-8);
+    qr.Q.log(null, 'Q', 1e-8);
 
     let testMult = qr.Q.multiply(qr.R).equals(plotB, 1e-8);
     let testOrth = qr.Q.isOrthonormal();
@@ -1280,12 +1280,11 @@ This can be seen by the decomposition of 'community' below:
     // for better display
     let iterations = svd.iterations;
     svd.iterations = undefined;
-    let round8 = (row) => $$.round(row, 8);
 
-    svd.A.log(null, 'A', round8);
-    svd.L.log(null, 'L', round8);
-    svd.D.log(null, 'D', round8);
-    svd.R.log(null, 'R', round8);
+    svd.A.log(null, 'A', 1e-8);
+    svd.L.log(null, 'L', 1e-8);
+    svd.D.log(null, 'D', 1e-8);
+    svd.R.log(null, 'R', 1e-8);
     console.log(`\niterations: ${iterations}`);
 
 [--]: # ()
@@ -1410,7 +1409,7 @@ Using the `eigen` method, we can observe the eigenvectors and the eigenvalues.
 
     console.log('eigenvalues:', eigen.values, '\n');
     console.log('eigenvectors: ')
-    eigen.vectors.log(null, null, row => $$.round(row, 8));
+    eigen.vectors.log(null, null, 1e-8);
 
 [--]: # ()
 
@@ -1422,7 +1421,7 @@ Using the `eigen` method, we can observe the eigenvectors and the eigenvalues.
     ┌────┬────┬─────────────┐
     │    │ c0 │ c1          │
     ├────┼────┼─────────────┤
-    │ r0 │ 1  │ -0.94822626 │
+    │ r0 │ -1 │ -0.94822626 │
     │ r1 │ 0  │ 0.31759558  │
     └────┴────┴─────────────┘
 
@@ -1478,14 +1477,12 @@ Now let's build the community, transform it, and observe the new position of the
 
 [javascript]: # (log=true)
 
-    let round8 = (row) => $$.round(row, 8);
-
-    community.get('theatre').log(null, 'theatre before transform', round8);
-    transformed.log(null, 'transformed', round8);
+    community.get('theatre').log(null, 'theatre before transform', 1e-8);
+    transformed.log(null, 'transformed', 1e-8);
 
 [--]: # ()
 
-[javascript,import,eiTran,eiEigen]: # (output=true,setup=import,eiTran,eiEigen)
+[javascript]: # (output=true,setup=import,eiTran,eiEigen)
 
     theatre before transform
     ┌─────────┬─────────────┬────────────┐
@@ -1873,18 +1870,18 @@ matricies of random values.
 
 [javascript]: # (output=true)
 
-    ┌────┬────────────────────┬────────────────────┬────────────────────┐
-    │    │ c0                 │ c1                 │ c2                 │
-    ├────┼────────────────────┼────────────────────┼────────────────────┤
-    │ r0 │ 4.74750113620556   │ -2.141234674267729 │ -3.337154862387446 │
-    │ r1 │ -2.525820299482431 │ -4.006268918895339 │ 2.489305257908434  │
-    └────┴────────────────────┴────────────────────┴────────────────────┘
-    ┌────┬────────────────────┬─────────────────────┬─────────────────────┐
-    │    │ c0                 │ c1                  │ c2                  │
-    ├────┼────────────────────┼─────────────────────┼─────────────────────┤
-    │ r0 │ 3.689683045914375  │ 2.568666488212892   │ -3.1966338231687375 │
-    │ r1 │ 0.3461103476861682 │ 0.03885286875158478 │ 4.019489208094413   │
-    └────┴────────────────────┴─────────────────────┴─────────────────────┘
+    ┌────┬─────────────────────┬────────────────────┬──────────────────────┐
+    │    │ c0                  │ c1                 │ c2                   │
+    ├────┼─────────────────────┼────────────────────┼──────────────────────┤
+    │ r0 │ 3.5386930574153137  │ -3.367077144616626 │ -4.323092838476703   │
+    │ r1 │ -0.3755470412689821 │ 2.239453636042681  │ -0.05016840292257019 │
+    └────┴─────────────────────┴────────────────────┴──────────────────────┘
+    ┌────┬─────────────────────┬───────────────────┬─────────────────────┐
+    │    │ c0                  │ c1                │ c2                  │
+    ├────┼─────────────────────┼───────────────────┼─────────────────────┤
+    │ r0 │ -1.3725213928020707 │ -2.76675330820785 │ -0.9948801834067966 │
+    │ r1 │ -2.4988244489280653 │ 4.834078388536142 │ 3.378161702938378   │
+    └────┴─────────────────────┴───────────────────┴─────────────────────┘
 
 [--]: # ()
 
@@ -1901,8 +1898,8 @@ Below produces one with similar bounds, but will only output integers:
     ┌────┬────┬────┬────┐
     │    │ c0 │ c1 │ c2 │
     ├────┼────┼────┼────┤
-    │ r0 │ -2 │ 1  │ 5  │
-    │ r1 │ -3 │ 4  │ 0  │
+    │ r0 │ -4 │ 2  │ -5 │
+    │ r1 │ -5 │ 5  │ 3  │
     └────┴────┴────┴────┘
 
 [--]: # ()
@@ -1968,6 +1965,10 @@ The following parameters are available:
 
 [--]: # ()
 </details>
+
+
+
+
 
 
 
