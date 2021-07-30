@@ -486,9 +486,9 @@ the former.
 </details>
 
 <details>
-<summary>get</summary>
+<summary>filter</summary>
 
-Gets rows and columns of a matrix based on index attributes or cell value.
+Subsets rows and columns of a matrix based on index attributes or cell value.
 Remember that javascript has 0-based indexing.  So there is such a thing 
 as row 0.  It's the first row.
 
@@ -497,7 +497,7 @@ the third row twice and it switches the order of the columns.
 
 [javascript]: # (log=true,setup=import)
 
-    community.get([0,3,3,5], [1,0]).log(); 
+    community.filter([0,3,3,5], [1,0]).log(); 
 
 [--]: # ()
 
@@ -521,15 +521,15 @@ respective parameter.
 [javascript]: # (log=true,setup=import)
 
     community
-        .get(null, 1)
+        .filter(null, 1)
         .log(null, 'second column'); 
 
     community
-        .get(5)
+        .filter(5)
         .log(null, 'sixth row');
 
     community
-        .get()
+        .filter()
         .log(null, 'all');
 
 [--]: # ()
@@ -579,7 +579,7 @@ it with positive 0.
 
 [javascript]: # (log=true,setup=import)
 
-    community.get(null, [-0]).log(); 
+    community.filter(null, [-0]).log(); 
 
 [--]: # ()
 
@@ -600,7 +600,7 @@ it with positive 0.
 
 [--]: # ()
 
-`get` also has a functional syntax.  The first parameter of the input function is 
+`filter` also has a functional syntax.  The first parameter of the input function is 
 the row or column index.  The second parameter is optional.  If passed in it points 
 to the entire row or entire column.
 
@@ -611,12 +611,12 @@ column that is positive.
 [javascript]: # (log=true,setup=import)
 
     community
-        .get(ix => ix <= 3, null)
+        .filter(ix => ix <= 3, null)
         .log(null, 'first four'); 
 
     community
-        .get((ix,row) => row[0] > 0, 0)
-        .log(null, 'column 1 positives');
+        .filter((ix,row) => row[0] > 0, 0)
+        .filter(null, 'column 1 positives');
 
 [--]: # ()
 
@@ -1060,7 +1060,7 @@ as one point per column.  Then just set `pointsAreRows` to false.
 
 [javascript]: # (id=tCom)
 
-    let tCommunity = community.get([
+    let tCommunity = community.filter([
         'Applewood Park',
         'Orangewood School',
         'Kiwitown Market'
@@ -1477,7 +1477,7 @@ Now let's build the community, transform it, and observe the new position of the
 
 [javascript]: # (log=true)
 
-    community.get('theatre').log(null, 'theatre before transform', 1e-8);
+    community.filter('theatre').log(null, 'theatre before transform', 1e-8);
     transformed.log(null, 'transformed', 1e-8);
 
 [--]: # ()
@@ -1512,7 +1512,7 @@ Eyeballing the theatre distance seems to show that it is close to the expected
 
 [javascript]: # (log=true)
 
-    let theatreDist = transformed.get('theatre', null).norm('euclidian');
+    let theatreDist = transformed.filter('theatre', null).norm('euclidian');
     console.log(`theatre distance from park: ${theatreDist}`);
 
 [--]: # ()

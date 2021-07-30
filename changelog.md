@@ -15,6 +15,11 @@
 - Integration with the glimp library
 - Video Tutorials
 
+## Version 5.0.0 (2021-07-29)
+
+- matrix.get() is now matrix.filter.  This is to put distance with dataset.get(), 
+  as it is not analagous to that.
+
 ## Version 4.1.0 (2021-07-11)
 
 - Added dataset.standardize
