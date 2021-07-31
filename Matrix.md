@@ -616,7 +616,7 @@ column that is positive.
 
     community
         .filter((ix,row) => row[0] > 0, 0)
-        .filter(null, 'column 1 positives');
+        .log(null, 'column 1 positives');
 
 [--]: # ()
 
@@ -1038,7 +1038,7 @@ market.
 
 Below, (0,0), (10,0), and (5,8.660254) forms an equilateral triangle.
 
-[javascript]: # (output=true,setup=import,trans)
+[javascript]: # (output=true,setup=[import,trans])
 
     ┌───────────────────┬────┬────────────────────┐
     │                   │ x  │ y                  │
@@ -1073,7 +1073,7 @@ as one point per column.  Then just set `pointsAreRows` to false.
 
 [--]: # ()
 
-[javascript]: # (output=true,setup=import,trans,tCom)
+[javascript]: # (output=true,setup=[import,trans,tCom])
 
     tCommunity
     ┌───┬────────────────┬───────────────────┬─────────────────┐
@@ -1482,7 +1482,7 @@ Now let's build the community, transform it, and observe the new position of the
 
 [--]: # ()
 
-[javascript]: # (output=true,setup=import,eiTran,eiEigen)
+[javascript]: # (output=true,setup=[import,eiTran,eiEigen])
 
     theatre before transform
     ┌─────────┬─────────────┬────────────┐
@@ -1517,7 +1517,7 @@ Eyeballing the theatre distance seems to show that it is close to the expected
 
 [--]: # ()
 
-[javascript]: # (output=true,setup=import,eiTran,eiEigen,eiTheatre,eiTran2)
+[javascript]: # (output=true,setup=[import,eiTran,eiEigen,eiTheatre,eiTran2])
 
     theatre distance from park: 5.000000021849468
 
@@ -1965,25 +1965,4 @@ The following parameters are available:
 
 [--]: # ()
 </details>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
